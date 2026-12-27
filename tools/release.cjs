@@ -4,19 +4,19 @@ require('./build.cjs')
 const origin='https://boarded.ca',dest='dist/'
 const url=file=>origin+'/'+(file==='index.html'?'':file)
 const encode=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
-const {pageMeta,pathFor,places,pages}=new Function(['content','pages','places','cities'].map(n=>fs.readFileSync('site/'+n+'.js','utf8')).join('\n')+';return {pageMeta,pathFor,places,pages}')()
+const {pageMeta,pathFor,businessPhone,guides,schemaFor,places,pages}=new Function(['content','pages','places','cities','guides'].map(n=>fs.readFileSync('site/'+n+'.js','utf8')).join('\n')+';return {pageMeta,pathFor,businessPhone,guides,schemaFor,places,pages}')()
 const urls=new Set()
 fs.rmSync(dest,{recursive:true,force:true})
 fs.mkdirSync(dest)
 fs.cpSync('site/assets',dest+'assets',{recursive:true,filter:path=>!path.endsWith('.DS_Store')})
-for(const file of ['icons','content','pages','places','cities','planner','layout','app','inquiry'].map(n=>n+'.js').concat('style.css','markers.css'))fs.copyFileSync('site/'+file,dest+file)
+for(const file of ['icons','content','pages','places','cities','guides','planner','layout','app','inquiry'].map(n=>n+'.js').concat('style.css','markers.css'))fs.copyFileSync('site/'+file,dest+file)
 fs.copyFileSync('production/live.js',dest+'live.js')
 fs.copyFileSync('production/.htaccess',dest+'.htaccess')
-for(let lang=0;lang<2;lang++)for(let i=-2;i<pages.length;i++)for(const city of (i>=0&&i<3?[null,...places]:[null])){
+for(let lang=0;lang<2;lang++)for(let i=-3-guides.length;i<pages.length;i++)for(const city of (i>=0&&i<3?[null,...places]:[null])){
  const {title,description,image}=pageMeta(i,lang,city)
  const file=pathFor(i,lang,city),canonical=url(file),en=url(pathFor(i,0,city)),fr=url(pathFor(i,1,city))
  const locale=lang?'fr-CA':'en-CA',picture=origin+'/assets/'+(image||'boarded')+'.webp'
- const schema={'@context':'https://schema.org','@type':i===-2?'CollectionPage':'WebPage',name:title,description,inLanguage:locale,url:canonical,isPartOf:{'@type':'WebSite',name:'Boarded.ca',url:origin+'/'}}
+ const schema=schemaFor(i,lang,{title,description},canonical,origin+'/')
  assert(!urls.has(canonical))
  urls.add(canonical)
  const html=fs.readFileSync('site/'+file,'utf8')
@@ -30,7 +30,7 @@ for(let lang=0;lang<2;lang++)for(let i=-2;i<pages.length;i++)for(const city of (
 <link rel="alternate" hreflang="en-CA" href="${en}">
 <link rel="alternate" hreflang="fr-CA" href="${fr}">
 <link rel="alternate" hreflang="x-default" href="${en}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="${i<-3?'article':'website'}">
 <meta property="og:site_name" content="Boarded.ca">
 <meta property="og:locale" content="${locale.replace('-','_')}">
 <meta property="og:title" content="${encode(title)}">
@@ -45,8 +45,8 @@ for(let lang=0;lang<2;lang++)for(let i=-2;i<pages.length;i++)for(const city of (
  assert.equal((html.match(/<h1\b/g)||[]).length,1,file)
  fs.writeFileSync(dest+file,html)
 }
-assert.equal(urls.size,734)
-fs.writeFileSync(dest+'404.html',`<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found · Page introuvable | Boarded.ca</title><link rel="stylesheet" href="/style.css"></head><body><main class="wrap"><p class="logo"><img src="/assets/shield.svg" width="44" height="48" alt="">BOARDED.CA</p><h1>404</h1><p>Page not found</p><a class="btn orange" href="/">Home</a><section lang="fr-CA"><p>Page introuvable</p><a class="btn black" href="/fr.html">Accueil</a></section></main></body></html>`)
+assert.equal(urls.size,734+2*(guides.length+1))
+fs.writeFileSync(dest+'404.html',`<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found · Page introuvable | Boarded.ca</title><link rel="stylesheet" href="/style.css"></head><body><main class="wrap"><p class="logo"><img src="/assets/shield.svg" width="44" height="48" alt="">BOARDED.CA</p><a class="companyPhone" href="tel:${businessPhone.number}">${businessPhone.display}</a><h1>404</h1><p>Page not found</p><a class="btn orange" href="/">Home</a><section lang="fr-CA"><p>Page introuvable</p><a class="btn black" href="/fr.html">Accueil</a></section></main></body></html>`)
 fs.writeFileSync(dest+'robots.txt','User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n')
 fs.writeFileSync(dest+'sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...urls].sort().map(u=>'  <url><loc>'+u+'</loc></url>').join('\n')+'\n</urlset>\n')
 console.log(urls.size,'canonical pages ready in',dest)

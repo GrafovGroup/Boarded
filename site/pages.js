@@ -99,10 +99,15 @@ const pages=[
  ['Wood, board dimensions, quantity and engraving detail all affect the quote. Include your delivery location and event date for shipping options.','Le bois, les dimensions, la quantité et la complexité de la gravure influencent le prix. Précisez le lieu de livraison et la date de votre événement pour connaître les options d’expédition.']]]
 }]
 function pathFor(i,l,city=null){
+ if(i<=-3)return guideAt(i).path[l]+'.html'
  if(i===-2)return l?'villes.html':'cities.html'
  if(city&&i>=0&&i<3)return pages[i].path[l]+'-'+city.key+'.html'
  return i<0?(l?'fr.html':'index.html'):pages[i].path[l]+'.html'}
 function pageMeta(i,l,city=null){
+ if(i<=-3){
+  const g=guideAt(i)
+  return {title:g.title[l]+(g.subtitle?' — '+g.subtitle[l]:'')+' | Boarded.ca',description:g.intro[l],image:i===-3?'boarded':catalog[g.service].image+'-wide'}
+ }
  if(i===-2)return {title:directoryTitle[l]+' | Boarded.ca',description:['Browse emergency board-up, vacant property protection and construction hoarding by city, province or territory.','Trouvez les pages de placardage, de protection des bâtiments vacants et de palissades par ville, province ou territoire.'][l]}
  if(city)return {title:catalog[i].name[l]+' '+cityQualifier(city,l)+', '+city.code+' | Boarded.ca',description:cityLead(i,l,city),image:catalog[i].image+'-wide'}
 

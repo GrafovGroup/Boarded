@@ -1,3 +1,4 @@
+const businessPhone={number:'+18336969996',display:'(833) 696-9996'}
 const catalog = [
 {
  image:'store', icon:'Siren',
@@ -60,4 +61,34 @@ const faq=[
  [['Can I arrange inspections for several properties?','Puis-je demander des inspections pour plusieurs immeubles?'],['Yes. Select vacant property protection and recurring inspections. Include the number of properties, their cities and how often you need visits.','Oui. Choisissez la protection de bâtiments vacants et les inspections régulières. Précisez le nombre d’immeubles, les villes et la fréquence des visites.']],
  [['Do you replace the broken glass too?','Remplacez-vous aussi les vitres brisées?'],['Board-up is temporary. Mention any glass or door repairs in the notes so we can check availability for a separate repair quote.','Le placardage est temporaire. Décrivez les réparations souhaitées dans les notes pour que nous puissions vérifier la disponibilité et préparer un devis distinct.']],
  [['How do I order a rink or cutting boards?','Comment commander une patinoire ou des planches?'],['Pick a product and enter the dimensions or quantity in the quote form. Product pricing, shipping and delivery dates are confirmed before you order.','Choisissez un produit et indiquez les dimensions ou la quantité dans la demande de devis. Le prix, les frais de livraison et les dates sont confirmés avant la commande.']]
+]
+
+// A request can include preferences, never a promised price, service or arrival.
+const requestOptions=[
+ [['Before-and-after photos','Photos avant et après les travaux'],['Itemized invoice','Facture détaillée'],['Separate repair quote, if available','Devis de réparation distinct, si possible']],
+ [['Dated photo report','Rapport photo daté'],['Separate pricing for repeat visits','Prix distinct pour les visites régulières']],
+ [['Price for printed graphics','Prix des visuels imprimés'],['Removal as a separate item','Démontage chiffré séparément']],
+ [['Itemized kit contents','Détail des pièces de l’ensemble'],['Delivery cost shown separately','Frais de livraison détaillés']],
+ [['Engraving layout for review','Aperçu de la gravure à approuver'],['Pricing for larger quantities','Tarifs pour de plus grandes quantités']]
+]
+const priceNotes=[
+ ['Two windows in separate frames may need two covers. The size of each opening, height above ground, access and time of day all affect the price.','Deux fenêtres dans des cadres distincts peuvent exiger deux panneaux. Le prix dépend des dimensions, de la hauteur, de l’accès et de l’heure de la visite.',
+ 'We confirm price and timing before dispatch. Ask whether removal is included. Permanent glass or door repairs need a separate quote.','Nous confirmons le prix et le délai avant le déplacement. Demandez si le retrait est inclus. La réparation du verre ou de la porte exige un devis distinct.'],
+ ['The number of openings and the choice of plywood or security panels affect the initial work. Each additional address and inspection adds a visit to plan.','Le nombre d’ouvertures et le choix entre contreplaqué et panneaux de sécurité déterminent les travaux initiaux. Chaque adresse et chaque inspection ajoutent une visite à prévoir.',
+ 'Compare the initial installation with the cost of follow-up visits. Tell us which entrances must stay usable and what you need documented.','Comparez le prix de la pose initiale et celui des visites de suivi. Précisez les entrées à garder accessibles et les éléments à documenter.'],
+ ['Two walls of the same length can cost different amounts. Height, corners, access gates, printing and limits on work hours can change the installation.','Deux palissades de même longueur peuvent coûter des montants différents. La hauteur, les angles, les accès, l’impression et les heures de travail permises influencent la pose.',
+ 'Tell us which faces need graphics. Check whether the quote covers delivery, installation, moves during construction and final removal.','Indiquez les faces à imprimer. Vérifiez si le devis comprend la livraison, la pose, les déplacements pendant le chantier et le démontage.'],
+ ['A longer perimeter needs more boards. The ice surface, yard slope and equipment you already own help determine the liner and kit contents.','Un périmètre plus long exige plus de bandes. La superficie de glace, la pente et les pièces que vous avez déjà influencent le choix de la toile et de l’ensemble.',
+ 'Compare the parts list with what you own. We confirm the liner size, number of boards and shipping to your postal code before you order.','Comparez la liste des pièces avec votre équipement. Nous confirmons les dimensions de la toile, le nombre de bandes et les frais de livraison avant la commande.'],
+ ['Wood, dimensions, engraving and order size affect the unit price. A single logo repeated on every board is a different job from a list of individual names.','Le bois, les dimensions, la gravure et la quantité influencent le prix unitaire. Répéter un logo sur toutes les planches demande un travail différent de celui de graver un nom par planche.',
+ 'Tell us how many different designs you need and when the order must arrive. We confirm the layout and delivery costs before production.','Indiquez le nombre de motifs différents et la date de réception souhaitée. Nous confirmons la mise en page et les frais de livraison avant la production.']
+]
+// Each scenario links to one of the existing guides and only preselects facts the visitor chose.
+const situations=[
+ {guide:0,opening:0,label:['Broken window','Fenêtre cassée'],advice:['Keep clear of loose glass. Tell us the floor and whether a pane is missing. A photo from a safe spot showing the whole frame helps.','Éloignez-vous du verre brisé. Précisez l’étage et indiquez s’il manque une vitre. Une photo du cadre entier prise en lieu sûr peut aider.']},
+ {guide:2,opening:1,label:['Forced door','Porte forcée'],advice:['If you suspect a break-in, stay outside and wait for police clearance. Tell us if this door is the only way out.','En cas d’effraction présumée, restez dehors et attendez le feu vert de la police. Dites-nous si cette porte est la seule issue.']},
+ {guide:1,opening:2,label:['Storefront','Vitrine'],advice:['Keep people away from damaged glass. Tell us how many display sections are exposed and which entrances must stay open.','Tenez les passants à l’écart du verre endommagé. Indiquez le nombre de sections exposées et les entrées à garder libres.']},
+ {guide:4,cause:2,label:['Storm damage','Tempête'],advice:['Stay sheltered during the storm and clear of fallen wires. Once safe, describe each opening and any obstacles to reaching it.','Restez à l’abri pendant l’orage et loin des fils tombés. Une fois en sécurité, décrivez les ouvertures et les obstacles à l’accès.']},
+ {guide:5,cause:3,label:['After a fire','Après un incendie'],advice:['Stay outside the safety perimeter. Before any work starts, tell us which areas the fire service has cleared for access.','Respectez le périmètre de sécurité. Avant les travaux, précisez les endroits où le service incendie a autorisé l’accès.']},
+ {guide:3,service:1,kind:0,label:['Vacant house','Maison vacante'],advice:['Tell us when the house will be empty and who needs access. We can quote one-time protection or recurring inspections.','Précisez la période d’inoccupation et les accès à maintenir. Demandez un devis pour une protection ponctuelle ou des inspections régulières.']}
 ]

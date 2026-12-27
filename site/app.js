@@ -7,7 +7,7 @@ let mode='', current=0
 const t=(en,fr)=>lang?fr:en
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const shared = {person:'',phone:'',email:'',city:'',nearby:''}
-const empty = ()=>({attempt:null,qty:'',width:'',height:'',wood:'',engraving:'',frequency:'',kind:'',date:'',note:'',contact:'phone',selected:[],files:[],urgent:false})
+const empty = ()=>({attempt:null,qty:'',width:'',height:'',wood:'',engraving:'',frequency:'',kind:'',date:'',note:'',contact:'phone',selected:[],preferences:[],files:[],urgent:false})
 let drafts=catalog.map(empty)
 function closeNav(){
  $$('.drop,.mobile').forEach(b=>b.setAttribute('aria-expanded',false))
@@ -71,6 +71,17 @@ function updateFinder(){
  $('#matches').textContent=count+' '+(count===1?t('location','ville'):t('locations','villes'))
  $('#unlisted').hidden=count!==0
 }
+function syncGuides(){
+ if(route!==-3)return
+ let count=0
+ for(const link of $$('[data-topic]')){
+  link.hidden=guideFilter!==0&&Number(link.dataset.topic)!==guideFilter
+  if(!link.hidden)count++
+ }
+ for(const button of $$('[data-filter-guide]'))button.setAttribute('aria-pressed',String(Number(button.dataset.filterGuide)===guideFilter))
+ $('.guideTabs [role=status]').textContent=count+' guides'
+}
+syncGuides()
 function syncFinder(){
  if(route!==-2)return
  $('#findCity').value=filters.q
@@ -99,10 +110,38 @@ function webPath(i,l,city){
  const file=pathFor(i,l,city)
  return window.boardedDelivery&&file==='index.html'?'/':file
 }
+function expandSituation(key){
+ for(const btn of $$('[data-situation]')){
+  const active=btn.dataset.situation===key
+  btn.setAttribute('aria-expanded',String(active))
+  document.getElementById(btn.getAttribute('aria-controls')).hidden=!active
+ }
+}
+function caseRequest(index,photo=false){
+ const pick=situations[index]
+ current=pick.service||0
+ const draft=drafts[current]
+ if(pick.opening!=null&&!draft.selected.includes(pick.opening))draft.selected.push(pick.opening)
+ if(pick.cause!=null||pick.kind!=null)draft.kind=String(pick.cause??pick.kind)
+ if(current===0)draft.urgent=true
+ show(photo?'photos':'form')
+}
+function updateQuickActions(){
+ const dock=$('.quickActions')
+ if(!dock||innerWidth>740)return
+ const lead=$('.hero,.detailHero,.guideMast')
+ const answer=$('.caseAnswer:not([hidden])')?.getBoundingClientRect()
+ const inCase=answer&&answer.bottom>0&&answer.top<innerHeight
+ dock.hidden=!lead||lead.getBoundingClientRect().bottom>0||inCase||$('footer').getBoundingClientRect().top<innerHeight
+}
+window.addEventListener('scroll',updateQuickActions,{passive:true})
+window.addEventListener('resize',updateQuickActions)
+window.addEventListener('pageshow',updateQuickActions)
 function renderPage(i,l,preserve=false,city=null,origin=city){
+ const selectedCase=preserve?$('[data-situation][aria-expanded=true]')?.dataset.situation:null
  setPlace(city,l,origin)
- const expanded=preserve?$$('details[open]').map(x=>x.id):[]
- const anchor=preserve?$$('header,main>section,footer').find(el=>el.getBoundingClientRect().bottom>0):null
+ const expanded=preserve?new Set($$('details[open]').map(x=>x.id)):null
+ const anchor=preserve?$$('header,main>section,main>article,footer').find(el=>el.getBoundingClientRect().bottom>0):null
  const offset=anchor?.getBoundingClientRect().top||0
  route=i
  lang=l
@@ -116,16 +155,29 @@ function renderPage(i,l,preserve=false,city=null,origin=city){
  page.dataset.page=i
  page.dataset.place=city?.key||''
  page.innerHTML=layout(l,i,city)
+ if(selectedCase!=null)expandSituation(selectedCase)
+ updateQuickActions()
+ syncGuides()
+ const canonical=$('link[rel=canonical]')
+ if(window.boardedDelivery){
+  canonical.href=new URL(webPath(i,l,city),location.href).href
+  for(const [key,value] of Object.entries({title:meta.title,description:meta.description,url:canonical.href,locale:l?'fr_CA':'en_CA',type:i<-3?'article':'website',image:location.origin+'/assets/'+(meta.image||'boarded')+'.webp'})){
+   $('meta[property="og:'+key+'"]').content=value
+  }
+  const structured=$('script[type="application/ld+json"]')
+  const {isPartOf}=JSON.parse(structured.textContent)
+  structured.textContent=JSON.stringify(schemaFor(i,l,meta,canonical.href,isPartOf.url))
+ }
  syncFinder()
  syncRoad()
  syncPlanner()
- for(const id of expanded) $('#'+id).open=true
+ if(expanded)for(const item of $$('details'))item.open=expanded.has(item.id)
  if(anchor?.id)window.scrollBy({top:$('#'+anchor.id).getBoundingClientRect().top-offset,behavior:'instant'})
  if(dialog.open)show(mode,true)
 }
 function visit(i,l,hash='',replace=false,city=null){
- // Products have national URLs. Carry a previously selected city in memory only.
- const origin=city||(i>=3||replace?cityByKey.get(contextKey):null)
+ // Products and guides have national URLs. Carry a previously selected city in memory only.
+ const origin=city||(i>=3||i<=-3||replace?cityByKey.get(contextKey):null)
  const target=webPath(i,l,city)+hash, state={route:i,lang:l,city:city?.key,context:origin?.key||''}
  const method=replace?'replaceState':'pushState'
  try{history[method](state,'',target)}
@@ -192,7 +244,7 @@ document.addEventListener('input',e=>{
  drawPlan()
 })
 function requestQuote(urgent=false,photo=false){
- current=route===-2?Number(filters.service||0):route<0?0:route
+ current=route<-3?guideAt(route).service:route===-2?Number(filters.service||0):route<0?0:route
  if(route===-2){
   const term=normalizePlace(filters.q)
   const match=term&&places.find(c=>(!filters.region||filters.region===c.code)&&[...c.name,c.key].some(s=>normalizePlace(s)===term))
@@ -237,7 +289,20 @@ document.addEventListener('click',e=>{
  if(!b)return
  const a=b.dataset
  if(dialog.open&&sending)return
- if(b.tagName==='A'&&(b.target||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||e.button!==0))return
+ if(b.tagName==='A'&&(b.protocol==='tel:'||b.target||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||e.button!==0))return
+ if('situation'in a){
+  const next=b.getAttribute('aria-expanded')==='true'?null:a.situation
+  expandSituation(next)
+  updateQuickActions()
+  if(next!==null){
+   const answer=document.getElementById(b.getAttribute('aria-controls'))
+   if(answer.getBoundingClientRect().bottom>innerHeight-82)answer.scrollIntoView({block:'nearest'})
+  }
+  return
+ }
+ if('caseRequest'in a){caseRequest(Number(a.caseRequest),'casePhoto'in a);return}
+ if('filterGuide'in a){guideFilter=Number(a.filterGuide);syncGuides();return}
+ if('print'in a){window.print();return}
  if('lang'in a){e.preventDefault();switchLanguage();return}
  if('reset'in a){
   Object.assign(filters,{q:'',region:'',service:''})
@@ -254,8 +319,9 @@ document.addEventListener('click',e=>{
  if(b.tagName==='A'&&!b.getAttribute('href').startsWith('#')){
   const file=b.pathname.split('/').pop()
   const directory=file===pathFor(-2,lang)
-  const i=directory?-2:'item'in a?Number(a.item):pages.findIndex((p,k)=>file===pathFor(k,lang)||file.startsWith(p.path[lang]+'-'))
-  const chosen=i>=0&&i<3?places.find(p=>pathFor(i,lang,p)===file):null
+  const guide=[guideIndex,...guides].findIndex(g=>file===g.path[lang]+'.html')
+  const i=guide>=0?-3-guide:directory?-2:'item'in a?Number(a.item):pages.findIndex((p,k)=>file===pathFor(k,lang)||file.startsWith(p.path[lang]+'-'))
+  const chosen=i>=0&&i<3?(places.find(p=>pathFor(i,lang,p)===file)||(route<=-3?cityByKey.get(contextKey):null)):null
   if(directory){
    filters.service=a.directory||''
    filters.q=''

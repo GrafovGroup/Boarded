@@ -4,7 +4,13 @@
 
 Clone this repository and run `node tools/release.cjs` from the project root with Node.js 22 or newer. The build uses only Node's standard library and the files in this repository. The resulting `dist/` directory contains the public site. Upload its contents, including `.htaccess`, to the dedicated Boarded.ca web root on a compatible HTTPS Apache or LiteSpeed host. Keep the project root outside the public directory. Running the release command replaces the generated `dist/` folder.
 
-The English homepage uses `/`. French starts at `/fr.html`. The public site includes 734 canonical pages, a bilingual 404 page, robots.txt and sitemap.xml. The site uses direct multipart Formspree uploads for the team. It sends no automated customer emails. See [delivery](DELIVERY.md).
+The English homepage uses `/`. French starts at `/fr.html`. The public site includes 756 canonical pages, a bilingual 404 page, robots.txt and sitemap.xml. The site uses direct multipart Formspree uploads for the team. It sends no automated customer emails. See [delivery](DELIVERY.md).
+
+The guide directory and ten articles are available in both languages. Edit `site/guides.js` for the copy, sources and cross-links and `tools/guide-art.cjs` for the streetscape and drawings. Keep existing article order and paths stable. Append new articles and update the expected page count in the regression tests. Start the private preview with `node tools/build.cjs` and `.venv/bin/python preview.py`.
+
+The situation picker, service-specific pricing notes and optional request details use `site/content.js`. Run `node tools/situations-check.cjs chrome` and `node tools/situations-check.cjs webkit` against the private preview for the six guided paths and mobile actions. The public form tests check the translated preferences in the intercepted message.
+
+Run `node tools/guides-check.cjs chrome` and `node tools/guides-check.cjs webkit` with the preview server running to check both languages, navigation, filters and quote context. Append `release` to test the static export offline.
 
 Run `node tools/keyword-check.cjs dist` to check every canonical page’s title, service and city slug, visible H1 and opening paragraph. Add an output filename as a second argument to save the results as CSV. The test permits French articles at the start of a sentence, handles accents and the shared city keys for Québec City and Grand Sudbury, and excludes the two language homepages from slug checks.
 

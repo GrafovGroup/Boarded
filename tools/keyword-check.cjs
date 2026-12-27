@@ -27,8 +27,12 @@ for(const l of [0,1]){
   }
  }
 }
+const {guideIndex,guides}=new Function(read('guides.js')+'\nreturn {guideIndex,guides}')()
+for(const l of [0,1])for(const g of [guideIndex,...guides]){
+ targets.set(g.path[l]+'.html',[l,g.title[l],g===guideIndex?'Guide directory':'Article'])
+}
 const sitemap=[...read('sitemap.xml').matchAll(/<loc>https:\/\/boarded\.ca\/([^<]*)<\/loc>/g)].map(m=>m[1]||'index.html')
-assert.equal(sitemap.length,734)
+assert.equal(sitemap.length,756)
 assert.deepEqual(sitemap.sort(),[...targets.keys()].sort())
 const audit=[],failures=[]
 for(const file of sitemap){
@@ -41,10 +45,10 @@ for(const file of sitemap){
  const heading=plain(headings[0][1].replace(/<span class="srOnly">[^<]*<\/span>/g,''))
  const intro=plain(hero.match(/<p\b[^>]*>(.*?)<\/p>/s)[1])
  const begins=s=>(' '+normalize(s)+' ').startsWith(' '+normalize(phrase)+' ')
- const atStart=begins(intro.replace(l?/^(Le|La|Les) /i:/^$/,''))
+ const atStart=begins(intro.replace(l?/^(Le|La|Les|Une|Un) /i:/^(A|An) /i,''))
  const slug=file.slice(0,-5)
  // Keep the original shared geographic keys and readable French contractions.
- const tokens=normalize(phrase).replace(/\bdurgence\b/g,'urgence').replace(/\bquebec city$/,'quebec').replace(/\bgrand sudbury$/,'greater sudbury').split(' ').filter(k=>!['in','a','de','dans','le'].includes(k))
+ const tokens=normalize(phrase).replace(/\bdassurance\b/g,'assurance').replace(/\bdurgence\b/g,'urgence').replace(/\bquebec city$/,'quebec').replace(/\bgrand sudbury$/,'greater sudbury').split(' ').filter(k=>!['in','a','de','dans','le','pour','du'].includes(k))
  const slugOK=type==='Language home'||tokens.every(k=>slug.split('-').includes(k))
  const row=['https://boarded.ca/'+(file==='index.html'?'':file),l?'fr-CA':'en-CA',type,phrase,title,heading,intro,begins(title),slugOK,begins(heading),atStart]
  if(!row.slice(-4).every(Boolean))failures.push(row[0])

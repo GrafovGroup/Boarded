@@ -22,7 +22,7 @@ const formCopy=[
   kind:['Cause of damage','Cause des dommages'],
   values:[['Break-in','Vandalism','Storm','Fire','Accident'],['Effraction','Vandalisme','Tempête','Incendie','Accident']],
   date:['Preferred visit','Visite souhaitée'],
-  photos:['Show the opening and the surrounding frame.','Montrez l’ouverture et son encadrement.'],
+  photos:['From a safe spot, show the whole frame and the damage. Leave out personal documents.','En lieu sûr, montrez le cadre entier et les dégâts. Évitez les documents personnels.'],
   notes:['Access, damage or an approximate size','Accès, dommages ou dimensions approximatives']
  },
  {
@@ -119,6 +119,11 @@ for(const event of ['dragover','dragleave','drop'])dialog.addEventListener(event
  zone.classList.toggle('over',event==='dragover')
  if(event==='drop')addFiles(e.dataTransfer.files)
 })
+function requestPreferences(){
+ const d=drafts[current]
+ return `<fieldset class="preferences"><legend>${t('Also request (optional)','À demander aussi (facultatif)')}</legend>
+ ${requestOptions[current].map((pair,k)=>`<label><input type="checkbox" name="preference" value="${k}" ${d.preferences.includes(k)?'checked':''}>${pair[lang]}</label>`).join('')}</fieldset>`
+}
 function fields(){
  const c=catalog[current],d=drafts[current],copy=formCopy[current]
  const field=(key,name,type='text',opts='')=>`<label>${name}<input name="${key}" type="${type}" value="${esc(key in shared?shared[key]:d[key])}" ${opts}></label>`
@@ -126,6 +131,7 @@ function fields(){
  const location=t(current>=3?'Delivery city or postal code':'City or postal code',current>=3?'Ville ou code postal de livraison':'Ville ou code postal')
  const contact=contactMethod()
  return `<form id="request" novalidate>
+ <p class="callbackNote" ${urgent()?'':'hidden'}>${t('We’ll call to confirm cost and timing before dispatch. For immediate danger, call 911.','Nous rappellerons pour confirmer le prix et le délai avant tout déplacement. En cas de danger immédiat, composez le 911.')}</p>
  <div class="project">
  <label>${t('Service or product','Service ou produit')}<select id="service">${catalog.map((item,i)=>`<option value="${i}" ${current===i?'selected':''}>${item.name[lang]}</option>`).join('')}</select></label>
  ${field('city',location+' *','text','required list="leadCities" maxlength="90" autocomplete="address-level2" placeholder="'+t('City, province or postal code','Ville, province ou code postal')+'"')}
@@ -145,6 +151,7 @@ function fields(){
  </div>
  <div class="reply">
  <fieldset class="photos"><legend>${t('Photos (optional)','Photos (facultatif)')}</legend>${photoPicker()}</fieldset>
+ ${requestPreferences()}
  <fieldset class="contact"><legend>${t('Your contact details','Vos coordonnées')}</legend>
  ${field('person',t('Name','Nom')+' *','text','required maxlength="80" autocomplete="name"')}
  <div class="timing contactChoice" ${urgent()?'hidden':''}>${['phone','email'].map((key,i)=>`<label><input type="radio" name="contact" value="${key}" ${contact===key?'checked':''}>${i?t('Email me','Par courriel'):t('Call me','Par téléphone')}</label>`).join('')}</div>
@@ -166,6 +173,7 @@ function rows(){
  [t('Timing','Délai'),current===0?(d.urgent?t('Urgent','Urgent'):t('Scheduled','Sur rendez-vous')):''],
  [copy.date[lang],urgent()?'':d.date],
  [copy.kind[lang],copy.values[lang][d.kind]],
+ [t('Also requested','Demandes complémentaires'),d.preferences.map(k=>requestOptions[current][k][lang]).join(', ')],
  [t('Options','Options'),d.selected.map(i=>c.choices[lang][i]).join(', ')],
  [c.count[lang],d.qty],[fieldName.width[lang],d.width],[fieldName.height[lang],d.height],
  [fieldName.frequency[lang],cadence[lang][d.frequency]],[fieldName.wood[lang],species[lang][d.wood]],
@@ -290,12 +298,15 @@ dialog.addEventListener('input',e=>{
    if($('[name=nearby]',dialog))$('[name=nearby]',dialog).value=''
   }
   shared[key]=el.value
+ }else if(key==='preference'){
+  d.preferences=$$('input[name=preference]:checked',dialog).map(input=>Number(input.value))
  }else if(key==='urgency'||key==='contact'){
   if(key==='urgency')d.urgent=el.value==='0'
   else d.contact=el.value
   $('#dialogTitle').textContent=formTitle()
   $('.wanted').hidden=$('[name=date]').disabled=urgent()
   $('.contactChoice').hidden=urgent()
+  $('.callbackNote').hidden=!urgent()
   for(const k of ['email','phone']){
    const selected=k===contactMethod()
    $('[name='+k+']').required=selected

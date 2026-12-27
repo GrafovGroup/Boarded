@@ -1,10 +1,11 @@
 const fs = require('fs')
-const sources=['icons','content','pages','places','cities','planner','layout']
+require('./guide-art.cjs')
+const sources=['icons','content','pages','places','cities','guides','planner','layout']
 const src=sources.map(n=>fs.readFileSync('site/'+n+'.js','utf8')).join('\n')
-const {layout,pageMeta,pathFor,pages,places}=new Function(src+';return {layout,pageMeta,pathFor,pages,places}')()
+const {layout,pageMeta,pathFor,guides,pages,places}=new Function(src+';return {layout,pageMeta,pathFor,guides,pages,places}')()
 const pins=places.flatMap(city=>city.roads.map(([,x,y],k)=>`[data-place="${city.key}"] .pin${k}{left:${x/10}%;top:${(y/6).toFixed(2)}%}`))
 fs.writeFileSync('site/markers.css',pins.join('\n'))
-for(let lang=0;lang<2;lang++) for(let i=-2;i<pages.length;i++) for(const city of (i>=0&&i<3?[null,...places]:[null])){
+for(let lang=0;lang<2;lang++) for(let i=-3-guides.length;i<pages.length;i++) for(const city of (i>=0&&i<3?[null,...places]:[null])){
  const {title,description,image}=pageMeta(i,lang,city)
  fs.writeFileSync('site/'+pathFor(i,lang,city),`<!doctype html>
 <html lang="${lang?'fr':'en'}-CA"><head>
