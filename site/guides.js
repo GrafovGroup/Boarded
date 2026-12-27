@@ -189,11 +189,18 @@ const guideQuestions=[
 ]
 const guideCategories=[['All guides','Tous les guides'],['Damage & repairs','Bris et réparations'],['Shops & worksites','Commerces et chantiers'],['Vacant homes & garages','Maisons et garages'],['Costs & records','Prix et documents']]
 let guideFilter=0
+// Keep a static image if scripts are unavailable. The shared motion bundle
+// supplies each animated drawing once, including on pages with related guides.
+function guideImage(name,thumb=false){
+ if(name==='window'&&!thumb)return motionArt.window
+ const scene=motionArt[name]?` data-scene="${name}"`:''
+ return `<img width="330" height="220" src="assets/guides/${name}.svg"${scene}${thumb?' loading="lazy"':''} alt="">`
+}
 function guideLinks(ids,l,level=3){
  return ids.map(id=>{
   const g=guides[id]
   return `<a class="readGuide" href="${pathFor(-4-id,l)}" data-topic="${g.kind+1}">
-   <img width="330" height="220" src="assets/guides/${g.image}.svg" loading="lazy" alt="">
+   ${guideImage(g.image,true)}
    <div><h${level}>${g.title[l]}</h${level}><span>${g.subtitle[l]}</span></div>${icon('ArrowUpRight',23)}</a>`
  }).join('')
 }
@@ -223,7 +230,7 @@ function guidePage(i,l){
  <div class="guideMast"><div class="wrap">
  <div><a class="textlink" href="${back}">${icon('ArrowRight',19)} ${guideIndex.title[l]}</a>
  <h1>${g.title[l]}</h1><p>${g.intro[l]}</p></div>
- ${g.image==='window'?motionArt.window:`<img width="330" height="220" src="assets/guides/${g.image}.svg" alt="">`}</div></div>
+ ${guideImage(g.image)}</div></div>
  <div class="wrap guideBody">
  <div>${g.sections.map(([en,fr,p,q])=>`<section><h2>${t(en,fr)}</h2><p>${t(p,q)}</p></section>`).join('')}
  <div class="guideSources"><strong>${t('Further reading','Pour en savoir plus')}</strong>${g.sources.map(key=>{const [label,url]=guideSources[key][l];return `<a href="${url}" rel="noopener noreferrer" target="_blank">${label} ${icon('ArrowUpRight',17)}</a>`}).join('')}</div></div>

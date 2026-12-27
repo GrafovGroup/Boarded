@@ -19,6 +19,17 @@ const root=prod?'https://boarded.ca/':'http://127.0.0.1:49762/'
   const bad=await p.evaluate(async()=>{
    await document.fonts.ready
    await Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode()}))
+   // Cards in the same row share title, artwork and arrow alignment.
+   const rows=new Map()
+   for(const card of document.querySelectorAll('.readGuide:not([hidden])')){
+    const box=card.getBoundingClientRect(),art=card.firstElementChild.getBoundingClientRect()
+    const text=card.querySelector('h3').getBoundingClientRect(),arrow=card.lastElementChild.getBoundingClientRect()
+    if(card.scrollWidth>card.clientWidth+1||art.right>box.right+1||text.right>box.right+1)return true
+    if(arrow.width&&Math.abs(arrow.top+arrow.height/2-box.top-box.height/2)>1.5)return true
+    const row=rows.get(box.top)
+    if(row&&(Math.abs(row.title-text.top)>1||Math.abs(row.art-art.top)>1))return true
+    rows.set(box.top,{title:text.top,art:art.top})
+   }
    const spots=Array.from(document.querySelectorAll('.spot')).map(a=>a.getBoundingClientRect())
    const nav=[...document.querySelectorAll('.bar > *')].map(a=>a.getBoundingClientRect()).filter(a=>a.width)
    return document.body.scrollWidth>innerWidth+1||[spots,nav].some(rects=>rects.some((r,k)=>k&&rects[k-1].right>r.left))

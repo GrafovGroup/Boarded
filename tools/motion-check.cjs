@@ -2,6 +2,7 @@ const {chromium,webkit}=require('playwright')
 const assert=require('node:assert/strict')
 const wk=process.argv.includes('webkit'),remote=process.argv.includes('remote')
 const base=remote?'https://boarded.ca/':'http://127.0.0.1:49762/'
+const scenes={window:'cover-opening',door:'close-door',shop:'unroll',storm:'showers',fire:'flame-rise',house:'attic-light'}
 const routes=[
  ['index','fr'],['broken-window','fenetre-cassee'],
  ['board-up-guides','guides-de-placardage'],
@@ -31,7 +32,7 @@ const routes=[
     const expected=['shield-in','fasten']
     if(i===0)expected.push('headline-in')
     if(i<4){
-     const scene=i===2?'.motionStreet':'.motionWindow'
+     const scene=i===2?'.motionStreet':i===1?'.guideMast .motionWindow':'.caseOptions .motionWindow'
      await p.locator(scene).scrollIntoViewIfNeeded()
      await p.waitForSelector(scene+'.inView')
      if(i===2){
@@ -44,6 +45,23 @@ const routes=[
     }
     await p.waitForFunction(list=>list.every(name=>window.played.includes(name)),expected)
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+    assert(await p.evaluate(()=>{
+     const ids=[...document.querySelectorAll('svg [id]')].map(e=>e.id)
+     return new Set(ids).size===ids.length
+    }),'duplicate SVG paint IDs')
+    if(i===0||i===3){
+     await p.locator('.caseOptions').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
+     await p.waitForFunction(names=>names.every(name=>window.played.includes(name)),Object.values(scenes))
+     assert.deepEqual(await p.locator('.caseOptions svg[data-scene].inView').evaluateAll(els=>els.map(e=>e.dataset.scene)),Object.keys(scenes))
+    }
+    if(i===2){
+     for(const [key,animation] of Object.entries(scenes)){
+      const link=p.locator('.readGuide').filter({has:p.locator('[data-scene="'+key+'"]')})
+      if(width===390)await link.focus()
+      else await link.hover()
+      await p.waitForFunction(name=>window.played.includes(name),animation)
+     }
+    }
     if(i===0||i===3){
      const choice=p.locator('.caseOptions button').first()
      await choice.focus()
@@ -55,6 +73,7 @@ const routes=[
      assert(await p.evaluate(()=>document.getAnimations().every(a=>a.playState!=='running')))
     }
     await p.emulateMedia({reducedMotion:'reduce'})
+    assert(await p.evaluate(()=>[...document.querySelectorAll('[data-scene]')].every(s=>!s.getAnimations({subtree:true}).length)))
     await p.locator('.tools .lang').first().click()
     await p.waitForSelector('html[lang="'+(lang?'en':'fr')+'-CA"]')
     assert(await p.evaluate(()=>[...document.querySelectorAll('.motionShield path,.motionWindow .cover,.motionStreet .sun,.motionStreet .light,.intro em')].every(el=>{

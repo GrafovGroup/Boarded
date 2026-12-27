@@ -84,13 +84,42 @@ const sceneObserver='IntersectionObserver' in window?new IntersectionObserver(en
 function syncScenes(){
  sceneObserver?.disconnect()
  if(motionSetting.matches)return
- for(const scene of $$('.motionWindow,.motionStreet')){
+ // A guide thumbnail and an incident button can share the same artwork.
+ // Give each copy its own SVG paint IDs and leave the static fallback intact
+ // when motion is disabled.
+ for(const [index,img] of $$('img[data-scene]').entries()){
+  const name=img.dataset.scene
+  const art=motionArt[name]
+  if(!art)continue
+  const template=document.createElement('template')
+  template.innerHTML=art.replaceAll('id="','id="scene'+index+'-').replaceAll('url(#','url(#scene'+index+'-')
+  const scene=template.content.firstElementChild
+  img.replaceWith(scene)
+ }
+ for(const scene of $$('svg[data-scene],.motionStreet')){
+  if(scene.closest('.readGuide'))continue
   if(!sceneObserver)scene.classList.add('inView')
   else sceneObserver.observe(scene)
  }
 }
 syncScenes()
 motionSetting.addEventListener?.('change',syncScenes)
+// Preview a guide on deliberate hover or keyboard focus. Let visitors replay
+// a completed card without changing its expanded state or intercepting taps.
+function previewScene(event){
+ if(motionSetting.matches||event.pointerType==='touch')return
+ const trigger=event.target.closest('.readGuide,[data-situation]')
+ if(!trigger||trigger.contains(event.relatedTarget))return
+ const scene=$('svg[data-scene]',trigger)
+ if(!scene||scene.getAnimations?.({subtree:true}).length)return
+ if(scene.classList.contains('inView')){
+  scene.classList.remove('inView')
+  scene.getBoundingClientRect()
+ }
+ scene.classList.add('inView')
+}
+document.addEventListener('pointerover',previewScene)
+document.addEventListener('focusin',previewScene)
 function syncGuides(){
  if(route!==-3)return
  let count=0

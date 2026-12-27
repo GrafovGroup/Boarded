@@ -94,7 +94,7 @@ function situationPicker(l){
  <div class="sectionhead"><h2>${t('What happened?','Que s’est-il passé?')}</h2>
  <a href="${guidePath('board-up-cost',l)}" class="textlink">${t('Board-up costs','Prix du placardage')} ${icon('ArrowRight',17)}</a></div>
  <div class="caseOptions">${situations.map(({label,guide},k)=>`<button type="button" data-situation="${k}" aria-controls="situation-${k}" aria-expanded="false">
- ${guide===0?motionArt.window:`<img width="90" height="60" src="assets/guides/${guides[guide].image}.svg" alt="">`}${label[l]} ${icon('ChevronDown',16)}</button>`).join('')}</div>
+ ${guideImage(guides[guide].image)}${label[l]} ${icon('ChevronDown',16)}</button>`).join('')}</div>
  ${situations.map(({label,guide,service,advice},k)=>`<div class="caseAnswer" id="situation-${k}" hidden>
  <div><h3>${label[l]}</h3><p>${advice[l]}</p>
  <a class="textlink" href="${pathFor(-4-guide,l)}">${guides[guide].subtitle[l]} ${icon('ArrowRight',17)}</a></div>
