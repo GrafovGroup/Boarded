@@ -1,0 +1,722 @@
+[
+ {
+  "name": "Toronto",
+  "code": "ON",
+  "group": 0,
+  "id": "3520005"
+ },
+ {
+  "name": "Mississauga",
+  "code": "ON",
+  "group": 0,
+  "id": "3521005"
+ },
+ {
+  "name": "Brampton",
+  "code": "ON",
+  "group": 0,
+  "id": "3521010"
+ },
+ {
+  "name": "Vaughan",
+  "code": "ON",
+  "group": 0,
+  "id": "3519028"
+ },
+ {
+  "name": "Markham",
+  "code": "ON",
+  "group": 0,
+  "id": "3519036"
+ },
+ {
+  "name": "Richmond Hill",
+  "code": "ON",
+  "group": 0,
+  "id": "3519038"
+ },
+ {
+  "name": "Pickering",
+  "code": "ON",
+  "group": 0,
+  "id": "3518001"
+ },
+ {
+  "name": "Ajax",
+  "code": "ON",
+  "group": 0,
+  "id": "3518005"
+ },
+ {
+  "name": "Whitby",
+  "code": "ON",
+  "group": 0,
+  "id": "3518009"
+ },
+ {
+  "name": "Oshawa",
+  "code": "ON",
+  "group": 0,
+  "id": "3518013"
+ },
+ {
+  "name": "Clarington",
+  "code": "ON",
+  "group": 0,
+  "id": "3518017"
+ },
+ {
+  "name": "Caledon",
+  "code": "ON",
+  "group": 0,
+  "id": "3521024"
+ },
+ {
+  "name": "Hamilton",
+  "code": "ON",
+  "group": 1,
+  "id": "3525005"
+ },
+ {
+  "name": "Burlington",
+  "code": "ON",
+  "group": 1,
+  "id": "3524002"
+ },
+ {
+  "name": "Oakville",
+  "code": "ON",
+  "group": 1,
+  "id": "3524001"
+ },
+ {
+  "name": "Milton",
+  "code": "ON",
+  "group": 1,
+  "id": "3524009"
+ },
+ {
+  "name": "Halton Hills",
+  "code": "ON",
+  "group": 1,
+  "id": "3524015"
+ },
+ {
+  "name": "St. Catharines",
+  "code": "ON",
+  "group": 1,
+  "id": "3526053"
+ },
+ {
+  "name": "Niagara Falls",
+  "code": "ON",
+  "group": 1,
+  "id": "3526043"
+ },
+ {
+  "name": "Welland",
+  "code": "ON",
+  "group": 1,
+  "id": "3526032"
+ },
+ {
+  "name": "Grimsby",
+  "code": "ON",
+  "group": 1,
+  "id": "3526065"
+ },
+ {
+  "name": "Fort Erie",
+  "code": "ON",
+  "group": 1,
+  "id": "3526003"
+ },
+ {
+  "name": "Kitchener",
+  "code": "ON",
+  "group": 2,
+  "id": "3530013"
+ },
+ {
+  "name": "Waterloo",
+  "code": "ON",
+  "group": 2,
+  "id": "3530016"
+ },
+ {
+  "name": "Cambridge",
+  "code": "ON",
+  "group": 2,
+  "id": "3530010"
+ },
+ {
+  "name": "Guelph",
+  "code": "ON",
+  "group": 2,
+  "id": "3523008"
+ },
+ {
+  "name": "Stratford",
+  "code": "ON",
+  "group": 2,
+  "id": "3531011"
+ },
+ {
+  "name": "Brantford",
+  "code": "ON",
+  "group": 2,
+  "id": "3529006"
+ },
+ {
+  "name": "London",
+  "code": "ON",
+  "group": 3,
+  "id": "3539036"
+ },
+ {
+  "name": "Windsor",
+  "code": "ON",
+  "group": 3,
+  "id": "3537039"
+ },
+ {
+  "name": "Chatham-Kent",
+  "code": "ON",
+  "group": 3,
+  "id": "3536020"
+ },
+ {
+  "name": "Sarnia",
+  "code": "ON",
+  "group": 3,
+  "id": "3538030"
+ },
+ {
+  "name": "Woodstock",
+  "code": "ON",
+  "group": 3,
+  "id": "3532042"
+ },
+ {
+  "name": "St. Thomas",
+  "code": "ON",
+  "group": 3,
+  "id": "3534021"
+ },
+ {
+  "name": "Leamington",
+  "code": "ON",
+  "group": 3,
+  "id": "3537003"
+ },
+ {
+  "name": "Barrie",
+  "code": "ON",
+  "group": 4,
+  "id": "3543042"
+ },
+ {
+  "name": "Orillia",
+  "code": "ON",
+  "group": 4,
+  "id": "3543052"
+ },
+ {
+  "name": "Newmarket",
+  "code": "ON",
+  "group": 4,
+  "id": "3519048"
+ },
+ {
+  "name": "Peterborough",
+  "code": "ON",
+  "group": 4,
+  "id": "3515014"
+ },
+ {
+  "name": "Aurora",
+  "code": "ON",
+  "group": 4,
+  "id": "3519046"
+ },
+ {
+  "name": "Kawartha Lakes",
+  "code": "ON",
+  "group": 4,
+  "id": "3516010"
+ },
+ {
+  "name": "Collingwood",
+  "code": "ON",
+  "group": 4,
+  "id": "3543031"
+ },
+ {
+  "name": "Ottawa",
+  "code": "ON",
+  "group": 5,
+  "id": "3506008"
+ },
+ {
+  "name": "Kingston",
+  "code": "ON",
+  "group": 5,
+  "id": "3510010"
+ },
+ {
+  "name": "Belleville",
+  "code": "ON",
+  "group": 5,
+  "id": "3512005"
+ },
+ {
+  "name": "Quinte West",
+  "code": "ON",
+  "group": 5,
+  "id": "3512015"
+ },
+ {
+  "name": "Cornwall",
+  "code": "ON",
+  "group": 5,
+  "id": "3501012"
+ },
+ {
+  "name": "Greater Sudbury",
+  "code": "ON",
+  "group": 5,
+  "id": "3553005"
+ },
+ {
+  "name": "Thunder Bay",
+  "code": "ON",
+  "group": 5,
+  "id": "3558004"
+ },
+ {
+  "name": "North Bay",
+  "code": "ON",
+  "group": 5,
+  "id": "3548044"
+ },
+ {
+  "name": "Sault Ste. Marie",
+  "code": "ON",
+  "group": 5,
+  "id": "3557061"
+ },
+ {
+  "name": "Timmins",
+  "code": "ON",
+  "group": 5,
+  "id": "3556027"
+ },
+ {
+  "name": "Montréal",
+  "code": "QC",
+  "group": 6,
+  "id": "2466023"
+ },
+ {
+  "name": "Québec",
+  "code": "QC",
+  "group": 6,
+  "id": "2423027"
+ },
+ {
+  "name": "Laval",
+  "code": "QC",
+  "group": 6,
+  "id": "2465005"
+ },
+ {
+  "name": "Gatineau",
+  "code": "QC",
+  "group": 6,
+  "id": "2481017"
+ },
+ {
+  "name": "Longueuil",
+  "code": "QC",
+  "group": 6,
+  "id": "2458227"
+ },
+ {
+  "name": "Sherbrooke",
+  "code": "QC",
+  "group": 6,
+  "id": "2443027"
+ },
+ {
+  "name": "Lévis",
+  "code": "QC",
+  "group": 6,
+  "id": "2425213"
+ },
+ {
+  "name": "Saguenay",
+  "code": "QC",
+  "group": 6,
+  "id": "2494068"
+ },
+ {
+  "name": "Trois-Rivières",
+  "code": "QC",
+  "group": 6,
+  "id": "2437067"
+ },
+ {
+  "name": "Terrebonne",
+  "code": "QC",
+  "group": 6,
+  "id": "2464008"
+ },
+ {
+  "name": "Drummondville",
+  "code": "QC",
+  "group": 6,
+  "id": "2449058"
+ },
+ {
+  "name": "Brossard",
+  "code": "QC",
+  "group": 6,
+  "id": "2458007"
+ },
+ {
+  "name": "Saint-Jean-sur-Richelieu",
+  "code": "QC",
+  "group": 6,
+  "id": "2456083"
+ },
+ {
+  "name": "Repentigny",
+  "code": "QC",
+  "group": 6,
+  "id": "2460013"
+ },
+ {
+  "name": "Vancouver",
+  "code": "BC",
+  "group": 7,
+  "id": "5915022"
+ },
+ {
+  "name": "Surrey",
+  "code": "BC",
+  "group": 7,
+  "id": "5915004"
+ },
+ {
+  "name": "Victoria",
+  "code": "BC",
+  "group": 7,
+  "id": "5917034"
+ },
+ {
+  "name": "Kelowna",
+  "code": "BC",
+  "group": 7,
+  "id": "5935010"
+ },
+ {
+  "name": "Burnaby",
+  "code": "BC",
+  "group": 7,
+  "id": "5915025"
+ },
+ {
+  "name": "Richmond",
+  "code": "BC",
+  "group": 7,
+  "id": "5915015"
+ },
+ {
+  "name": "Abbotsford",
+  "code": "BC",
+  "group": 7,
+  "id": "5909052"
+ },
+ {
+  "name": "Mission",
+  "code": "BC",
+  "group": 7,
+  "id": "5909056"
+ },
+ {
+  "name": "Coquitlam",
+  "code": "BC",
+  "group": 7,
+  "id": "5915034"
+ },
+ {
+  "name": "Langley",
+  "code": "BC",
+  "group": 7,
+  "id": "5915001"
+ },
+ {
+  "name": "Saanich",
+  "code": "BC",
+  "group": 7,
+  "id": "5917021"
+ },
+ {
+  "name": "Delta",
+  "code": "BC",
+  "group": 7,
+  "id": "5915011"
+ },
+ {
+  "name": "Kamloops",
+  "code": "BC",
+  "group": 7,
+  "id": "5933042"
+ },
+ {
+  "name": "Nanaimo",
+  "code": "BC",
+  "group": 7,
+  "id": "5921007"
+ },
+ {
+  "name": "Chilliwack",
+  "code": "BC",
+  "group": 7,
+  "id": "5909020"
+ },
+ {
+  "name": "Prince George",
+  "code": "BC",
+  "group": 7,
+  "id": "5953023"
+ },
+ {
+  "name": "Maple Ridge",
+  "code": "BC",
+  "group": 7,
+  "id": "5915075"
+ },
+ {
+  "name": "North Vancouver",
+  "code": "BC",
+  "group": 7,
+  "id": "5915046"
+ },
+ {
+  "name": "New Westminster",
+  "code": "BC",
+  "group": 7,
+  "id": "5915029"
+ },
+ {
+  "name": "Calgary",
+  "code": "AB",
+  "group": 8,
+  "id": "4806016"
+ },
+ {
+  "name": "Edmonton",
+  "code": "AB",
+  "group": 8,
+  "id": "4811061"
+ },
+ {
+  "name": "Red Deer",
+  "code": "AB",
+  "group": 8,
+  "id": "4808011"
+ },
+ {
+  "name": "Lethbridge",
+  "code": "AB",
+  "group": 8,
+  "id": "4802012"
+ },
+ {
+  "name": "Medicine Hat",
+  "code": "AB",
+  "group": 8,
+  "id": "4801006"
+ },
+ {
+  "name": "Grande Prairie",
+  "code": "AB",
+  "group": 8,
+  "id": "4819012"
+ },
+ {
+  "name": "Airdrie",
+  "code": "AB",
+  "group": 8,
+  "id": "4806021"
+ },
+ {
+  "name": "Fort McMurray",
+  "code": "AB",
+  "group": 8,
+  "id": "4816037"
+ },
+ {
+  "name": "St. Albert",
+  "code": "AB",
+  "group": 8,
+  "id": "4811062"
+ },
+ {
+  "name": "Regina",
+  "code": "SK",
+  "group": 8,
+  "id": "4706027"
+ },
+ {
+  "name": "Saskatoon",
+  "code": "SK",
+  "group": 8,
+  "id": "4711066"
+ },
+ {
+  "name": "Moose Jaw",
+  "code": "SK",
+  "group": 8,
+  "id": "4707039"
+ },
+ {
+  "name": "Winnipeg",
+  "code": "MB",
+  "group": 8,
+  "id": "4611040"
+ },
+ {
+  "name": "Brandon",
+  "code": "MB",
+  "group": 8,
+  "id": "4607062"
+ },
+ {
+  "name": "Moncton",
+  "code": "NB",
+  "group": 9,
+  "id": "1327034"
+ },
+ {
+  "name": "Fredericton",
+  "code": "NB",
+  "group": 9,
+  "id": "1331069"
+ },
+ {
+  "name": "Saint John",
+  "code": "NB",
+  "group": 9,
+  "id": "1329050"
+ },
+ {
+  "name": "Halifax",
+  "code": "NS",
+  "group": 9,
+  "id": "1209034"
+ },
+ {
+  "name": "Sydney",
+  "code": "NS",
+  "group": 9,
+  "id": "1217030"
+ },
+ {
+  "name": "Charlottetown",
+  "code": "PE",
+  "group": 9,
+  "id": "1102075"
+ },
+ {
+  "name": "St. John's",
+  "code": "NL",
+  "group": 9,
+  "id": "1001519"
+ },
+ {
+  "name": "Whitehorse",
+  "code": "YT",
+  "group": 10,
+  "id": "6001009"
+ },
+ {
+  "name": "Yellowknife",
+  "code": "NT",
+  "group": 10,
+  "id": "6106023"
+ },
+ {
+  "name": "Iqaluit",
+  "code": "NU",
+  "group": 10,
+  "id": "6204003"
+ },
+ {
+  "name": "Corner Brook",
+  "id": "1005018",
+  "code": "NL",
+  "group": 8
+ },
+ {
+  "name": "Summerside",
+  "id": "1103025",
+  "code": "PE",
+  "group": 8
+ },
+ {
+  "name": "Truro",
+  "id": "1210006",
+  "code": "NS",
+  "group": 8
+ },
+ {
+  "name": "Thompson",
+  "id": "4622026",
+  "code": "MB",
+  "group": 8
+ },
+ {
+  "name": "Prince Albert",
+  "id": "4715066",
+  "code": "SK",
+  "group": 8
+ },
+ {
+  "name": "Dieppe",
+  "id": "1327036",
+  "code": "NB",
+  "group": 8
+ },
+ {
+  "name": "Granby",
+  "id": "2447017",
+  "code": "QC",
+  "group": 8
+ },
+ {
+  "name": "Saint-Jérôme",
+  "id": "2475017",
+  "code": "QC",
+  "group": 8
+ },
+ {
+  "name": "Saint-Hyacinthe",
+  "id": "2454048",
+  "code": "QC",
+  "group": 8
+ },
+ {
+  "name": "Vernon",
+  "id": "5937014",
+  "code": "BC",
+  "group": 8
+ },
+ {
+  "name": "Leduc",
+  "id": "4811016",
+  "code": "AB",
+  "group": 8
+ }
+]

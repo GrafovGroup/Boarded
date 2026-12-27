@@ -1,0 +1,15 @@
+Options -Indexes
+DirectoryIndex index.html
+RewriteEngine On
+RewriteRule ^\.well-known/ - [L]
+RewriteCond %{THE_REQUEST} \s/+index\.html[?\s] [NC]
+RewriteRule ^index\.html$ https://boarded.ca/ [R=301,L]
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} !^boarded\.ca$ [NC]
+RewriteRule ^ https://boarded.ca%{REQUEST_URI} [R=301,L]
+ErrorDocument 404 /404.html
+<IfModule mod_headers.c>
+ Header set X-Content-Type-Options "nosniff"
+ Header set Referrer-Policy "strict-origin-when-cross-origin"
+ Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>

@@ -1,0 +1,37 @@
+# Boarded.ca
+
+## Build and restore
+
+Clone this repository and run `node tools/release.cjs` from the project root with Node.js 22 or newer. The build uses only Node's standard library and the files in this repository. The resulting `dist/` directory contains the public site. Upload its contents, including `.htaccess`, to the dedicated Boarded.ca web root on a compatible HTTPS Apache or LiteSpeed host. Keep the project root outside the public directory. Running the release command replaces the generated `dist/` folder.
+
+The English homepage uses `/`. French starts at `/fr.html`. The public site includes 734 canonical pages, a bilingual 404 page, robots.txt and sitemap.xml. The site uses direct multipart Formspree uploads for the team. It sends no automated customer emails. See [delivery](DELIVERY.md).
+
+To check the release in Chrome and WebKit, install Playwright and Sharp, provide Chrome and install the Playwright WebKit browser. Run `node tools/public-check.cjs` and `node tools/public-check.cjs webkit`. Both commands exercise all five forms in both languages with external traffic intercepted.
+
+## Preview
+
+Run `node tools/build.cjs` to regenerate the local static preview inside `site/`. The release command does this too. For local submissions see [preview instructions](PREVIEW.md). The preview keeps the public submission script disabled.
+
+## Bilingual lead forms
+
+[Local preview and inbox instructions](PREVIEW.md) · [Toronto emergency request](http://127.0.0.1:49762/emergency-board-up-toronto.html#urgent) · [Demande à Montréal](http://127.0.0.1:49762/placardage-urgence-montreal.html#urgent)
+
+After installing the preview requirements, run `.venv/bin/python preview.py` from this workspace. The private loopback server activates local test submissions. Opening [English](site/index.html) or [French](site/fr.html) directly supports offline drafts only.
+
+- The form logic in `site/inquiry.js` uses the page context and planner state in `site/app.js`. Direct links support `#quote` or `#urgent` on emergency pages. No contact details are added to URLs.
+- Each service or product has separate questions, quantities, dates and optional attachments. Urgent board-up and phone follow-up require a callback number. Email is required only when the customer selects email follow-up. Photo and project drafts are separated by page city and offering. Contact details persist across drafts in the open tab. The directory recognises an exact city search and the selected service. National pages accept a city or postal code.
+- Run `node tools/forms-check.cjs` and `node tools/forms-check.cjs webkit` with the virtual environment active, Playwright, Sharp, Chrome and WebKit. Each test starts a separate preview server with a temporary inbox, checks all ten language and offering combinations with actual image uploads, and removes its test data.
+
+## City directory
+
+
+The 120 selected cities and communities include all 10 provinces and 3 territories. Each has three services in two languages, or 720 local pages. The two directories and 12 existing pages bring the total to 734. Listings are for inquiries and do not establish local staffing, service availability or response times. Before launch verify each market and operational scope.
+
+- Use the Cities menu or a service page’s city link. The search ignores accents, punctuation and spaces. Select a province or territory and service to narrow the list. The map shows three street references in a portion of each city. Select one or enter a nearby intersection. No address lookup, external map tiles or location tracking are used.
+- The source for the local geography is the [Statistics Canada 2025 Road Network File](https://www150.statcan.gc.ca/n1/en/catalogue/92-500-X2025001), including local extracts from the portfolio geography cache and additional road queries from the same public data. The extracts are generalized for visual orientation. They are not routing instructions or service boundaries. Street labels can omit directional suffixes. The maps credit Statistics Canada in both languages.
+
+Maps are based on the [Statistics Canada 2025 Road Network File](https://www150.statcan.gc.ca/n1/en/catalogue/92-500-X2025001). The geographic data and SVGs needed by the site are already included. These maps illustrate nearby roads for intake and are not routing instructions.
+
+## Editing
+
+Edit the bilingual catalog in `site/content.js`, page content in `site/pages.js`, shared layout in `site/layout.js` and city content in `site/cities.js`. Interactive state and validation live in `site/app.js` and `site/inquiry.js`. Regenerate the release after changes.

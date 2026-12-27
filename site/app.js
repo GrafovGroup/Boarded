@@ -1,0 +1,283 @@
+'use strict'
+const $ = (s,root=document)=>root.querySelector(s)
+const $$ = (s,root=document)=>Array.from(root.querySelectorAll(s))
+const dialog = $('#dialog')
+let lang = document.documentElement.lang.startsWith('fr')?1:0
+let mode='', current=0
+const t=(en,fr)=>lang?fr:en
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const shared = {person:'',phone:'',email:'',city:'',nearby:''}
+const empty = ()=>({attempt:null,qty:'',width:'',height:'',wood:'',engraving:'',frequency:'',kind:'',date:'',note:'',contact:'phone',selected:[],files:[],urgent:false})
+let drafts=catalog.map(empty)
+function closeNav(){
+ $$('.drop,.mobile').forEach(b=>b.setAttribute('aria-expanded',false))
+ $$('.submenu').forEach(m=>m.hidden=true)
+ $('#nav').classList.remove('show')
+ $('.mobile').innerHTML=icon('Menu',27)
+}
+let route=Number($('#page').dataset.page)
+const cityByKey=new Map(places.map(city=>[city.key,city]))
+const savedLocations=new Map()
+let contextKey=null
+function activateDraft(key,defaultCity=''){
+ if(contextKey===key)return
+ if(contextKey!==null)savedLocations.set(contextKey,{city:shared.city,nearby:shared.nearby,drafts})
+ contextKey=key
+ const saved=savedLocations.get(key)
+ drafts=saved?.drafts||catalog.map(empty)
+ shared.city=saved?.city??defaultCity
+ shared.nearby=saved?.nearby||''
+}
+function clearDrafts(){
+ for(const group of [drafts,...Array.from(savedLocations.values(),s=>s.drafts)]){
+  for(const d of group){
+   d.files.forEach(f=>URL.revokeObjectURL(f.url))
+   Object.assign(d,empty())
+  }
+ }
+ for(const k in shared) shared[k]=''
+ savedLocations.clear()
+ if(place)shared.city=locationLabel(place,lang)
+ current=0
+}
+const filters={q:'',region:'',service:''}
+let place=cityByKey.get($('#page').dataset.place)||null
+function setPlace(next,l,origin=next){
+ place=next
+ activateDraft(origin?.key||'',origin?locationLabel(origin,l):'')
+ if(origin&&(!shared.city||[0,1].some(j=>shared.city===locationLabel(origin,j))))shared.city=locationLabel(origin,l)
+}
+function syncRoad(){
+ if(!place||!$('#nearby'))return
+ $('#nearby').value=shared.nearby
+ $$('[data-road]').forEach(b=>b.setAttribute('aria-pressed',String(place.roads[Number(b.dataset.road)][0]===shared.nearby)))
+}
+function updateFinder(){
+ if(route!==-2)return
+ const q=normalizePlace(filters.q)
+ let count=0
+ for(const section of $$('.region')){
+  const code=section.dataset.code
+  let any=false
+  for(const row of $$('.cityRow',section)){
+   const c=cityByKey.get(row.dataset.key)
+   row.hidden=(filters.region&&filters.region!==code)||![...c.name,c.key].some(s=>normalizePlace(s).includes(q))
+   if(!row.hidden){count++;any=true}
+   for(const a of $$('a',row))a.hidden=!!filters.service&&a.dataset.item!==filters.service
+  }
+  section.hidden=!any
+ }
+ $('.finder').classList.toggle('filtered',!!filters.service)
+ $('#matches').textContent=count+' '+(count===1?t('location','ville'):t('locations','villes'))
+ $('#unlisted').hidden=count!==0
+}
+function syncFinder(){
+ if(route!==-2)return
+ $('#findCity').value=filters.q
+ $('#findRegion').value=filters.region
+ $('#findService').value=filters.service
+ updateFinder()
+}
+document.addEventListener('input',e=>{
+ if(e.target.id==='nearby'){
+  shared.nearby=e.target.value
+  syncRoad()
+ }
+ if(e.target.closest('.filters')){
+  filters.q=$('#findCity').value
+  filters.region=$('#findRegion').value
+  filters.service=$('#findService').value
+  updateFinder()
+ }
+})
+setPlace(place,lang)
+const previousLocation=()=>({route,lang,city:place?.key,context:contextKey})
+const onDisk=location.protocol==='file:'
+const atStart=()=>history.replaceState(previousLocation(),'',location.href)
+atStart()
+function webPath(i,l,city){
+ const file=pathFor(i,l,city)
+ return window.boardedDelivery&&file==='index.html'?'/':file
+}
+function renderPage(i,l,preserve=false,city=null,origin=city){
+ setPlace(city,l,origin)
+ const expanded=preserve?$$('details[open]').map(x=>x.id):[]
+ const anchor=preserve?$$('header,main>section,footer').find(el=>el.getBoundingClientRect().bottom>0):null
+ const offset=anchor?.getBoundingClientRect().top||0
+ route=i
+ lang=l
+ const meta=pageMeta(i,l,city)
+ document.documentElement.lang=t('en-CA','fr-CA')
+ document.title=meta.title
+ $('meta[name=description]').content=meta.description
+ $('link[rel=canonical]').setAttribute('href',webPath(i,l,city))
+ $$('link[rel=alternate]').forEach((link,k)=>link.setAttribute('href',webPath(i,k===1?1:0,city)))
+ const page=$('#page')
+ page.dataset.page=i
+ page.dataset.place=city?.key||''
+ page.innerHTML=layout(l,i,city)
+ syncFinder()
+ syncRoad()
+ syncPlanner()
+ for(const id of expanded) $('#'+id).open=true
+ if(anchor?.id)window.scrollBy({top:$('#'+anchor.id).getBoundingClientRect().top-offset,behavior:'instant'})
+ if(dialog.open)show(mode,true)
+}
+function visit(i,l,hash='',replace=false,city=null){
+ // Products have national URLs. Carry a previously selected city in memory only.
+ const origin=city||(i>=3||replace?cityByKey.get(contextKey):null)
+ const target=webPath(i,l,city)+hash, state={route:i,lang:l,city:city?.key,context:origin?.key||''}
+ const method=replace?'replaceState':'pushState'
+ try{history[method](state,'',target)}
+ catch(err){
+  if(!onDisk||err.name!=='SecurityError')throw err
+  if(!replace){location.href=target;return}
+  // Some browsers restrict file URL changes. Keep the in-memory draft intact.
+  history.replaceState(state,'',location.href)
+ }
+ renderPage(i,l,replace,city,origin)
+ if(!replace){
+  $('#main').focus({preventScroll:true})
+  const targetSection=hash&&document.getElementById(hash.slice(1))
+  if(targetSection)targetSection.scrollIntoView({behavior:'instant'})
+  else window.scrollTo({top:0,behavior:'instant'})
+ }
+}
+function switchLanguage(){
+ const focusLanguage=document.activeElement.matches('header .lang')
+ visit(route,1-lang,location.hash,true,place)
+ if(focusLanguage&&!dialog.open)$('header .lang').focus({preventScroll:true})
+}
+window.addEventListener('popstate',e=>{
+ if(dialog.open)dialog.close()
+ const state=e.state
+ if(state&&Number.isInteger(state.route)){
+  if(state.route!==route||state.lang!==lang||state.city!==place?.key||state.context!==contextKey)renderPage(state.route,state.lang,false,cityByKey.get(state.city)||null,cityByKey.get(state.context)||null)
+ }else atStart()
+})
+function syncPlanner(){
+ if(route<0)return
+ $('#controls').innerHTML=planControls(route,lang,drafts[route])
+ drawPlan()
+}
+function drawPlan(){
+ $('#diagram').innerHTML=diagram(route,lang,drafts[route])
+ $('#result').innerHTML=calculation(route,lang,drafts[route])
+}
+function changeOption(i,el,group,key){
+ const d=drafts[i],prefix=group===dialog?'':'plan-'
+ const options=$$('input[name="'+prefix+'pick"]',group)
+ if(key==='pick'){
+  if(i===3&&el.checked){
+   if(el.value==='0')options.slice(1).forEach(o=>o.checked=false)
+   else options[0].checked=false
+  }
+  if(i===1&&!options[2].checked){
+   d.frequency=''
+   $('select[name="'+prefix+'frequency"]',group).value=''
+  }
+ }else{
+  d[key]=el.value
+  if(i===1&&key==='frequency'&&el.value)options[2].checked=true
+ }
+ d.selected=options.filter(o=>o.checked).map(o=>Number(o.value))
+}
+document.addEventListener('input',e=>{
+ const el=e.target
+ if(!el.closest('#controls'))return
+ changeOption(route,el,$('#controls'),el.name.slice(5))
+ const invalid=$$('#controls input[type=number]').filter(x=>!x.validity.valid)
+ for(const field of $$('#controls input[type=number]'))field.setAttribute('aria-invalid',String(invalid.includes(field)))
+ $('#planError').textContent=invalid.length?t('Enter whole numbers from 1 to 999999.','Entrez des nombres entiers de 1 à 999999.'):''
+ drawPlan()
+})
+function requestQuote(urgent=false,photo=false){
+ current=route===-2?Number(filters.service||0):route<0?0:route
+ if(route===-2){
+  const term=normalizePlace(filters.q)
+  const match=term&&places.find(c=>(!filters.region||filters.region===c.code)&&[...c.name,c.key].some(s=>normalizePlace(s)===term))
+  activateDraft(match?.key||'',match?locationLabel(match,lang):'')
+ }
+ if(urgent)drafts[0].urgent=true
+ show(photo?'photos':'form')
+}
+dialog.addEventListener('close',()=>{syncPlanner();syncRoad()})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!dialog.open){
+  const toggle=$('.mobile[aria-expanded=true]')||$('.drop[aria-expanded=true]')
+  closeNav()
+  toggle?.focus()
+ }
+})
+document.addEventListener('focusin',e=>{if(!e.target.closest('header'))closeNav()})
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,a')
+ if(b?.matches('.mobile')){
+  const open=!$('#nav').classList.contains('show')
+  closeNav()
+  $('#nav').classList.toggle('show',open)
+  b.setAttribute('aria-expanded',open)
+  b.innerHTML=icon(open?'X':'Menu',27)
+  if(open) $('.drop').focus({preventScroll:true})
+  return
+ }
+ if(b?.matches('.drop')){
+  const open=b.getAttribute('aria-expanded')==='false'
+  $$('.drop').forEach(x=>{
+   x.setAttribute('aria-expanded',x===b&&open)
+   x.nextElementSibling.hidden=x!==b||!open
+  })
+  return
+ }
+ if(!e.target.closest('nav')||b)closeNav()
+ if(e.target===dialog&&!sending){
+  const r=dialog.getBoundingClientRect()
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()
+ }
+ if(!b)return
+ const a=b.dataset
+ if(dialog.open&&sending)return
+ if(b.tagName==='A'&&(b.target||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||e.button!==0))return
+ if('lang'in a){e.preventDefault();switchLanguage();return}
+ if('reset'in a){
+  Object.assign(filters,{q:'',region:'',service:''})
+  syncFinder()
+  $('#findCity').focus()
+  return
+ }
+ if('road'in a){
+  const street=place.roads[Number(a.road)][0]
+  shared.nearby=street===shared.nearby?'':street
+  syncRoad()
+  return
+ }
+ if(b.tagName==='A'&&!b.getAttribute('href').startsWith('#')){
+  const file=b.pathname.split('/').pop()
+  const directory=file===pathFor(-2,lang)
+  const i=directory?-2:'item'in a?Number(a.item):pages.findIndex((p,k)=>file===pathFor(k,lang)||file.startsWith(p.path[lang]+'-'))
+  const chosen=i>=0&&i<3?places.find(p=>pathFor(i,lang,p)===file):null
+  if(directory){
+   filters.service=a.directory||''
+   filters.q=''
+   filters.region=''
+  }
+  e.preventDefault()
+  visit(i,lang,b.hash,false,chosen||null)
+  return
+ }
+ if('urgent'in a||'photo'in a)requestQuote('urgent'in a,'photo'in a)
+ if('quote'in a)requestQuote()
+ if('close'in a)dialog.close()
+ if('view'in a)show(a.view)
+ if('remove'in a){
+  URL.revokeObjectURL(drafts[current].files.splice(Number(a.remove),1)[0].url)
+  updatePhotos()
+  $('#files')?.focus()
+ }
+ if('save'in a)saveCopy()
+ if('submitLead'in a)submitLead()
+ if('clear'in a){
+  clearDrafts()
+  dialog.close()
+ }
+})

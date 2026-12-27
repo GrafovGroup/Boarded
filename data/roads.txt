@@ -1,0 +1,120 @@
+Toronto | Bloor St, Queen St, Bayview Ave
+Mississauga | Mavis Rd, Central Pkwy, Burnhamthorpe Rd
+Brampton | Bovaird Dr, Dixie Rd, Queen St
+Vaughan | Rutherford Rd, Langstaff Rd, Keele St
+Markham | Warden Ave, Kennedy Rd, McCowan Rd
+Richmond Hill | Major Mackenzie Dr, Bayview Ave, Leslie St
+Pickering | Whites Rd, Bayly St, Kingston Rd
+Ajax | Church St, Salem Rd, Kingston Rd
+Whitby | Rossland Rd, Dundas St, Thickson Rd
+Oshawa | Adelaide Ave, Olive Ave, King St
+Clarington | Green Rd, Liberty St, Concession St
+Caledon | King St, Queen St, Caledon King Townline
+Hamilton | Fennell Ave, Upper Sherman Ave, King St
+Burlington | Brant St, Guelph Line, Fairview St
+Oakville | Upper Middle Rd, Dorval Dr, Cornwall Rd
+Milton | Steeles Ave, Ontario St, James Snow Pkwy
+Halton Hills | Maple Ave, Argyll Rd, Winston Churchill Blvd
+St. Catharines | Ontario St, Queenston St, Welland Ave
+Niagara Falls | Montrose Rd, Niagara River Pkwy, Victoria Ave
+Welland | South Pelham Rd, Lincoln St, East Main St
+Grimsby | Main St, Ridge Rd, Bartlett Ave
+Fort Erie | Gilmore Rd, Concession Rd, Central Ave
+Kitchener | Victoria St, Courtland Ave, Ottawa St
+Waterloo | Westmount Rd, Erb St, University Ave
+Cambridge | Coronation Blvd, Franklin Blvd, Can-Amera Pkwy
+Guelph | Edinburgh Rd, Gordon St, Victoria Rd
+Stratford | O'Loane Ave, Romeo St, Devon St
+Brantford | Brant Ave, Colborne St, Wayne Gretzky Pkwy
+London | Wharncliffe Rd, Adelaide St, York St
+Windsor | Wyandotte St, Walker Rd, Pillette Rd
+Chatham-Kent | McNaughton Ave, Queen St, Park Ave
+Sarnia | Exmouth St, Wellington St, Modeland Rd
+Woodstock | Vansittart Ave, Parkinson Rd, Devonshire Ave
+St. Thomas | Talbot St, Elm St, South Edgeware Rd
+Leamington | Talbot St, Oak St, County Rd 34
+Barrie | Leacock Dr, Lakeshore Dr, Blake St
+Orillia | Coldwater Rd, West St, Atherley Rd
+Newmarket | Davis Dr, Mulock Dr, Leslie St
+Peterborough | Parkhill Rd, Lansdowne St, Ashburnham Dr
+Aurora | Wellington St, Bayview Ave, Leslie St
+Kawartha Lakes | Colborne St, Mary St, Verulam Rd
+Collingwood | Sixth St, Hurontario St, Waterfront Cir
+Ottawa | Parkdale Ave, Queen Elizabeth Driveway, Lees Ave
+Kingston | Gardiners Rd, Sir John A. Macdonald Blvd, Princess St
+Belleville | College St, Dundas St, Haig Rd
+Quinte West | Telephone Rd, Dundas St, RCAF Rd
+Cornwall | Vincent Massey Dr, Water St, Marleau Ave
+Greater Sudbury | Elm St, Paris St, Kingsway
+Thunder Bay | Golf Links Rd, Central Ave, South Water St
+North Bay | Main St, Seymour St, Wallace Rd
+Sault Ste. Marie | Wallace Terr, Bruce St, Second Line
+Timmins | Riverside Dr, Moneta Ave, Ross Ave
+Montréal | Av. Van Horne, Av. des Pins, Rue Sherbrooke
+Québec | Boul. Père-Lelièvre, Boul. René-Lévesque, Boul. des Capucins
+Laval | Boul. Saint-Elzéar, Boul. du Souvenir, Boul. Saint-Martin
+Gatineau | Boul. du Mont-Bleu, Boul. Gréber, Chemin de la Savane
+Longueuil | Rue Joliette, Chemin de Chambly, Boul. Roberval
+Sherbrooke | Boul. de Portland, Rue Galt, Rue Papineau
+Lévis | Rue Saint-Georges, Route du Président-Kennedy, Boul. Alphonse-Desjardins
+Saguenay | Chemin de la Réserve, Boul. Talbot, Rue Roussel
+Trois-Rivières | Boul. des Chenaux, Boul. des Forges, Boul. des Estacades
+Terrebonne | Boul. des Seigneurs, Montée Masson, Croissant du Vallon
+Drummondville | Boul. Lemire, Boul. Saint-Joseph, Boul. Mercure
+Brossard | Boul. de Rome, Boul. Lapinière, Grande Allée
+Saint-Jean-sur-Richelieu | Chemin du Grand-Bernier, Rue Champlain, Boul. d'Iberville
+Repentigny | Rue Saint-Paul, Boul. Iberville, Rue Valmont
+Vancouver | Burrard St, Main St, Hastings St
+Surrey | King George Blvd, 152 St, 80 Ave
+Victoria | Bay St, St. Charles St, Richmond Rd
+Kelowna | Gordon Dr, Springfield Rd, Enterprise Way
+Burnaby | Willingdon Ave, Imperial St, Winston St
+Richmond | No. 2 Rd, Granville Ave, Alderbridge Way
+Abbotsford | Clearbrook Rd, South Fraser Way, MacLure Rd
+Mission | 14 Ave, 7 Ave, Stave Lake St
+Coquitlam | Como Lake Ave, Chilko Dr, Westwood St
+Langley | 64 Ave, 56 Ave, Glover Rd
+Saanich | McKenzie Ave, Cedar Hill Cross Rd, Shelbourne St
+Delta | 64 Ave, 91 Fwy, 72 Ave
+Kamloops | Summit Dr, Columbia St, Fortune Dr
+Nanaimo | Bowen Rd, Departure Bay Rd, Hammond Bay Rd
+Chilliwack | Yale Rd, Young Rd, Chilliwack Central Rd
+Prince George | Tabor Blvd, Massey Dr, 5th Ave
+Maple Ridge | Dewdney Trunk Rd, 116 Ave, 128 Ave
+North Vancouver | Marine Dr, Keith Rd, Lynn Valley Rd
+New Westminster | Tenth Ave, Columbia St, Brunette Ave
+Calgary | Memorial Dr, 17 Ave, 4 St
+Edmonton | Jasper Ave, Connors Rd, Rowland Rd
+Red Deer | Taylor Dr, 40 Ave, 55 St
+Lethbridge | 5 Ave, 6 Ave, 9 Ave
+Medicine Hat | 3 St, South Railway St, 2 St
+Grande Prairie | 100 Ave, Resources Rd, 92 St
+Airdrie | Veterans Blvd, Main St, East Lake Blvd
+Fort McMurray | Thickwood Blvd, Franklin Ave, Memorial Dr
+St. Albert | McKenney Ave, Hebert Rd, Sir Winston Churchill Ave
+Regina | Lewvan Dr, Victoria Ave, Ross Ave
+Saskatoon | Idylwyld Dr, College Dr, Preston Ave
+Moose Jaw | Caribou St, Manitoba St, 9th Ave
+Winnipeg | Ellice Ave, Portage Ave, Logan Ave
+Brandon | 18th St, Richmond Ave, Victoria Ave
+Moncton | Mountain Rd, Main St, Shediac Rd
+Fredericton | Woodstock Rd, Waterloo Row, Union St
+Saint John | Somerset St, Crown St, Westmorland Rd
+Halifax | Joseph Howe Dr, Cogswell St, Victoria Rd
+Sydney | Westmount Rd, Cottage Rd, Grand Lake Rd
+Charlottetown | North River Rd, Kensington Rd, St Peters Rd
+St. John's | Thorburn Rd, Water St, Empire Ave
+Whitehorse | Black St, 2nd Ave, Wickstrom Rd
+Yellowknife | Old Airport Rd, Con Rd, Franklin Ave
+Iqaluit | Akilliq Dr, Atungauyait Dr, Anuri St
+Corner Brook | Lewin Pkwy, O'Connell Dr, Humber Rd
+Summerside | Water St, Macewen Rd, Walker Ave
+Truro | Prince St, Wood St, Lorne St
+Thompson | Thompson Dr, Mystery Lake Rd, Jasper Dr
+Prince Albert | 15th St, 6th Ave, 10th Ave
+Dieppe | Rue Amirault, Dieppe Blvd, Nepisiguit Dr
+Granby | Boul. Leclerc, Rue Denison, Rue Drummond
+Saint-Jérôme | Boul. de La Salette, Rue Melançon, Rue Bélanger
+Saint-Hyacinthe | Boul. Casavant, Rue Saint-Pierre, Rue Girouard
+Vernon | Bella Vista Rd, 25 Ave, 43 Ave
+Leduc | 50 Ave, Black Gold Dr, 50 St
