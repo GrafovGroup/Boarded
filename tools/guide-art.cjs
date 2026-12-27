@@ -22,9 +22,16 @@ const awning=many(11,-6,147,25.5,i=>line('M0 0H26L29 32V39Q16 50 3 39V32Z',i%2?c
 const shop=box(0,15,269,277,'url(#bricks)',3)+box(-5,10,279,11,cream)+box(-1,22,271,5,ash)+many(3,36,46,77,i=>windowUnit(i!==1))+box(0,140,269,152,slate)+box(8,189,117,91,glass)+shopCover+group(129,170,door)+box(196,184,64,96,glass)+line('M199 245L233 191M206 253L244 191', 'none',3)+box(4,280,120,8,ash)+box(195,280,70,8,ash)+box(-6,134,281,13,cream)+awning
 const houseCover=group(179,148,panel(66,99))
 const house=box(190,24,33,95,'url(#bricks)')+box(184,16,45,9,cream)+box(0,122,260,170,'url(#bricks)',3)+line('M-18 122L128 4L279 122Z',ash,4)+line('M-18 122L128 4L279 122H260L128 20L0 122Z',cream,3)+line('M16 123L128 27L241 123Z',slate)+group(113,63,windowUnit(true),.73)+box(-6,122,270,9,cream)+group(20,154,windowUnit(),1.29)+group(99,154,door)+group(185,154,windowUnit(),1.29)+houseCover+box(15,247,64,8,cream)+box(179,247,66,8,cream)+box(0,276,260,16,ash)+box(92,273,77,9,cream)+box(82,282,97,10,cream)+line('M86 157L99 139H161L175 157Z',cream)
-const fence=many(4,0,0,61,i=>panel(61,113)+box(0,1,4,111,rust))+box(-3,-6,250,8,cream)+box(-2,105,248,8,ash)+box(79,17,89,40,ink)+many(5,84,23,16,()=>line('M0 28L10 0H21L11 28Z',gold,0))
+// Reuse the same geometry for the still SVG and its animated parts.
+const still=(_,content)=>content
+const hoarding=(wrap=still)=>many(4,0,0,61,i=>wrap('hoardPanel sheet'+i,panel(61,113)+box(0,1,4,111,rust)))
+ +wrap('hoardRails',box(-3,-6,250,8,cream)+box(-2,105,248,8,ash))
+ +wrap('warningPlate',box(79,17,89,40,ink)+many(5,84,23,16,()=>line('M0 28L10 0H21L11 28Z',gold,0)))
+const fence=hoarding()
 const frame=many(4,0,0,65,()=>box(0,0,9,200,ash))+many(3,0,0,65,()=>line('M9 0L65 80M9 80L65 0M9 80L65 160M9 160L65 80'))+box(-4,-3,213,9,cream)+box(-4,72,213,9,cream)
-const garage=box(0,43,208,126,cream,3)+line('M-10 49L40 4H168L218 49Z',ash,3)+box(10,62,130,107,ash,3)+[83,103,123,143].map(y=>line('M10 '+y+'h130')).join('')+many(4,17,68,31,()=>box(0,0,24,10,gold))+group(153,66,panel(42,64))
+const garageDoor=box(10,62,130,107,ash,3)+[83,103,123,143].map(y=>line('M10 '+y+'h130')).join('')+many(4,17,68,31,()=>box(0,0,24,10,gold))
+const garageFrame=box(0,43,208,126,cream,3)+line('M-10 49L40 4H168L218 49Z',ash,3)
+const garage=garageFrame+garageDoor+group(153,66,panel(42,64))
 const pine=(x,y,s)=>group(x,y,line('M0 0L-21 53H-12L-37 97H-21L-50 144H-7V165H7V144H50L21 97H37L12 53H21Z',slate),s)
 const backdrop=`<circle cx="525" cy="210" r="187" fill="url(#sun)" stroke="none"/>
 <g stroke="#ffd5a2" fill="none" opacity=".8"><path d="M365 80h101m-167 11h109m159 52h161m-116 10h160M127 122h106m-45-9h84"/></g>`+
@@ -35,15 +42,24 @@ group(60,177,box(-3,0,6,216,ink)+box(-8,188,16,32,ash)+line('M-15 -23H15L10 8H-1
 const crack=line('M5 23L46 64L28 100M83 14L46 64L78 83L104 109M23 122L46 64L65 40L94 47M46 64L7 71M46 64L51 112', 'none',2)
 const glazedOpening=box(0,0,110,134,cream,4)+box(6,6,98,121,glass)+box(-8,133,126,7,ash)+crack
 const pane=glazedOpening+group(0,84,panel(110,48))
-const sheet=box(0,0,119,152,cream,4)+[39,57,75,93,111].map((y,i)=>box(15,y,i%2?58:86,5,ash,0)).join('')+box(14,14,51,12,rust,0)+line('M13 132H98',ink,3)
+const sheet=(wrap=still)=>box(0,0,119,152,cream,4)
+ +[39,57,75,93,111].map((y,i)=>wrap('entry row'+i,box(15,y,i%2?58:86,5,ash,0))).join('')
+ +box(14,14,51,12,rust,0)+line('M13 132H98',ink,3)
+const estimate=(wrap=still)=>group(74,27,sheet(wrap))+group(162,66,wrap('calculator',
+ box(0,0,97,118,slate,4)+box(10,10,77,26,cream)
+ +many(3,10,46,27,i=>[0,22,44].map((y,j)=>wrap('calcKey key'+(3*j+i),box(0,y,21,16,i===2&&j===2?gold:cream))).join(''))))
+const report=(wrap=still)=>group(94,22,box(-8,-5,135,167,ash,4)+sheet(wrap)+wrap('paperClip',box(30,-11,59,21,wood,3)))
+ +group(174,108,wrap('recordCamera',wrap('shutterButton',box(22,-8,39,12,ink))+box(0,0,93,64,gold,4)+box(0,20,93,27,slate)
+ +'<circle cx="46" cy="32" r="25" fill="#fff2dc" stroke-width="3"/>'
+ +wrap('aperture','<circle cx="46" cy="32" r="17" fill="url(#glass)" stroke-width="3"/>')+box(72,6,12,7,cream)))
 const impact=line('M0 4L29 -13L22 0L49 3L20 10L25 22Z','#ff7028',3)
 const bolt=line('M72 68L111 15H152L121 52H145L77 120L100 68Z',gold,3)
 const rain=line('M0 0L-15 32M3 54L-12 86M3 104L-10 133')
 const flame=line('M232 184C126 175 210 92 186 65Q229 84 221 128Q246 111 243 77C286 138 268 174 232 184Z','#fb6f24',3)
 const ember=line('M225 177C199 179 208 143 212 133L225 152L240 124Q252 168 225 177Z',gold)
 const motifs={
- estimate:group(74,27,sheet)+group(162,66,box(0,0,97,118,slate,4)+box(10,10,77,26,cream)+many(3,10,46,27,i=>box(0,0,21,16,cream)+box(0,22,21,16,cream)+box(0,44,21,16,i===2?gold:cream))),
- report:group(94,22,box(-8,-5,135,167,ash,4)+sheet+box(30,-11,59,21,wood,3))+group(174,108,box(22,-8,39,12,ink)+box(0,0,93,64,gold,4)+box(0,20,93,27,slate)+'<circle cx="46" cy="32" r="25" fill="#fff2dc" stroke-width="3"/><circle cx="46" cy="32" r="17" fill="url(#glass)" stroke-width="3"/>'+box(72,6,12,7,cream)),
+ estimate:estimate(),
+ report:report(),
 
  window:group(100,27,pane,1.18),
  shop:group(88,16,shop,.63),
@@ -66,8 +82,8 @@ for(const [name,art] of Object.entries(motifs)){
 function inlineArt(svg,name,scene){
  return svg.trim().replace(/>\s+</g,'><')
   .replace('<svg ',`<svg class="motion${name}"${scene?` data-scene="${scene}"`:''} aria-hidden="true" focusable="false" `)
-  .replace(/id="(wood|glass|sun|bricks)"/g,`id="${name}-$1"`)
-  .replace(/url\(#(wood|glass|sun|bricks)\)/g,`url(#${name}-$1)`)
+  .replace(/id="(wood|glass|sun|bricks|bay)"/g,`id="${name}-$1"`)
+  .replace(/url\(#(wood|glass|sun|bricks|bay)\)/g,`url(#${name}-$1)`)
 }
 const board=`<g class="cover">${box(0,0,110,134,wood,3)}${[[5,7],[105,127],[5,127],[105,7]].map(([cx,cy])=>`<circle cx="${cx}" cy="${cy}" r="2.8" fill="${ink}" stroke="none"/>`).join('')}</g>`
 // Motion lives on inner groups so it never overrides the facade geometry.
@@ -78,6 +94,10 @@ const movingShop=shop
  .replace(awning,part('awning',awning))
 const movingHouse=house.replace(houseCover,shutter('housePanel',179,148,66,99))
  .replace(windowUnit(true),part('attic',windowUnit(true)))
+// Keep the rolling door behind the lintel as the slats descend.
+const rollingDoor=box(10,62,130,107,slate,3)
+ +'<clipPath id="bay"><rect x="8" y="60" width="134" height="111"/></clipPath>'
+ +`<g clip-path="url(#bay)">${part('rollDown',garageDoor)}</g>`
 const moving={
  window:group(100,27,glazedOpening+board,1.18),
  door:group(115,20,box(0,0,62,122,cream,3)+box(5,6,52,116,ink)+part('doorLeaf',doorLeaf),1.45)
@@ -86,7 +106,11 @@ const moving={
  storm:group(128,56,glazedOpening+shutter('stormPanel',0,84,110,48),.98)
   +part('bolt',bolt)+many(3,224,37,20,i=>part('rain rain'+i,rain)),
  fire:group(65,27,house,.58)+part('flame',flame+part('ember',ember)),
- house:group(84,14,movingHouse,.63)
+ house:group(84,14,movingHouse,.63),
+ garage:group(62,26,garageFrame+rollingDoor+box(153,66,42,64,glass)+shutter('sidePanel',153,66,42,64)),
+ fence:group(102,24,frame,.77)+group(58,94,hoarding(part),.9),
+ estimate:estimate(part),
+ report:report(part)
 }
 let n=0
 const dusk=street.replace('<circle cx="525"','<circle class="sun" cx="525"')

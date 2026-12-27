@@ -32,7 +32,7 @@ After installing the preview requirements, run `.venv/bin/python preview.py` fro
 
 ## Motion
 
-Run `node tools/build.cjs` to regenerate the shield, incident and street illustrations from `tools/guide-art.cjs` and `site/assets/shield.svg`. Edit their timing in `site/motion.css`. The six incident cards and their matching guide headers play once as they come into view. Hover or focus a card to replay it or preview the illustration on a guide link. Reduced motion keeps the illustrations still.
+Run `node tools/build.cjs` to regenerate the shield, incident and street illustrations from `tools/guide-art.cjs` and `site/assets/shield.svg`. Edit their timing in `site/motion.css`. The six incident cards and all ten guide headers in both languages play once as they come into view. Hover or focus a card to replay it or preview the illustration on a guide link. Reduced motion keeps the illustrations still.
 
 With the preview running, use `node tools/motion-check.cjs` and `node tools/motion-check.cjs webkit` to check both languages at phone and desktop widths. Add `remote` to test the public site without submitting forms.
 

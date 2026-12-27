@@ -29,14 +29,14 @@
  .inView .impact{transform-origin:left center;animation:latch 520ms 790ms ease-out backwards}
  /* Fit each sheet independently and keep the shop entrance clear. */
  .inView .awning{transform-origin:center top;animation:unroll 580ms 190ms ease-out backwards}
- .inView .shopLeft,.inView .shopRight,.inView .stormPanel,.inView .housePanel{
+ .inView .shopLeft,.inView .shopRight,.inView .stormPanel,.inView .housePanel,.inView .sidePanel{
   animation:fit-panel 620ms 620ms cubic-bezier(.38,.03,.19,1) backwards
  }
  .inView .shopRight{animation-delay:920ms}
  .inView .stormPanel{animation-delay:1100ms;--panel-y:58px}
  .inView .housePanel{animation-delay:1020ms;--panel-x:84px;--panel-y:0px}
- .inView .housePanel circle{transform-box:fill-box;transform-origin:center;animation:fasten 280ms 1590ms ease-out backwards}
- .inView .housePanel circle:nth-of-type(even){animation-delay:1760ms}
+ .inView :is(.housePanel,.sidePanel) circle{transform-box:fill-box;transform-origin:center;animation:fasten 280ms 1590ms ease-out backwards}
+ .inView :is(.housePanel,.sidePanel) circle:nth-of-type(even){animation-delay:1760ms}
  .inView .attic rect:nth-child(2){animation:attic-light 730ms 420ms ease-in-out backwards}
  /* Local weather and fire accents settle into the original silhouettes. */
  .inView .bolt{animation:lightning 600ms 360ms ease-out backwards}
@@ -45,6 +45,33 @@
  .inView .rain2{animation-delay:670ms}
  .inView .flame,.inView .ember{transform-origin:center bottom;animation:flame-rise 1440ms 350ms ease-in-out backwards}
  .inView .ember{animation-delay:490ms;animation-duration:1090ms;--lean:-7deg}
+ /* Secure the garage door and the smaller opening beside it. */
+ .inView .rollDown{animation:roll-down 950ms 135ms cubic-bezier(.36,.03,.25,1) backwards}
+ .inView .sidePanel{animation-delay:930ms;--panel-x:62px;--panel-y:0px}
+ /* Fit the four sheets first, then the rails and striped sign. */
+ .inView .hoardPanel{animation:fit-panel 510ms 100ms cubic-bezier(.38,.03,.19,1) backwards;--panel-y:132px}
+ .inView .sheet1{animation-delay:295ms}
+ .inView .sheet2{animation-delay:490ms}
+ .inView .sheet3{animation-delay:685ms}
+ .inView .hoardRails{animation:rail-in 380ms 1130ms ease-out backwards}
+ .inView .warningPlate{transform-box:fill-box;transform-origin:center;animation:plate-in 450ms 1410ms ease-out backwards}
+ /* Write the document a line at a time. The calculator stays amount-free. */
+ .inView .entry{transform-box:fill-box;transform-origin:left center;animation:write-line 390ms 210ms ease-out backwards}
+ .inView .row1{animation-delay:355ms}
+ .inView .row2{animation-delay:500ms}
+ .inView .row3{animation-delay:645ms}
+ .inView .row4{animation-delay:790ms}
+ .inView .calculator,.inView .recordCamera{animation:desk-in 570ms 440ms cubic-bezier(.2,.74,.26,1) backwards}
+ .inView .calcKey{transform-box:fill-box;transform-origin:center}
+ .inView .key1{animation:key-press 265ms 985ms ease-in-out}
+ .inView .key3{animation:key-press 265ms 1220ms ease-in-out}
+ .inView .key5{animation:key-press 265ms 1455ms ease-in-out}
+ .inView .key8{animation:key-press 310ms 1690ms ease-in-out}
+ .inView .calcKey:is(.key1,.key3,.key5,.key8) rect{animation:highlight-key 265ms ease-in-out;animation-delay:inherit}
+ .inView .paperClip{animation:clip-in 370ms ease-out backwards}
+ .inView .recordCamera{animation-delay:735ms}
+ .inView .shutterButton{animation:take-photo 320ms 1320ms ease-in-out}
+ .inView .aperture{transform-box:fill-box;transform-origin:center;animation:iris 490ms 1430ms ease-in-out}
  .inView .sun{animation:settle-sun 2150ms ease-in-out backwards}
  .inView .light{animation:light-up 400ms 380ms ease-out backwards}
  .inView .group1{animation-delay:537ms}.inView .group2{animation-delay:694ms}
@@ -73,6 +100,16 @@
   48%{transform:scale(1.06,.79) skewX(-4deg)}
   72%{transform:scale(.96,1.05) skewX(2deg)}
  }
+ @keyframes roll-down{0%{transform:translateY(-88px)}88%{transform:translateY(0)}95%{transform:translateY(-3px)}}
+ @keyframes rail-in{from{opacity:0;transform:translateX(-54px)}}
+ @keyframes plate-in{0%{opacity:0;transform:scale(.5)}68%{transform:scale(1.09)}}
+ @keyframes write-line{from{transform:scaleX(0)}}
+ @keyframes desk-in{from{opacity:0;transform:translate(44px,70px) rotate(9deg)}}
+ @keyframes key-press{45%{transform:translateY(2px) scale(.81)}}
+ @keyframes highlight-key{45%{fill:#ff7028}}
+ @keyframes clip-in{from{opacity:0;transform:translateY(-18px)}}
+ @keyframes take-photo{45%,60%{transform:translateY(7px)}}
+ @keyframes iris{38%{transform:scale(.22)}75%{transform:scale(1.1)}}
  @keyframes settle-sun{from{transform:translateY(-21px)}}
  @keyframes light-up{0%{fill:#364757}60%{fill:#ffbd6f}100%{fill:#ffab50}}
  @keyframes light-lamp{0%{filter:drop-shadow(0 0 0 transparent)}55%{filter:drop-shadow(0 0 9px #ff9836)}100%{filter:drop-shadow(0 0 4px #ff983688)}}
