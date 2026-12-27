@@ -34,8 +34,8 @@ function layout(lang,i=-1,city=null){
  <img class="scene" fetchpriority="high" src="assets/boarded.webp" alt="${t('A technician securing a storefront with plywood in Toronto','Un technicien fixe un panneau de contreplaqué sur une vitrine à Toronto')}">
  <div class="wrap intro">
  <div class="eyebrow">${leaf}${t('Property protection across Canada','Protection partout au Canada')}</div>
- <h1>${t('Emergency<br><em>Board-up</em>','Placardage<br><em>d’urgence</em>')}</h1>
- <p>${t('We board up damaged windows, doors and storefronts after break-ins, fires and storms.','Nous protégeons les fenêtres, portes et vitrines endommagées après une effraction, un incendie ou une tempête.')}</p>
+ <h1>${t('Emergency <br><em>Board-up</em>','Placardage <br><em>d’urgence</em>')}</h1>
+ <p>${t('Emergency board-up secures damaged windows, doors and storefronts after a break-in, fire or storm.','Le placardage d’urgence protège les fenêtres, les portes et les vitrines après une effraction, un incendie ou une tempête.')}</p>
  <div class="ctas"><button class="btn orange" data-urgent>${icon('PhoneCall',21)}${t('Get emergency help','Aide urgente')}</button>
  <button class="btn ghost" data-photo>${icon('Camera',22)}${t('Upload photos','Ajouter des photos')}</button></div>
  </div>
@@ -64,9 +64,9 @@ function detailPage(i,l,quote,city){
  return `<section class="detailHero" id="overview">
  <div class="detailPhotoCrop"><img class="wide" src="assets/${pageMeta(i,l).image}.webp" alt="${c.alt[l]}" fetchpriority="high"></div>
  <div class="wrap">
- ${city?`<a class="localCrumb" data-directory="${i}" href="${pathFor(-2,l)}">${icon('MapPin',19)}${locationLabel(city,l)} ${icon('ChevronDown',16)}</a>`:`<div class="crumbs"><a href="${pathFor(-1,l)}">${t('Home','Accueil')}</a><span>/</span><a href="${pathFor(-1,l)}#${i<3?'services':'products'}">${i<3?'Services':t('Products','Produits')}</a></div>`}
- <h1>${line} <em>${accent}</em>${city?`<span class="srOnly">${t(' in ',' à ')+city.name[l]}</span>`:''}</h1>
- <p>${city?cityLead(i,l,city):c.description[l]}</p>
+ ${city?'':`<div class="crumbs"><a href="${pathFor(-1,l)}">${t('Home','Accueil')}</a><span>/</span><a href="${pathFor(-1,l)}#${i<3?'services':'products'}">${i<3?'Services':t('Products','Produits')}</a></div>`}
+ <h1>${line} <em>${accent}</em>${city?` <a class="localCrumb" data-directory="${i}" href="${pathFor(-2,l)}">${icon('MapPin',19)}${cityQualifier(city,l)}, ${city.code} ${icon('ChevronDown',16)}</a>`:''}</h1>
+ <p>${city?cityLead(i,l,city):p.intro[l]}</p>
  <div class="ctas">${i===0?`<button class="btn orange" data-urgent>${icon('PhoneCall')}${t('Get emergency help','Aide urgente')}</button><button class="btn ghost" data-photo>${icon('Camera')}${t('Upload photos','Ajouter des photos')}</button>`:`<button class="btn orange" data-quote>${quote}${icon('ArrowUpRight')}</button><a class="btn ghost" href="#planner">${p.action[l]}${icon('ArrowDown')}</a>`}</div>
  </div></section>
  ${city?localPlan(i,l,city):i<3?`<div class="wrap locate">${directoryLink(i,l)}<span>${areaMessage[l]}</span></div>`:''}

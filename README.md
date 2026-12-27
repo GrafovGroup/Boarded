@@ -6,6 +6,8 @@ Clone this repository and run `node tools/release.cjs` from the project root wit
 
 The English homepage uses `/`. French starts at `/fr.html`. The public site includes 734 canonical pages, a bilingual 404 page, robots.txt and sitemap.xml. The site uses direct multipart Formspree uploads for the team. It sends no automated customer emails. See [delivery](DELIVERY.md).
 
+Run `node tools/keyword-check.cjs dist` to check every canonical page’s title, service and city slug, visible H1 and opening paragraph. Add an output filename as a second argument to save the results as CSV. The test permits French articles at the start of a sentence, handles accents and the shared city keys for Québec City and Grand Sudbury, and excludes the two language homepages from slug checks.
+
 To check the release in Chrome and WebKit, install Playwright and Sharp, provide Chrome and install the Playwright WebKit browser. Run `node tools/public-check.cjs` and `node tools/public-check.cjs webkit`. Both commands exercise all five forms in both languages with external traffic intercepted.
 
 ## Preview

@@ -401,7 +401,8 @@ form{gap:12px;margin-top:14px}
 .collection .cityLink{margin-top:1.7em}
 .locate{padding-block:1em;border-bottom:1px solid #d6d6d3;gap:2em}
 .locate span{font-size:.94em;font-weight:450;color:#4f5356}
-.localCrumb{width:fit-content;color:white;letter-spacing:-.02em;font-weight:680;font-size:1.1em}
+.detailHero h1:has(.localCrumb){margin-top:0}
+.localCrumb{width:fit-content;max-width:100%;margin-top:clamp(14px,1.35vw,40px);color:white;letter-spacing:-.02em;text-transform:none;font:680 clamp(17px,1.2vw,26px)/1.35 Inter,Arial,sans-serif}
 .localCrumb:hover{color:var(--orange)}
 .access{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;padding-block:var(--pad);border-bottom:1px solid #d7d7d4}
 .access h2{font-size:clamp(32px,2.95vw,86px)}

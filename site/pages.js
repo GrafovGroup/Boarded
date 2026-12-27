@@ -2,6 +2,7 @@
 const pages=[
 {
  path:['emergency-board-up','placardage-urgence'],
+ intro:['Emergency board-up covers broken windows, doors and storefronts with fitted panels while you arrange repairs.','Le placardage d’urgence permet de fermer les ouvertures endommagées avec des panneaux sur mesure en attendant les réparations.'],
  heading:[['Emergency','board-up'],['Placardage','d’urgence']],
  action:['Identify openings','Choisir les ouvertures'],
  plan:['What needs boarding?','Que faut-il placarder?'],
@@ -17,6 +18,7 @@ const pages=[
 },
 {
  path:['vacant-property-protection','protection-batiments-vacants'],
+ intro:['Vacant property protection starts with securing doors and windows. We install security panels and inspect your property on a schedule you choose.','La protection de bâtiments vacants commence par la sécurisation des portes et des fenêtres. Nous posons les panneaux et planifions les inspections avec vous.'],
  heading:[['Vacant property','protection'],['Protection de','bâtiments vacants']],
  action:['Plan coverage','Planifier la protection'],
  plan:['Plan your property checks','Planifiez vos inspections'],
@@ -36,6 +38,7 @@ const pages=[
 },
 {
  path:['construction-hoarding','palissades-chantier'],
+ intro:['Construction hoarding keeps work areas separate from customers and pedestrians. Choose plain or printed panels for temporary walls and storefronts.','Les palissades de chantier séparent les travaux des zones de passage. Choisissez des panneaux unis ou imprimés pour vos cloisons et vos vitrines.'],
  heading:[['Construction','hoarding'],['Palissades','de chantier']],
  action:['Estimate area','Estimer la surface'],
  plan:['Size your hoarding','Dimensions de la palissade'],
@@ -57,6 +60,7 @@ const pages=[
 },
 {
  path:['backyard-hockey-rinks','patinoires-de-cour'],
+ intro:['Backyard hockey rinks start with a kit sized for your yard. Order modular boards, a liner or a complete set.','Les patinoires de cour s’adaptent à votre terrain grâce aux bandes modulaires. Commandez les bandes, la toile ou un ensemble complet.'],
  heading:[['Backyard','hockey rinks'],['Patinoires','de cour']],
  action:['Size your rink','Calculer les dimensions'],
  plan:['Plan your rink','Planifiez votre patinoire'],
@@ -76,6 +80,7 @@ const pages=[
 },
 {
  path:['custom-cutting-boards','planches-a-decouper'],
+ intro:['Custom cutting boards make personal gifts for clients and teams. We engrave names or logos on hardwood boards for individual and wholesale orders.','Les planches à découper en bois franc se personnalisent avec un nom ou un logo. Nous gravons vos cadeaux à l’unité ou en série.'],
  heading:[['Custom','cutting boards'],['Planches','à découper']],
  action:['Preview engraving','Voir la gravure'],
  plan:['Personalize your board','Personnalisez votre planche'],
@@ -99,7 +104,7 @@ function pathFor(i,l,city=null){
  return i<0?(l?'fr.html':'index.html'):pages[i].path[l]+'.html'}
 function pageMeta(i,l,city=null){
  if(i===-2)return {title:directoryTitle[l]+' | Boarded.ca',description:['Browse emergency board-up, vacant property protection and construction hoarding by city, province or territory.','Trouvez les pages de placardage, de protection des bâtiments vacants et de palissades par ville, province ou territoire.'][l]}
- if(city)return {title:catalog[i].name[l]+(l?' à ':' in ')+locationLabel(city,l)+' | Boarded.ca',description:cityLead(i,l,city),image:catalog[i].image+'-wide'}
+ if(city)return {title:catalog[i].name[l]+' '+cityQualifier(city,l)+', '+city.code+' | Boarded.ca',description:cityLead(i,l,city),image:catalog[i].image+'-wide'}
 
  const title=i<0?['Emergency Board-Up & Property Protection','Placardage d’urgence et protection de bâtiments'][l]:catalog[i].name[l]
  const description=i<0?['At Boarded.ca we secure properties and install construction hoarding across Canada. Order rink kits and engraved cutting boards directly from us.','Chez Boarded.ca, nous protégeons les immeubles et installons des palissades partout au Canada. Commandez nos patinoires et nos planches personnalisées.'][l]:catalog[i].description[l]

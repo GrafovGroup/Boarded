@@ -3,19 +3,34 @@ const regions={
 }
 const normalizePlace=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'')
 const locationLabel=(city,l)=>city.name[l]+', '+city.code
-const directoryTitle=['Find your city','Trouvez votre ville']
+const directoryTitle=['Cities and services','Villes et services']
 const siteReference=['Nearby street or intersection','Rue ou intersection à proximité']
 const areaMessage=['We confirm availability, timing and cost for your address before booking.','Nous confirmons la disponibilité, le délai et le prix pour votre adresse avant la réservation.']
-const cityLead=(i,l,city)=>[
- ['We board up damaged doors, windows and storefronts. We’ll confirm crew availability and arrival time for your address in '+city.name[0]+'.','Nous placardons les portes, les fenêtres et les vitrines endommagées. Nous confirmerons la disponibilité de l’équipe et son heure d’arrivée à '+city.name[1]+'.'],
- ['We provide boarding, security panels and inspections for vacant properties in '+city.name[0]+'. We’ll confirm access and visit dates with you.','Nous protégeons et inspectons les bâtiments vacants à '+city.name[1]+'. Nous confirmerons les accès et les dates avec vous.'],
- ['We install temporary walls, storefront enclosures and printed hoarding for your '+city.name[0]+' project. We’ll check site access and dates before quoting.','Nous installons des cloisons temporaires et des palissades avec ou sans visuel à '+city.name[1]+'. Nous vérifierons les accès et les dates avant le devis.']
-][i][l]
+function cityQualifier(city,l){
+ if(!l)return 'in '+city.name[0]
+ return (city.key==='greater-sudbury'?'dans le ':'à ')+city.name[1]
+}
+function cityLead(i,l,city){
+ const subject=catalog[i].name[l]+' '+cityQualifier(city,l)
+ if(l){
+  const start=['Le ','La ','Les '][i]+subject[0].toLowerCase()+subject.slice(1)
+  return start+[
+   ' protège les ouvertures après un bris de vitre ou une effraction. Nous confirmerons la disponibilité de l’équipe et son heure d’arrivée.',
+   ' peut comprendre le placardage, la pose de panneaux de sécurité et des inspections. Nous fixerons les visites avec vous.',
+   ' séparent les travaux des zones de passage. Nous vérifions les accès et les dates de pose avant de préparer votre devis.'
+  ][i]
+ }
+ return subject+[
+  ' secures damaged windows, doors and storefronts. We’ll confirm crew availability and arrival time for your address.',
+  ' can include boarding, security panels and regular inspections. We’ll confirm site access and visit dates with you.',
+  ' separates work areas from public walkways. Choose plain or printed panels. We’ll check site access and dates before quoting.'
+ ][i]
+}
 function cityDirectory(l){
  const t=(a,b)=>l?b:a,locale=t('en-CA','fr-CA')
  const codes=Object.keys(regions).sort((a,b)=>regions[a][l].localeCompare(regions[b][l],locale))
  return `<section class="cityIntro"><div class="wrap"><div class="eyebrow">${leaf}Canada</div><h1>${directoryTitle[l]}</h1>
- <p>${t('Choose your location and one of our services.','Choisissez votre ville et l’un de nos services.')} ${areaMessage[l]}</p></div></section>
+ <p>${t('Cities and services are grouped by province and territory. Select a city to see your options.','Villes et services sont regroupés par province et territoire. Choisissez une ville pour voir les services offerts.')} ${areaMessage[l]}</p></div></section>
  <section class="wrap finder" id="locations">
  <div class="filters">
  <label>${t('City','Ville')}<div>${icon('MapPin')}<input type="search" id="findCity" autocomplete="off" maxlength="80" placeholder="${t('Search by city name','Rechercher une ville')}"></div></label>
