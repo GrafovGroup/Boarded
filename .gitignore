@@ -10,3 +10,4 @@ __pycache__/
 /dist/
 /.local/
 /site/*.html
+/site/motion-art.js

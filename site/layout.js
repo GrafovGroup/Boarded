@@ -21,7 +21,7 @@ function layout(lang,i=-1,city=null){
  <div class="picture"><img src="assets/${c.image}.webp" loading="lazy" alt="${c.alt[lang]}"></div>
  <div class="cardcopy"><h3><a href="${pathFor(start+i,lang)}" data-item="${start+i}">${c.name[lang]}<span class="go">${icon('ArrowUpRight',23)}</span></a></h3>
  <p>${c.description[lang]}</p></div></article>`).join('')
- return `<header id="top"><div class="wrap bar">${logo}
+ return `<header id="top"><div class="wrap bar"><a href="${home}" class="logo" aria-label="Boarded.ca">${motionArt.shield}BOARDED.CA</a>
  <nav id="nav" aria-label="${t('Main menu','Menu principal')}">
  ${navGroup(0,3,'Services','services')}${navGroup(3,5,t('Products','Produits'),'products')}
  <a href="${pathFor(-2,lang)}" data-directory="${i>=0&&i<3?i:''}">${t('Cities','Villes')}</a>
@@ -94,7 +94,7 @@ function situationPicker(l){
  <div class="sectionhead"><h2>${t('What happened?','Que s’est-il passé?')}</h2>
  <a href="${guidePath('board-up-cost',l)}" class="textlink">${t('Board-up costs','Prix du placardage')} ${icon('ArrowRight',17)}</a></div>
  <div class="caseOptions">${situations.map(({label,guide},k)=>`<button type="button" data-situation="${k}" aria-controls="situation-${k}" aria-expanded="false">
- <img width="90" height="60" src="assets/guides/${guides[guide].image}.svg" alt="">${label[l]} ${icon('ChevronDown',16)}</button>`).join('')}</div>
+ ${guide===0?motionArt.window:`<img width="90" height="60" src="assets/guides/${guides[guide].image}.svg" alt="">`}${label[l]} ${icon('ChevronDown',16)}</button>`).join('')}</div>
  ${situations.map(({label,guide,service,advice},k)=>`<div class="caseAnswer" id="situation-${k}" hidden>
  <div><h3>${label[l]}</h3><p>${advice[l]}</p>
  <a class="textlink" href="${pathFor(-4-guide,l)}">${guides[guide].subtitle[l]} ${icon('ArrowRight',17)}</a></div>

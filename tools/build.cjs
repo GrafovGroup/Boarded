@@ -1,6 +1,6 @@
 const fs = require('fs')
 require('./guide-art.cjs')
-const sources=['icons','content','pages','places','cities','guides','planner','layout']
+const sources=['icons','content','pages','places','cities','guides','motion-art','planner','layout']
 const src=sources.map(n=>fs.readFileSync('site/'+n+'.js','utf8')).join('\n')
 const {layout,pageMeta,pathFor,guides,pages,places}=new Function(src+';return {layout,pageMeta,pathFor,guides,pages,places}')()
 const pins=places.flatMap(city=>city.roads.map(([,x,y],k)=>`[data-place="${city.key}"] .pin${k}{left:${x/10}%;top:${(y/6).toFixed(2)}%}`))
@@ -18,7 +18,7 @@ for(let lang=0;lang<2;lang++) for(let i=-3-guides.length;i<pages.length;i++) for
 <link rel="alternate" hreflang="en-CA" href="${pathFor(i,0,city)}">
 <link rel="alternate" hreflang="fr-CA" href="${pathFor(i,1,city)}">
 <link rel="icon" href="assets/shield.svg"><link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="markers.css">
+<link rel="stylesheet" href="markers.css"><link rel="stylesheet" href="motion.css">
 ${image?`<link rel="preload" href="assets/${image}.webp" as="image">`:''}
 ${[...sources,'preview','app','inquiry'].map(n=>'<script defer src="'+n+'.js"></script>').join('\n')}
 </head><body><div id="page" data-page="${i}" data-place="${city?.key||''}">${layout(lang,i,city)}</div>

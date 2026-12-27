@@ -71,6 +71,26 @@ function updateFinder(){
  $('#matches').textContent=count+' '+(count===1?t('location','ville'):t('locations','villes'))
  $('#unlisted').hidden=count!==0
 }
+// Run each illustration once, when visible. Disconnect old nodes on navigation.
+const motionSetting=matchMedia('(prefers-reduced-motion: reduce)')
+const sceneObserver='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+ for(const {target,isIntersecting} of entries){
+  if(isIntersecting&&target.isConnected){
+   target.classList.add('inView')
+   sceneObserver.unobserve(target)
+  }
+ }
+},{threshold:0.18}):null
+function syncScenes(){
+ sceneObserver?.disconnect()
+ if(motionSetting.matches)return
+ for(const scene of $$('.motionWindow,.motionStreet')){
+  if(!sceneObserver)scene.classList.add('inView')
+  else sceneObserver.observe(scene)
+ }
+}
+syncScenes()
+motionSetting.addEventListener?.('change',syncScenes)
 function syncGuides(){
  if(route!==-3)return
  let count=0
@@ -155,6 +175,7 @@ function renderPage(i,l,preserve=false,city=null,origin=city){
  page.dataset.page=i
  page.dataset.place=city?.key||''
  page.innerHTML=layout(l,i,city)
+ syncScenes()
  if(selectedCase!=null)expandSituation(selectedCase)
  updateQuickActions()
  syncGuides()

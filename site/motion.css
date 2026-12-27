@@ -1,0 +1,44 @@
+/* The final artwork is also the static, print and reduced-motion version. */
+.motionShield{width:1.26em;height:auto;overflow:visible}
+.motionWindow,.motionStreet{width:100%;height:auto;pointer-events:none}
+@media(max-width:620px){
+ .guideMast .motionWindow{width:min(53vw,220px);margin:1em auto 0}
+}
+@media print{.guideMast .motionWindow{display:none}}
+@media screen and (prefers-reduced-motion:no-preference){
+ .motionShield path{animation:shield-in 440ms cubic-bezier(.18,.76,.26,1) backwards}
+ .motionShield path:nth-of-type(2){animation-delay:130ms;--start:30px}
+ .motionShield path:nth-of-type(3){animation-delay:260ms}
+ .motionShield circle,.inView .cover circle{transform-origin:center;transform-box:fill-box;animation:fasten 230ms 390ms cubic-bezier(.18,.76,.26,1) backwards}
+ .motionShield circle:nth-of-type(2){animation-delay:452ms}
+ .motionShield circle:nth-of-type(3){animation-delay:514ms}
+ .motionShield circle:nth-of-type(4){animation-delay:576ms}
+ .motionShield circle:nth-of-type(5){animation-delay:638ms}
+ .intro em{display:inline-block}
+ .intro em,.detailHero em,.libraryIntro em{animation:headline-in 710ms 160ms cubic-bezier(.18,.76,.26,1) backwards}
+ .eyebrow svg{animation:maple-in 700ms 130ms cubic-bezier(.18,.76,.26,1) backwards}
+ .inView .cover{animation:cover-opening 810ms 550ms cubic-bezier(.56,.02,.21,1) backwards}
+ .inView .cover circle{animation-duration:210ms;animation-delay:1410ms}
+ .inView .cover circle:nth-of-type(2){animation-delay:1595ms}
+ .inView .cover circle:nth-of-type(3){animation-delay:1780ms}
+ .inView .cover circle:nth-of-type(4){animation-delay:1965ms}
+ .inView .sun{animation:settle-sun 2150ms ease-in-out backwards}
+ .inView .light{animation:light-up 400ms 380ms ease-out backwards}
+ .inView .group1{animation-delay:537ms}.inView .group2{animation-delay:694ms}
+ .inView .group3{animation-delay:851ms}.inView .group4{animation-delay:1008ms}
+ .inView .group5{animation-delay:1165ms}.inView .group6{animation-delay:1322ms}
+ .inView .lamp{animation:light-lamp 590ms 1030ms ease-out both}
+ .motionStreet.inView~.spot{animation:place-label 500ms 460ms cubic-bezier(.18,.76,.26,1) backwards}
+ .motionStreet.inView~.spot:nth-of-type(2){animation-delay:670ms}
+ .motionStreet.inView~.spot:nth-of-type(3){animation-delay:880ms}
+ .motionStreet.inView~.spot:is(:hover,:focus-visible){animation:none}
+ @keyframes shield-in{from{opacity:0;transform:translateX(var(--start,-30px))}}
+ @keyframes fasten{0%{transform:scale(0);opacity:0}50%{transform:scale(1.6);opacity:1}100%{transform:scale(1)}}
+ @keyframes headline-in{from{clip-path:inset(-8% 100% -8% -5%);transform:translateX(-.2em)}to{clip-path:inset(-8% -8% -8% -5%);transform:none}}
+ @keyframes maple-in{from{transform:rotate(-22deg) scale(.65)}}
+ @keyframes cover-opening{0%{transform:translateY(147px);opacity:0}18%{transform:translateY(122px);opacity:1}100%{transform:translateY(0)}}
+ @keyframes settle-sun{from{transform:translateY(-21px)}}
+ @keyframes light-up{0%{fill:#364757}60%{fill:#ffbd6f}100%{fill:#ffab50}}
+ @keyframes light-lamp{0%{filter:drop-shadow(0 0 0 transparent)}55%{filter:drop-shadow(0 0 9px #ff9836)}100%{filter:drop-shadow(0 0 4px #ff983688)}}
+ @keyframes place-label{from{opacity:.15;translate:0 14px}}
+}

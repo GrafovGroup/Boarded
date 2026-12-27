@@ -29,7 +29,8 @@ line('M160 74Q450 168 811 52M160 91Q495 182 811 68','none',2)+box(804,32,7,204,i
 const street=backdrop+box(8,381,900,38,slate,0)+group(75,99,shop)+group(365,99,house)+group(665,172,frame)+group(645,278,fence)+box(28,391,867,13,cream)+line('M42 419H840M128 431H730M340 443H596', 'none',3)+many(6,100,414,136,i=>box(0,0,74,3,ash,0))+
 group(60,177,box(-3,0,6,216,ink)+box(-8,188,16,32,ash)+line('M-15 -23H15L10 8H-10Z',gold,3)+line('M-21 -23L0 -40L21 -23Z',ink))+many(2,619,348,244,()=>line('M0 45L12 0H20L32 45Z','#ff7028')+line('M6 27L9 17H23L26 27Z',cream,0)+box(-3,43,38,6,ink))
 const crack=line('M5 23L46 64L28 100M83 14L46 64L78 83L104 109M23 122L46 64L65 40L94 47M46 64L7 71M46 64L51 112', 'none',2)
-const pane=box(0,0,110,134,cream,4)+box(6,6,98,121,glass)+box(-8,133,126,7,ash)+crack+group(0,84,panel(110,48))
+const glazedOpening=box(0,0,110,134,cream,4)+box(6,6,98,121,glass)+box(-8,133,126,7,ash)+crack
+const pane=glazedOpening+group(0,84,panel(110,48))
 const sheet=box(0,0,119,152,cream,4)+[39,57,75,93,111].map((y,i)=>box(15,y,i%2?58:86,5,ash,0)).join('')+box(14,14,51,12,rust,0)+line('M13 132H98',ink,3)
 const motifs={
  estimate:group(74,27,sheet)+group(162,66,box(0,0,97,118,slate,4)+box(10,10,77,26,cream)+many(3,10,46,27,i=>box(0,0,21,16,cream)+box(0,22,21,16,cream)+box(0,44,21,16,i===2?gold:cream))),
@@ -47,7 +48,27 @@ const motifs={
 const draw=(width,height,art)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}">${defs}<g stroke="${ink}" stroke-linejoin="round">${art}</g></svg>`
 fs.mkdirSync('site/assets/guides',{recursive:true})
 fs.writeFileSync('site/assets/guides/street.svg',draw(920,460,street))
+const background=`<circle cx="165" cy="110" r="91" fill="#fbd4ad" stroke="none"/>`+line('M35 188H296M74 201H248M42 90H85M256 70H294M269 61H306')
 for(const [name,art] of Object.entries(motifs)){
- const background=`<circle cx="165" cy="110" r="91" fill="#fbd4ad" stroke="none"/>`+line('M35 188H296M74 201H248M42 90H85M256 70H294M269 61H306')
  fs.writeFileSync('site/assets/guides/'+name+'.svg',draw(330,220,background+art))
 }
+
+// Keep static HTML and in-page navigation on the same drawings. Each view
+// contains at most one of these scenes, with IDs scoped to the artwork.
+function inlineArt(svg,name){
+ return svg.trim().replace(/>\s+</g,'><')
+  .replace('<svg ',`<svg class="motion${name}" aria-hidden="true" focusable="false" `)
+  .replace(/id="(wood|glass|sun|bricks)"/g,`id="${name}-$1"`)
+  .replace(/url\(#(wood|glass|sun|bricks)\)/g,`url(#${name}-$1)`)
+}
+const board=`<g class="cover">${box(0,0,110,134,wood,3)}${[[5,7],[105,127],[5,127],[105,7]].map(([cx,cy])=>`<circle cx="${cx}" cy="${cy}" r="2.8" fill="${ink}" stroke="none"/>`).join('')}</g>`
+let n=0
+const dusk=street.replace('<circle cx="525"','<circle class="sun" cx="525"')
+ .replace('transform="translate(60 177)', 'class="lamp" transform="translate(60 177)')
+ .replaceAll('fill="'+gold+'"',()=>`class="light group${n++%7}" fill="${gold}"`)
+const art={
+ shield:inlineArt(fs.readFileSync('site/assets/shield.svg','utf8'),'Shield'),
+ window:inlineArt(draw(330,220,background+group(100,27,glazedOpening+board,1.18)),'Window'),
+ street:inlineArt(draw(920,460,dusk),'Street')
+}
+fs.writeFileSync('site/motion-art.js','const motionArt='+JSON.stringify(art)+'\n')

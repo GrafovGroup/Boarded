@@ -208,7 +208,7 @@ function guidePage(i,l){
  <h1>${t('Board-up <em>guides</em>','Guides de <em>placardage</em>')}</h1>
  <p>${g.intro[l]}</p>
  <a class="btn orange" href="#articles">${t('Explore the guides','Explorer les guides')} ${icon('ArrowDown',19)}</a></div>
- <div class="guideStreet"><img src="assets/guides/street.svg" width="920" height="460" fetchpriority="high" alt="">
+ <div class="guideStreet">${motionArt.street}
  ${[[1,'Storefront','Vitrine'],[3,'Vacant house','Maison vacante'],[7,'Job site','Chantier']].map(([id,en,fr])=>`<a class="spot" href="${pathFor(-4-id,l)}">${t(en,fr)} ${icon('ArrowUpRight',15)}</a>`).join('')}</div></div></section>
  <section class="wrap guideShelf" id="articles">
  <h2>${t('What needs protection?','Que faut-il protéger?')}</h2>
@@ -223,7 +223,7 @@ function guidePage(i,l){
  <div class="guideMast"><div class="wrap">
  <div><a class="textlink" href="${back}">${icon('ArrowRight',19)} ${guideIndex.title[l]}</a>
  <h1>${g.title[l]}</h1><p>${g.intro[l]}</p></div>
- <img width="330" height="220" src="assets/guides/${g.image}.svg" alt=""></div></div>
+ ${g.image==='window'?motionArt.window:`<img width="330" height="220" src="assets/guides/${g.image}.svg" alt="">`}</div></div>
  <div class="wrap guideBody">
  <div>${g.sections.map(([en,fr,p,q])=>`<section><h2>${t(en,fr)}</h2><p>${t(p,q)}</p></section>`).join('')}
  <div class="guideSources"><strong>${t('Further reading','Pour en savoir plus')}</strong>${g.sources.map(key=>{const [label,url]=guideSources[key][l];return `<a href="${url}" rel="noopener noreferrer" target="_blank">${label} ${icon('ArrowUpRight',17)}</a>`}).join('')}</div></div>

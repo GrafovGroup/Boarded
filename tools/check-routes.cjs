@@ -9,7 +9,8 @@ await Promise.all(Array.from({length:4},async()=>{
   assert.equal(res.status,200,file)
   const html=await res.text()
   assert.equal(html,fs.readFileSync('site/'+file,'utf8'))
-  assert.equal((html.match(/class="logo" aria-label="Boarded.ca"><img src="assets\/shield.svg"[^>]*>BOARDED\.CA<\/a>/g)||[]).length,2,file)
+  assert.equal((html.match(/class="logo" aria-label="Boarded.ca"><img src="assets\/shield.svg"[^>]*>BOARDED\.CA<\/a>/g)||[]).length,1,file)
+  assert(html.includes('class="motionShield"')&&html.includes('</svg>BOARDED.CA</a>'),file)
   assert(html.includes('<link rel="icon" href="assets/shield.svg">'),file)
   assert(!/brands\.(js|css)|assets\/brand\/|[?&](design|mark)=/.test(html),file)
  }
@@ -22,7 +23,7 @@ try{
  for(const [page,hero] of [['index.html','.hero .scene'],['fr.html','.hero .scene'],['cities.html','.cityIntro'],['villes.html','.cityIntro']]){
   await p.goto(root+page+'?design=1&mark=9')
   assert(await p.isVisible(hero))
-  assert.equal(await p.getAttribute('header .logo img','src'),'assets/shield.svg')
+  assert.equal(await p.locator('header .logo .motionShield path').count(),3)
   assert.equal(await p.getAttribute('body','data-design'),null)
   await p.click('.tools .lang')
   assert(!p.url().includes('design='))
@@ -45,7 +46,7 @@ try{
      document.querySelector('header [data-quote]').click()
      for(const region of ['header','footer','dialog']){
       const logo=document.querySelector(region+' .logo')
-      if(!logo||logo.textContent!=='BOARDED.CA'||logo.querySelector('img')?.getAttribute('src')!=='assets/shield.svg')log(region+' logo')
+      if(!logo||logo.textContent!=='BOARDED.CA'||(region==='header'?logo.querySelectorAll('.motionShield circle').length!==5:logo.querySelector('img')?.getAttribute('src')!=='assets/shield.svg'))log(region+' logo')
      }
      if(document.querySelector('#service').value!==String(i))log('service')
      if(document.querySelector('[name=city]').value!==locationLabel(c,l))log('form location')

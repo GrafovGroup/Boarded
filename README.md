@@ -30,6 +30,12 @@ After installing the preview requirements, run `.venv/bin/python preview.py` fro
 - Each service or product has separate questions, quantities, dates and optional attachments. Urgent board-up and phone follow-up require a callback number. Email is required only when the customer selects email follow-up. Photo and project drafts are separated by page city and offering. Contact details persist across drafts in the open tab. The directory recognises an exact city search and the selected service. National pages accept a city or postal code.
 - Run `node tools/forms-check.cjs` and `node tools/forms-check.cjs webkit` with the virtual environment active, Playwright, Sharp, Chrome and WebKit. Each test starts a separate preview server with a temporary inbox, checks all ten language and offering combinations with actual image uploads, and removes its test data.
 
+## Motion
+
+Run `node tools/build.cjs` to regenerate the inline shield, window and street drawings from `tools/guide-art.cjs` and `site/assets/shield.svg`. Edit their timing in `site/motion.css`. The finished artwork is shown when reduced motion is enabled. Window and street sequences play once as they come into view.
+
+With the preview running, use `node tools/motion-check.cjs` and `node tools/motion-check.cjs webkit` to check both languages at phone and desktop widths. Add `remote` to test the public site without submitting forms.
+
 ## City directory
 
 

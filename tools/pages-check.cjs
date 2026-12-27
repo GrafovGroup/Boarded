@@ -27,7 +27,10 @@ for(let i=0;i<5;i++)for(let l=0;l<2;l++){
  assert.equal(await p.getAttribute('.lang','href'),pathFor(i,1-l))
  assert.equal(await p.getAttribute('link[rel=canonical]','href'),path)
  const links=await p.evaluate(()=>[...document.links].map(a=>a.getAttribute('href')))
- for(const link of links)assert(fs.existsSync('site/'+link.split('#')[0]),link)
+ for(const link of links){
+  if(link.startsWith('tel:'))assert.equal(link,'tel:+18336969996')
+  else assert(fs.existsSync('site/'+link.split('#')[0]),link)
+ }
  const widths=isWK||file?[320,390,768,1366]:[320,360,375,390,414,540,660,683,740,741,768,915,920,921,989,990,1024,1140,1280,1366,1440,1920,2560,3440]
  for(const w of widths){
   await p.setViewportSize({width:w,height:w<600?844:930})
