@@ -81,8 +81,38 @@ const sceneObserver='IntersectionObserver' in window?new IntersectionObserver(en
   }
  }
 },{threshold:0.18}):null
+// Leave room below the icons for the fixed mobile call and photo controls.
+// Stagger steps arriving together, but start a single visible step immediately.
+const stepObserver='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+ let order=0
+ for(const {target,intersectionRatio} of entries){
+  if(!target.isConnected||intersectionRatio<.6||motionSetting.matches)continue
+  target.dataset.order=order++
+  target.classList.add('inView')
+  stepObserver.unobserve(target)
+ }
+},{rootMargin:'0px 0px -76px 0px',threshold:.6}):null
+function watchSteps(restart=false){
+ stepObserver?.disconnect()
+ const replay=$('.replaySteps')
+ if(!replay)return
+ replay.hidden=motionSetting.matches
+ const steps=$$('.process .step')
+ for(const step of steps)step.classList.remove('inView')
+ if(replay.hidden)return
+ // Commit the resting state before replaying, even during a previous run.
+ if(restart)replay.getBoundingClientRect()
+ steps.forEach((step,i)=>{
+  if(stepObserver)stepObserver.observe(step)
+  else{
+   step.dataset.order=i
+   step.classList.add('inView')
+  }
+ })
+}
 function syncScenes(){
  sceneObserver?.disconnect()
+ watchSteps()
  if(motionSetting.matches)return
  // A guide thumbnail and an incident button can share the same artwork.
  // Give each copy its own SVG paint IDs and leave the static fallback intact
@@ -339,6 +369,7 @@ document.addEventListener('click',e=>{
  if(!b)return
  const a=b.dataset
  if(dialog.open&&sending)return
+ if(b.matches('.replaySteps')){watchSteps(true);return}
  if(b.tagName==='A'&&(b.protocol==='tel:'||b.target||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||e.button!==0))return
  if('situation'in a){
   const next=b.getAttribute('aria-expanded')==='true'?null:a.situation

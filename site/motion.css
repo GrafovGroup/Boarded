@@ -115,3 +115,61 @@
  @keyframes light-lamp{0%{filter:drop-shadow(0 0 0 transparent)}55%{filter:drop-shadow(0 0 9px #ff9836)}100%{filter:drop-shadow(0 0 4px #ff983688)}}
  @keyframes place-label{from{opacity:.15;translate:0 14px}}
 }
+
+/* Process steps share a short timing sequence. All text stays in place. */
+.process .sectionhead{min-height:44px;gap:8px}
+.replaySteps{display:inline-flex;align-items:center;justify-content:center;gap:.55em;color:#f4f3ef;min-width:44px;min-height:44px;font-size:clamp(14px,1.04vw,22px);font-weight:650}
+.replaySteps svg{color:var(--orange);width:1.3em;height:1.3em}
+.replaySteps:hover{color:var(--orange)}
+.step{position:relative}
+.stepSymbol{width:auto;height:clamp(44px,3.9vw,80px);overflow:visible}
+.stepSymbol .stepBase{stroke:#ede8de;fill:#24272a}
+.stepSymbol .stepFine{stroke:#bcbcb7;stroke-width:2}
+.stepSymbol .stepTint{fill:#482815}
+.step::after{content:"";position:absolute;bottom:-1px;left:0;width:100%;height:2px;background:var(--orange);transform:scaleX(.1);transform-origin:left}
+@media(max-width:740px){
+ .stepSymbol{height:40px}
+ .replaySteps span{display:none}
+ .replaySteps{border:1px solid #ffffff42;border-radius:50%}
+}
+@media(max-width:500px){
+ html[lang="fr-CA"] [data-page="-1"] .process h2{font-size:clamp(21px,6.5vw,34px)}
+}
+@media print,(prefers-reduced-motion:reduce){.replaySteps{display:none}}
+@media screen and (prefers-reduced-motion:no-preference){
+ .step.inView{--beat:0ms}
+ .step.inView[data-order="1"]{--beat:620ms}
+ .step.inView[data-order="2"]{--beat:1240ms}
+ .step.inView::after{animation:step-sweep 940ms var(--beat) cubic-bezier(.4,0,.2,1) backwards}
+ .step.inView>span{animation:step-number 780ms var(--beat) ease-out backwards}
+ .step.inView .stepSymbol{animation:step-accent 650ms var(--beat) ease-out backwards}
+ .step.inView .stepTrace{stroke-dasharray:64;animation:step-trace 470ms calc(var(--beat) + 200ms) ease-out backwards}
+ .step.inView .stepPin{animation:step-drop 690ms var(--beat) ease-out backwards}
+ .step.inView .stepClip{animation:step-drop 350ms var(--beat) ease-out backwards}
+ .step.inView .stepShutter{animation:step-snap 300ms calc(var(--beat) + 210ms) ease-in-out}
+ .step.inView :is(.stepLens,.stepShield,.stepSheet,.stepInk){transform-box:fill-box;transform-origin:center}
+ .step.inView .stepLens{animation:step-focus 490ms calc(var(--beat) + 250ms) ease-in-out}
+ .step.inView .stepShield{animation:step-seat 370ms var(--beat) ease-out backwards}
+ .step.inView .stepWave{animation:step-signal 480ms calc(var(--beat) + var(--offset,0ms)) ease-out backwards}
+ .step.inView .stepMid{--offset:160ms}
+ .step.inView .stepLate{--offset:320ms}
+ .step.inView .stepBoard{animation:step-slide 570ms calc(var(--beat) + 150ms) ease-out backwards}
+ .step.inView .stepMeasure{animation:step-measure 550ms var(--beat) ease-in-out backwards}
+ .step.inView .stepSheet{transform-origin:center bottom;animation:step-raise 400ms calc(var(--beat) + var(--offset,0ms)) ease-out backwards}
+ .step.inView .stepNib{animation:step-write 620ms calc(var(--beat) + 80ms) ease-in-out backwards}
+ .step.inView .stepInk{transform-origin:left;animation:step-ink 620ms calc(var(--beat) + 80ms) ease-in-out backwards}
+ @keyframes step-sweep{0%{transform:scaleX(.1)}62%{transform:scaleX(1);opacity:1}80%{transform:scaleX(1);opacity:0}81%{transform:scaleX(.1);opacity:0}100%{opacity:1}}
+ @keyframes step-number{32%{color:#fff3df;transform:translateY(-3px) scale(1.08)}}
+ @keyframes step-accent{0%{opacity:.66;transform:translateY(3px)}50%{opacity:1;transform:translateY(-2px)}}
+ @keyframes step-trace{from{stroke-dashoffset:64}to{stroke-dashoffset:0}}
+ @keyframes step-drop{0%{opacity:0;transform:translateY(-17px)}52%{opacity:1;transform:translateY(1px)}74%{transform:translateY(-4px)}}
+ @keyframes step-snap{50%{transform:translateY(5px)}}
+ @keyframes step-focus{38%{transform:scale(.25);fill:var(--orange)}74%{transform:scale(1.12)}}
+ @keyframes step-seat{0%{opacity:0;transform:scale(.68)}75%{transform:scale(1.06)}}
+ @keyframes step-signal{from{opacity:0;transform:translate(-3px,3px)}60%{opacity:1;stroke:#fff3df}}
+ @keyframes step-slide{from{opacity:0;transform:translateX(15px)}}
+ @keyframes step-measure{from{clip-path:inset(0 93% 0 0)}to{clip-path:inset(0)}}
+ @keyframes step-raise{from{transform:scaleY(.03);opacity:0}}
+ @keyframes step-write{from{transform:translateX(-21px)}}
+ @keyframes step-ink{from{transform:scaleX(0)}}
+}

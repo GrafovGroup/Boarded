@@ -1,6 +1,38 @@
 function icon(key,size=20){
  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[key]}</svg>`
 }
+// Each process drawing has a complete, readable resting state without scripts.
+const stepCheck='<path pathLength="64" class="stepTrace" d="m22 27 7 7 14-15"/>'
+const stepArt={
+ MapPin:`<path class="stepBase" d="m3 44 7-17 14 4 15-4 14 4 8 17-20-4-17 4zM24 31v17m15-21 2 17"/>
+  <g class="stepPin"><path class="stepTint" d="M46 17c0 10-14 22-14 22S18 27 18 17a14 14 0 1 1 28 0Z"/><circle cx="32" cy="17" r="5"/></g>`,
+ ClipboardCheck:`<rect class="stepBase" x="13" y="8" width="38" height="41" rx="4"/><rect class="stepTint stepClip" x="23" y="3" width="18" height="10" rx="3"/>
+  ${stepCheck}<path class="stepFine" d="M23 41h18"/>`,
+ Camera:`<g class="stepShutter"><rect x="42" y="9" width="9" height="6" rx="2"/></g>
+  <path class="stepBase" d="M9 14h9l5-8h16l5 8h11q5 0 5 5v22q0 5-5 5H9q-5 0-5-5V19q0-5 5-5Z"/>
+  <circle cx="32" cy="29" r="13"/><circle class="stepLens stepTint" cx="32" cy="29" r="7"/><path d="M50 21h3"/>`,
+ PhoneCall:`<path class="stepBase" d="M12 5h10l4 13-6 5q6 10 16 14l5-6 13 4v9q0 5-6 5C27 48 8 30 7 11q0-6 5-6Z"/>
+  <path class="stepWave" d="M35 19q6 0 6 6"/><path class="stepWave stepMid" d="M35 11a14 14 0 0 1 14 14"/><path class="stepWave stepLate" d="M35 3a22 22 0 0 1 22 22"/>`,
+ ShieldCheck:`<path class="stepTint stepShield" d="M32 3q9 6 19 7v13q0 17-19 26-19-9-19-26V10q10-1 19-7Z"/>${stepCheck}`,
+ House:`<path class="stepBase" d="M9 24v23h46V24L32 5Z"/><path d="M3 28 32 4l29 24"/>
+  <path class="stepFine" d="M24 47V26H15v21m6-10h-1M33 27h14v12H33z"/>
+  <g class="stepBoard"><rect class="stepTint" x="31" y="25" width="18" height="16" rx="1"/><path d="M35 29h.1M45 37h.1"/></g>`,
+ Ruler:`<g class="stepMeasure"><rect class="stepBase" x="3" y="15" width="58" height="23" rx="2"/>
+  <path d="M11 15v11m7-11v6m7-6v11m7-11v6m7-6v11m7-11v6m7-6v11"/></g>
+  <path pathLength="64" class="stepTrace stepFine" d="M4 44h56"/>`,
+ PanelTopOpen:`<path class="stepBase" d="M6 47V8h52v39ZM6 14h52M22 14v33m19-33v33"/>
+  <rect class="stepTint stepSheet" x="7" y="15" width="16" height="31"/><rect class="stepTint stepSheet stepMid" x="24" y="15" width="16" height="31"/><rect class="stepTint stepSheet stepLate" x="41" y="15" width="16" height="31"/>
+  <path class="stepFine" d="M2 47h60"/>`,
+ CalendarDays:`<rect class="stepBase" x="9" y="9" width="46" height="39" rx="4"/><path d="M20 3v11M44 3v11M9 20h46"/>
+  <path class="stepFine" d="M18 28h3m9 0h3m9 0h3M18 38h3m9 0h3"/><path pathLength="64" class="stepTrace" d="m39 37 3 3 6-7"/>`,
+ Package:`<path class="stepBase" d="M32 3 56 15v22L32 49 8 37V15Z"/><path class="stepFine" d="m8 15 24 12 24-12M32 27v22"/>
+  <path pathLength="64" class="stepTrace" d="m19 10 25 12v10"/><path d="m15 31 6 3"/>`,
+ Pencil:`<rect class="stepBase" x="4" y="13" width="46" height="34" rx="5"/><circle cx="12" cy="21" r="2"/>
+  <path class="stepInk" d="M16 36h21"/><g class="stepNib"><path class="stepTint" d="m37 36 2-10L55 5q2-3 5-1t1 5L45 31Z"/><path d="m51 10 6 5M39 26l6 5"/></g>`
+}
+function stepIcon(symbol){
+ return `<svg class="stepSymbol" width="64" height="52" viewBox="0 0 64 52" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${stepArt[symbol]}</svg>`
+}
 const leaf = '<svg width="23" height="23" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 0l3.1 6.2 3-1.6-1.4 9 4.3-4.8.9 2.7 5-.9-1.8 5.1 2.2 1-8.5 6.8.8 2.9-7-1 .3 6.1h-1.8l.3-6.1-7 1 .8-2.9-8.5-6.8 2.2-1L1 10.6l5.1.9.9-2.7 4.3 4.8-1.4-9 3 1.6z"/></svg>'
 const boardLogo='<img src="assets/shield.svg" width="43" height="47" alt="">BOARDED.CA'
 function phoneLink(l,cls=''){
@@ -52,8 +84,9 @@ function layout(lang,i=-1,city=null){
  `}
  ${page?priceInfo(i,lang):''}
  <section class="process" id="process"><div class="wrap">
- <div class="sectionhead"><h2>${t('How it works',page?'Comment ça marche':'Les étapes du placardage')}</h2></div>
- <div class="grid">${(page?page.steps:steps).map(([symbol,head,copy],i)=>`<article><div class="step">${icon(symbol,32)} 0${i+1}</div><h3>${head[lang]}</h3><p>${copy[lang]}</p></article>`).join('')}</div>
+ <div class="sectionhead"><h2>${t('How it works',page?'Comment ça marche':'Les étapes du placardage')}</h2>
+ <button class="replaySteps" type="button" hidden aria-label="${t('Replay step animations','Rejouer les animations des étapes')}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 1.8 7M3 4v7h7"/></svg><span>${t('Replay','Rejouer')}</span></button></div>
+ <div class="grid">${(page?page.steps:steps).map(([symbol,head,copy],i)=>`<article><div class="step">${stepIcon(symbol)}<span>0${i+1}</span></div><h3>${head[lang]}</h3><p>${copy[lang]}</p></article>`).join('')}</div>
  <button class="btn orange" data-quote>${quote}${icon('ArrowRight')}</button></div></section>
  ${page?'':`<section class="wrap collection" id="products"><div class="sectionhead"><h2>${t('Our products','Nos produits')}</h2></div>
  <p class="providerText">${t("Order rink kits and custom cutting boards directly from Boarded.ca. We confirm delivery timing and costs for your Canadian postal code.","Commandez vos ensembles de patinoire et vos planches à découper directement chez Boarded.ca. Nous confirmons les délais et les frais de livraison selon votre code postal au Canada.")}</p><div class="grid products">${cards(3,5)}</div></section>`}
