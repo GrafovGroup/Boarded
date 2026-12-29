@@ -1,6 +1,7 @@
 const cadence=[['One visit every four weeks','Every two weeks','Weekly'],['Une visite toutes les quatre semaines','Toutes les deux semaines','Chaque semaine']]
 const species=[['Maple','Walnut'],['Érable','Noyer']]
 const fieldName={
+ run2:['Length 2 (ft)','Longueur 2 (pi)'],rise2:['Height 2 (ft)','Hauteur 2 (pi)'],run3:['Length 3 (ft)','Longueur 3 (pi)'],rise3:['Height 3 (ft)','Hauteur 3 (pi)'],
  width:['Width (ft)','Largeur (pi)'],height:['Height (ft)','Hauteur (pi)'],frequency:['Inspection frequency','Fréquence des visites'],wood:['Wood preference','Bois souhaité'],engraving:['Engraving text','Texte à graver']
 }
 const encode=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
@@ -17,7 +18,7 @@ function detailFields(i,l,d={},prefix=''){
  ()=>list('wood',species)
  ]
  return `<div class="pair">${number('qty',[1,2,40,40,12][i])}${i?extra[i]():''}
- ${i===4?`<label class="engrave">${fieldName.engraving[l]}<input type="text" name="${prefix}engraving" maxlength="30" value="${encode(d.engraving)}" placeholder="${t('Up to 30 characters','30 caractères maximum')}"></label>`:''}</div>`
+ ${i===4?`<label class="engrave">${fieldName.engraving[l]}<input type="text" name="${prefix}engraving" maxlength="30" value="${encode(d.engraving)}" placeholder="${t('Up to 30 characters','30 caractères maximum')}"></label>`:''}</div>${i===2?`<details class="runs" ${d.run2||d.rise2||d.run3||d.rise3?'open':''}><summary>${t('Add wall sections','Ajouter des sections')} ${icon('Plus',16)}</summary>${[2,3].map(n=>`<div class="pair">${number('run'+n,12)}${number('rise'+n,8)}</div>`).join('')}</details>`:''}`
 }
 function planControls(i,l,d={}){
  const c=catalog[i]
@@ -25,12 +26,21 @@ function planControls(i,l,d={}){
  ${detailFields(i,l,d,'plan-')}
  <p id="planError" role="alert"></p>`
 }
+function wallArea(d){
+ let sum=0
+ for(const [w,h] of [[d.qty,d.height],[d.run2,d.rise2],[d.run3,d.rise3]]){
+  if(!w&&!h)continue
+  if(!validNumber(w)||!validNumber(h))return 0
+  sum+=Number(w)*Number(h)
+ }
+ return sum
+}
 function estimate(i,l,d){
  const n=+d.qty,t=(a,b)=>l?b:a,num=x=>x.toLocaleString(t('en-CA','fr-CA'))
  if(!validNumber(n))return ''
  if(i===1 && d.selected?.includes(2)&&d.frequency)
   return t('Visits over four weeks','Visites sur quatre semaines')+' · '+num(n*[1,2,4][+d.frequency])
- if(i===2&&validNumber(d.height))return t('Gross area, one face','Surface brute, une face')+' · '+num(n*d.height)+t(' sq ft',' pi²')
+ if(i===2&&validNumber(d.height)&&wallArea(d))return t('Gross area, one face','Surface brute, une face')+' · '+num(wallArea(d))+t(' sq ft',' pi²')
  if(i===3&&validNumber(d.width))return t('Estimated perimeter','Périmètre estimé')+' · '+num(2*(n+Number(d.width)))+t(' ft',' pi')
  return ''
 }
@@ -46,7 +56,7 @@ function calculation(i,l,d={}){
  const copy=[
  validNumber(d.qty)?catalog[i].count[l]+' · '+d.qty:t('Choose the openings and enter a total if known.','Choisissez les ouvertures et indiquez le total si vous le connaissez.'),
  known?t('Estimated across all properties. Dates to be confirmed.','Estimation pour tous les immeubles. Dates à confirmer.'):t('Enter a property count and choose a frequency to estimate visits.','Indiquez le nombre d’immeubles et la fréquence pour estimer les visites.'),
- known?t('Before deducting gates or openings.','Avant déduction des accès et des ouvertures.'):t('Enter a length and height to estimate one face.','Entrez la longueur et la hauteur pour estimer une face.'),
+ known?t('First section shown. Total includes all runs before deducting gates or openings.','Première section illustrée. Le total comprend toutes les sections avant déduction des ouvertures.'):t('Enter a length and height to estimate one face.','Entrez la longueur et la hauteur pour estimer une face.'),
  known?t('Rectangular ice surface. Liner size and panel count quoted separately.','Surface glacée rectangulaire. Toile et nombre de bandes à confirmer.'):t('Enter both dimensions to calculate the distance around the ice.','Entrez les deux dimensions pour calculer le tour de la glace.'),
  t('We’ll confirm the wood and layout before production.','Nous confirmerons le bois et la disposition avant la production.')
  ][i]

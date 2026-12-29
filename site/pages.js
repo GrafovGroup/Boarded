@@ -42,7 +42,7 @@ const pages=[
  heading:[['Construction','hoarding'],['Palissades','de chantier']],
  action:['Estimate area','Estimer la surface'],
  plan:['Size your hoarding','Dimensions de la palissade'],
- guide:['Enter the total length of the wall runs and a common height. For sections of different heights, list the dimensions separately in the notes.','Indiquez la longueur totale des sections et leur hauteur commune. Si les hauteurs varient, précisez les dimensions de chaque section dans les notes.'],
+ guide:['Enter the length and height of the first wall. Add up to two more sections for corners or height changes. List any gates in the request.','Indiquez la longueur et la hauteur du premier mur. Ajoutez jusqu’à deux sections pour les angles ou les changements de hauteur. Précisez les accès dans la demande.'],
  steps:[
  ['Ruler',['Map the boundary','Tracez le périmètre'],['Mark the wall runs on a site plan. Include corners, return walls, delivery gates and the entrances that must stay in use.','Tracez les sections sur un plan. Indiquez les coins, les retours, les accès de livraison et les entrées à maintenir en service.']],
  ['PanelTopOpen',['Choose a finish','Choisissez le fini'],['Request a plain temporary wall, a storefront enclosure or printed graphics. For printing, identify the faces visible to the public.','Demandez une cloison simple, une palissade de vitrine ou des visuels imprimés. Pour l’impression, indiquez les faces visibles du public.']],
@@ -106,7 +106,7 @@ function pathFor(i,l,city=null){
 function pageMeta(i,l,city=null){
  if(i<=-3){
   const g=guideAt(i)
-  return {title:g.title[l]+(g.subtitle?' — '+g.subtitle[l]:'')+' | Boarded.ca',description:g.intro[l],image:i===-3?'boarded':catalog[g.service].image+'-wide'}
+  return {title:g.title[l]+(g.subtitle?' — '+g.subtitle[l]:'')+' | Boarded.ca',description:g.intro[l],image:i===-3?'boarded':catalog[g.service].image+(g.service<3?'-wide':'')}
  }
  if(i===-2)return {title:directoryTitle[l]+' | Boarded.ca',description:['Browse emergency board-up, vacant property protection and construction hoarding by city, province or territory.','Trouvez les pages de placardage, de protection des bâtiments vacants et de palissades par ville, province ou territoire.'][l]}
  if(city)return {title:catalog[i].name[l]+' '+cityQualifier(city,l)+', '+city.code+' | Boarded.ca',description:cityLead(i,l,city),image:catalog[i].image+'-wide'}

@@ -1,6 +1,6 @@
 const fs = require('fs')
 require('./guide-art.cjs')
-const sources=['icons','content','pages','places','cities','guides','motion-art','planner','layout']
+const sources=['icons','content','pages','places','cities','guides','motion-art','planner','options','layout']
 const src=sources.map(n=>fs.readFileSync('site/'+n+'.js','utf8')).join('\n')
 const {layout,pageMeta,pathFor,guides,pages,places}=new Function(src+';return {layout,pageMeta,pathFor,guides,pages,places}')()
 const pins=places.flatMap(city=>city.roads.map(([,x,y],k)=>`[data-place="${city.key}"] .pin${k}{left:${x/10}%;top:${(y/6).toFixed(2)}%}`))

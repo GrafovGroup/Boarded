@@ -7,7 +7,7 @@ let mode='', current=0
 const t=(en,fr)=>lang?fr:en
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const shared = {person:'',phone:'',email:'',city:'',nearby:''}
-const empty = ()=>({attempt:null,qty:'',width:'',height:'',wood:'',engraving:'',frequency:'',kind:'',date:'',note:'',contact:'phone',selected:[],preferences:[],files:[],urgent:false})
+const empty = ()=>({attempt:null,run2:'',rise2:'',run3:'',rise3:'',rates:['',''],qty:'',width:'',height:'',wood:'',engraving:'',frequency:'',kind:'',date:'',note:'',contact:'phone',selected:[],preferences:[],files:[],urgent:false})
 let drafts=catalog.map(empty)
 function closeNav(){
  $$('.drop,.mobile').forEach(b=>b.setAttribute('aria-expanded',false))
@@ -17,6 +17,7 @@ function closeNav(){
 }
 let route=Number($('#page').dataset.page)
 const cityByKey=new Map(places.map(city=>[city.key,city]))
+const directoryByKey=new Map(directoryPlaces.map(c=>[c.key,c]))
 const savedLocations=new Map()
 let contextKey=null
 function activateDraft(key,defaultCity=''){
@@ -60,10 +61,10 @@ function updateFinder(){
   const code=section.dataset.code
   let any=false
   for(const row of $$('.cityRow',section)){
-   const c=cityByKey.get(row.dataset.key)
-   row.hidden=(filters.region&&filters.region!==code)||![...c.name,c.key].some(s=>normalizePlace(s).includes(q))
+   const c=directoryByKey.get(row.dataset.key)
+   row.hidden=(filters.region&&filters.region!==code)||!matchesCity(c,q)
    if(!row.hidden){count++;any=true}
-   for(const a of $$('a',row))a.hidden=!!filters.service&&a.dataset.item!==filters.service
+   for(const a of $$('[data-item]',row))a.hidden=!!filters.service&&a.dataset.item!==filters.service
   }
   section.hidden=!any
  }
@@ -181,7 +182,7 @@ document.addEventListener('input',e=>{
  }
 })
 setPlace(place,lang)
-const previousLocation=()=>({route,lang,city:place?.key,context:contextKey})
+const previousLocation=()=>({route,lang,city:place?.key,context:directoryByKey.has(contextKey)?contextKey:null})
 const onDisk=location.protocol==='file:'
 const atStart=()=>history.replaceState(previousLocation(),'',location.href)
 atStart()
@@ -217,8 +218,11 @@ window.addEventListener('scroll',updateQuickActions,{passive:true})
 window.addEventListener('resize',updateQuickActions)
 window.addEventListener('pageshow',updateQuickActions)
 function renderPage(i,l,preserve=false,city=null,origin=city){
+ const previewIndex=preserve?$('[data-project]:not([hidden])')?.dataset.project:null
+ const expandedRuns=preserve&&$('#controls .runs')?.open
  const selectedCase=preserve?$('[data-situation][aria-expanded=true]')?.dataset.situation:null
- setPlace(city,l,origin)
+ // Free-text location drafts stay in memory during a language change.
+ if(!(preserve&&i===-2&&contextKey?.startsWith('unlisted:')))setPlace(city,l,origin)
  const expanded=preserve?new Set($$('details[open]').map(x=>x.id)):null
  const anchor=preserve?$$('header,main>section,main>article,footer').find(el=>el.getBoundingClientRect().bottom>0):null
  const offset=anchor?.getBoundingClientRect().top||0
@@ -234,7 +238,9 @@ function renderPage(i,l,preserve=false,city=null,origin=city){
  page.dataset.page=i
  page.dataset.place=city?.key||''
  page.innerHTML=layout(l,i,city)
+ previewCounts()
  syncScenes()
+ if(previewIndex!=null)showProject(Number(previewIndex))
  if(selectedCase!=null)expandSituation(selectedCase)
  updateQuickActions()
  syncGuides()
@@ -246,18 +252,19 @@ function renderPage(i,l,preserve=false,city=null,origin=city){
   }
   const structured=$('script[type="application/ld+json"]')
   const {isPartOf}=JSON.parse(structured.textContent)
-  structured.textContent=JSON.stringify(schemaFor(i,l,meta,canonical.href,isPartOf.url))
+  structured.textContent=JSON.stringify(schemaFor(i,l,meta,canonical.href,isPartOf.url,city))
  }
  syncFinder()
  syncRoad()
  syncPlanner()
- if(expanded)for(const item of $$('details'))item.open=expanded.has(item.id)
+ if(expanded)for(const item of $$('details[id]'))item.open=expanded.has(item.id)
+ if(expandedRuns&&$('#controls .runs'))$('#controls .runs').open=true
  if(anchor?.id)window.scrollBy({top:$('#'+anchor.id).getBoundingClientRect().top-offset,behavior:'instant'})
  if(dialog.open)show(mode,true)
 }
 function visit(i,l,hash='',replace=false,city=null){
  // Products and guides have national URLs. Carry a previously selected city in memory only.
- const origin=city||(i>=3||i<=-3||replace?cityByKey.get(contextKey):null)
+ const origin=city||(i>=3||i<=-3||hash==='#projects'||replace?directoryByKey.get(contextKey):null)
  const target=webPath(i,l,city)+hash, state={route:i,lang:l,city:city?.key,context:origin?.key||''}
  const method=replace?'replaceState':'pushState'
  try{history[method](state,'',target)}
@@ -284,15 +291,17 @@ window.addEventListener('popstate',e=>{
  if(dialog.open)dialog.close()
  const state=e.state
  if(state&&Number.isInteger(state.route)){
-  if(state.route!==route||state.lang!==lang||state.city!==place?.key||state.context!==contextKey)renderPage(state.route,state.lang,false,cityByKey.get(state.city)||null,cityByKey.get(state.context)||null)
+  if(state.route!==route||state.lang!==lang||state.city!==place?.key||state.context!==contextKey)renderPage(state.route,state.lang,false,cityByKey.get(state.city)||null,directoryByKey.get(state.context)||null)
  }else atStart()
 })
 function syncPlanner(){
  if(route<0)return
+ $$('[data-cost]').forEach(el=>el.value=drafts[route].rates[el.dataset.cost])
  $('#controls').innerHTML=planControls(route,lang,drafts[route])
  drawPlan()
 }
 function drawPlan(){
+ updateBudget()
  $('#diagram').innerHTML=diagram(route,lang,drafts[route])
  $('#result').innerHTML=calculation(route,lang,drafts[route])
 }
@@ -323,12 +332,16 @@ document.addEventListener('input',e=>{
  $('#planError').textContent=invalid.length?t('Enter whole numbers from 1 to 999999.','Entrez des nombres entiers de 1 à 999999.'):''
  drawPlan()
 })
-function requestQuote(urgent=false,photo=false){
+function requestQuote(urgent=false,photo=false,selected=null,item=null){
  current=route<-3?guideAt(route).service:route===-2?Number(filters.service||0):route<0?0:route
  if(route===-2){
   const term=normalizePlace(filters.q)
-  const match=term&&places.find(c=>(!filters.region||filters.region===c.code)&&[...c.name,c.key].some(s=>normalizePlace(s)===term))
-  activateDraft(match?.key||'',match?locationLabel(match,lang):'')
+  const match=selected||(term&&directoryPlaces.find(c=>(!filters.region||filters.region===c.code)&&matchesCity(c,term,true)))
+  if(item!=null)current=Number(item)
+  const typed=!match&&!$('#unlisted').hidden?filters.q.trim():''
+  const draftKey=match?.key||(typed?'unlisted:'+filters.region+':'+typed.toLowerCase():'')
+  activateDraft(draftKey,match?locationLabel(match,lang):typed)
+  if(!shared.city)shared.city=match?locationLabel(match,lang):typed
  }
  if(urgent)drafts[0].urgent=true
  show(photo?'photos':'form')
@@ -369,6 +382,9 @@ document.addEventListener('click',e=>{
  if(!b)return
  const a=b.dataset
  if(dialog.open&&sending)return
+ if('thumb'in a||'turn'in a){showProject('thumb'in a?Number(a.thumb):Number($('[data-project]:not([hidden])').dataset.project)+Number(a.turn));return}
+ if('example'in a){exampleRequest(Number(a.example));return}
+ if('bundle'in a){chooseBundle(Number(a.bundle));return}
  if(b.matches('.replaySteps')){watchSteps(true);return}
  if(b.tagName==='A'&&(b.protocol==='tel:'||b.target||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||e.button!==0))return
  if('situation'in a){
@@ -413,6 +429,7 @@ document.addEventListener('click',e=>{
   return
  }
  if('urgent'in a||'photo'in a)requestQuote('urgent'in a,'photo'in a)
+ if('inquiry'in a)requestQuote(false,false,directoryByKey.get(a.inquiry),a.item)
  if('quote'in a)requestQuote()
  if('close'in a)dialog.close()
  if('view'in a)show(a.view)
@@ -422,9 +439,88 @@ document.addEventListener('click',e=>{
   $('#files')?.focus()
  }
  if('save'in a)saveCopy()
+ if('rushReview'in a)$('#request').requestSubmit()
  if('submitLead'in a)submitLead()
  if('clear'in a){
   clearDrafts()
   dialog.close()
  }
 })
+
+function showProject(k){
+ k=(k+catalog.length)%catalog.length
+ $$('[data-project]').forEach(el=>el.hidden=Number(el.dataset.project)!==k)
+ $$('[data-thumb]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.thumb)===k)))
+}
+function chooseBundle(k){
+ const d=drafts[route],[,,options,prefs]=bundles[route][k]
+ d.selected=[...options]
+ d.preferences=[...prefs]
+ if(route===1){
+  d.frequency=k?(d.frequency||'1'):''
+  if(k>0&&!d.qty)d.qty='1'
+ }
+ if(route===4&&!k&&!d.qty)d.qty='1'
+ requestQuote()
+}
+function exampleRequest(i){
+ const d=drafts[i]
+ const samples=[
+  {qty:'3',selected:[1,2],preferences:[0,1]},
+  {qty:'3',selected:[2],frequency:'1',preferences:[0,1]},
+  {qty:'40',height:'8',run2:'12',rise2:'8',selected:[0,2],preferences:[0]},
+  {qty:'40',width:'20',selected:[0],preferences:[0,1]},
+  {qty:'24',wood:'0',selected:[1],preferences:[0,1]}
+ ]
+ for(const [key,value] of Object.entries(samples[i]))if(!d[key]?.length)d[key]=value
+ visit(i,lang,'#planner',false,i<3?cityByKey.get(contextKey)||null:null)
+}
+function updateBudget(){
+ const result=$('#budget .total')
+ if(!result||route<0)return
+ const d=drafts[route],n=+d.qty,frequency=d.frequency
+ const size=validNumber(n)?[n,frequency&&d.selected.includes(2)?n*[1,2,4][+frequency]:0,d.height&&wallArea(d),validNumber(d.width)?2*(n+Number(d.width)):0,n][route]:0
+ const [rate,fixed]=d.rates.map(x=>x.trim().replace(',','.'))
+ const valid=x=>/^\d{1,7}(\.\d{1,2})?$/.test(x)
+ const format=x=>x.toLocaleString(t('en-CA','fr-CA'),{currency:'CAD',style:'currency'})
+ const cents=x=>Math.round(+x*100)
+ result.textContent=!size?t('Complete the measurements, quantity or visit schedule above.','Complétez les dimensions, la quantité ou la fréquence ci-dessus.'):
+  !valid(rate)||+rate<=0||(fixed&&!valid(fixed))?t('Enter a positive rate and optional fees, with up to two decimal places.','Entrez un tarif positif et des frais facultatifs, avec deux décimales au maximum.'):
+  !Number.isSafeInteger(size*cents(rate)+cents(fixed))?t('Check the quantities and rates.','Vérifiez les quantités et les tarifs.'):
+  `${size.toLocaleString(t('en-CA','fr-CA'))} × ${format(+rate)} + ${format(+fixed)} = ${format((size*cents(rate)+cents(fixed))/100)}${route===1?t(' over four weeks',' sur quatre semaines'):''}`
+}
+document.addEventListener('input',e=>{
+ if(!e.target.matches('[data-cost]'))return
+ drafts[route].rates[e.target.dataset.cost]=e.target.value
+ updateBudget()
+})
+updateBudget()
+
+// Count actions, never identities. No customer-entered values, URL parameters, or draft IDs.
+const actionCounts=new Map()
+function recordAction(action,service){
+ const category=route===-1?'home':route===-2?'directory':route<=-3?'guide':place?'local':route<3?'service':'product'
+ const key=[action,lang?'fr':'en',category,pages[service]?.path[0]||'general'].join('.')
+ actionCounts.set(key,(actionCounts.get(key)||0)+1)
+ if(window.localIntake){
+  const list=$('#actionCounts')
+  if(list)list.textContent=Array.from(actionCounts,([k,v])=>k+' × '+v).join('\n')
+  return
+ }
+ if(!window.boardedDelivery||!['https://boarded.ca','https://www.boarded.ca'].includes(location.origin)||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return
+ const hit=new Image()
+ hit.referrerPolicy='no-referrer'
+ hit.src='/assets/event.svg?e='+key
+}
+document.addEventListener('click',e=>{
+ if(e.target.closest('a[href^="tel:"]'))recordAction('call',route<-3?guideAt(route).service:route===-1?0:route)
+},true)
+function previewCounts(){
+ if(!window.localIntake)return
+ const panel=document.createElement('details')
+ panel.className='previewCounts wrap'
+ panel.innerHTML=`<summary>${t('Preview only · Interaction counts','Aperçu privé · Compteurs d’interactions')}</summary><p>${t('This page session only. Refresh to reset.','Session de cette page uniquement. Actualisez pour remettre à zéro.')}</p><pre id="actionCounts"></pre>`
+ $('footer').after(panel)
+ $('#actionCounts').textContent=Array.from(actionCounts,([k,v])=>k+' × '+v).join('\n')
+}
+previewCounts()

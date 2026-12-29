@@ -32,7 +32,7 @@ for(const l of [0,1])for(const g of [guideIndex,...guides]){
  targets.set(g.path[l]+'.html',[l,g.title[l],g===guideIndex?'Guide directory':'Article'])
 }
 const sitemap=[...read('sitemap.xml').matchAll(/<loc>https:\/\/boarded\.ca\/([^<]*)<\/loc>/g)].map(m=>m[1]||'index.html')
-assert.equal(sitemap.length,756)
+assert.equal(sitemap.length,770)
 assert.deepEqual(sitemap.sort(),[...targets.keys()].sort())
 const audit=[],failures=[]
 for(const file of sitemap){

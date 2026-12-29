@@ -42,7 +42,7 @@ const root=prod?'https://boarded.ca/':'http://127.0.0.1:49762/'
   for(const l of [0,1]){
    await p.goto(root+guideIndex.path[l]+'.html')
    await check()
-   for(let k of [1,2,3,4,0]){
+   for(let k of [1,2,3,4,5,0]){
     await p.click('[data-filter-guide="'+k+'"]')
     assert.equal(await p.locator('.readGuide:visible').count(),guides.filter(g=>!k||k===1+g.kind).length)
    }

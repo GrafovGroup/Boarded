@@ -59,7 +59,7 @@ const faq=[
  [['How soon can a crew arrive?','Quand une équipe peut-elle arriver?'],['Timing depends on your location, access and crew availability. Choose emergency help for an exposed property. A request alone does not confirm dispatch.','Le délai dépend de votre emplacement, de l’accès et des disponibilités. Choisissez l’aide urgente pour un bâtiment exposé. Une demande seule ne confirme pas l’envoi d’une équipe.']],
  [['What does a board-up cost?','Combien coûte le placardage?'],['The number and size of openings, material, access and time of day affect the price. Measurements are helpful if you have them, but you can request a quote without them.','Le prix dépend du nombre et de la taille des ouvertures, des matériaux, de l’accès et de l’heure. Vous pouvez demander un devis sans connaître les dimensions.']],
  [['Can I arrange inspections for several properties?','Puis-je demander des inspections pour plusieurs immeubles?'],['Yes. Select vacant property protection and recurring inspections. Include the number of properties, their cities and how often you need visits.','Oui. Choisissez la protection de bâtiments vacants et les inspections régulières. Précisez le nombre d’immeubles, les villes et la fréquence des visites.']],
- [['Do you replace the broken glass too?','Remplacez-vous aussi les vitres brisées?'],['Board-up is temporary. Mention any glass or door repairs in the notes so we can check availability for a separate repair quote.','Le placardage est temporaire. Décrivez les réparations souhaitées dans les notes pour que nous puissions vérifier la disponibilité et préparer un devis distinct.']],
+ [['Do you replace the broken glass too?','Remplacez-vous aussi les vitres brisées?'],['Board-up is temporary. Select the separate repair quote option for glass or doors. We’ll check availability for your address.','Le placardage est temporaire. Choisissez un devis de réparation distinct pour la vitre ou la porte. Nous vérifierons la disponibilité à votre adresse.']],
  [['How do I order a rink or cutting boards?','Comment commander une patinoire ou des planches?'],['Pick a product and enter the dimensions or quantity in the quote form. Product pricing, shipping and delivery dates are confirmed before you order.','Choisissez un produit et indiquez les dimensions ou la quantité dans la demande de devis. Le prix, les frais de livraison et les dates sont confirmés avant la commande.']]
 ]
 
@@ -71,6 +71,10 @@ const requestOptions=[
  [['Itemized kit contents','Détail des pièces de l’ensemble'],['Delivery cost shown separately','Frais de livraison détaillés']],
  [['Engraving layout for review','Aperçu de la gravure à approuver'],['Pricing for larger quantities','Tarifs pour de plus grandes quantités']]
 ]
+requestOptions[1].push(['Steel panel availability','Disponibilité des panneaux en acier'],['Multi-site reporting','Rapports pour plusieurs sites'])
+requestOptions[2].push(['Pricing by installation phase','Prix par étape de pose'],['Gates and openings','Accès et ouvertures'])
+requestOptions[3].push(['Seasonal installation and removal, if available','Pose et démontage saisonniers, si disponibles'])
+requestOptions[4].push(['Individual packaging','Emballage individuel'])
 const priceNotes=[
  ['Two windows in separate frames may need two covers. The size of each opening, height above ground, access and time of day all affect the price.','Deux fenêtres dans des cadres distincts peuvent exiger deux panneaux. Le prix dépend des dimensions, de la hauteur, de l’accès et de l’heure de la visite.',
  'We confirm price and timing before dispatch. Ask whether removal is included. Permanent glass or door repairs need a separate quote.','Nous confirmons le prix et le délai avant le déplacement. Demandez si le retrait est inclus. La réparation du verre ou de la porte exige un devis distinct.'],

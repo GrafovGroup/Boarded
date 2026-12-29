@@ -10,7 +10,7 @@ const guideSources={
  street:[['Toronto · Street occupation permits','https://www.toronto.ca/services-payments/building-construction/infrastructure-city-construction/construction-standards-permits/construction-permits/street-occupation-permit/'],['Montréal · Occupation du domaine public','https://montreal.ca/sujets/occupation-du-domaine-public']]
 }
 const guideIndex={path:['board-up-guides','guides-de-placardage'],title:['Board-up guides','Guides de placardage'],
- intro:['Board-up guides help you decide when to cover an opening, what to leave accessible and who to call first.','Les guides de placardage vous aident à décider quoi couvrir, quels accès garder libres et qui appeler pour votre maison, votre commerce ou votre chantier.']}
+ intro:['Board-up guides help you plan a repair, protect a vacant building or compare quotes. You’ll also find buying guides for rinks and engraved boards.','Les guides de placardage vous aident à planifier une réparation, à protéger un immeuble vacant ou à comparer des devis. Consultez aussi les guides d’achat des patinoires et des planches gravées.']}
 const guides=[
 {
  path:['broken-window','fenetre-cassee'],title:['Broken window','Fenêtre cassée'],subtitle:['A board or a glass repair?','Panneau ou remplacement du verre?'],
@@ -145,7 +145,7 @@ const guides=[
  kind:3,service:0,image:'estimate',sources:['claims'],related:[9,0],
  intro:['Board-up cost depends on the size and number of openings, the access available and the timing of the visit. You can request a quote without taking measurements near broken glass.','Le prix du placardage dépend de la taille et du nombre d’ouvertures, de leur accessibilité et de l’heure de la visite. Vous pouvez demander un devis sans vous approcher du verre brisé pour prendre des mesures.'],
  sections:[
- ['Start with the opening, not the pane count','Compter les ouvertures à couvrir',
+ ['How many openings need a cover?','Combien d’ouvertures faut-il couvrir?',
  'Two broken panes in one window frame may fit behind a single cover. Two broken windows on opposite sides of a house mean separate covers and two places to work. If you have a photo from a safe spot, show the edge of each frame and the ground below it. A description is enough to start.',
  'Deux carreaux brisés dans un même cadre peuvent parfois être protégés par un seul panneau. Deux fenêtres sur des façades opposées exigent des protections distinctes et deux zones de travail. Si vous avez une photo prise en lieu sûr, montrez les bords du cadre et le sol en dessous. Une description suffit pour commencer.'],
  ['Compare the same visit','Comparer des visites équivalentes',
@@ -174,6 +174,70 @@ const guides=[
 }
 ]
 
+// New entries are appended to keep existing guide IDs and links stable.
+guideSources.away=[['Insurance Bureau of Canada · Unoccupied dwellings in winter','https://www.ibc.ca/news-insights/in-focus/unoccupied-dwellings-in-winter'],['Bureau d’assurance du Canada · Immeubles inoccupés en hiver (en anglais)','https://www.ibc.ca/news-insights/in-focus/unoccupied-dwellings-in-winter']]
+guideSources.rink=[['Boarded.ca · Rink planner','https://boarded.ca/backyard-hockey-rinks.html#planner'],['Boarded.ca · Planificateur de patinoire','https://boarded.ca/patinoires-de-cour.html#planner']]
+guideSources.gift=[['Boarded.ca · Engraving preview','https://boarded.ca/custom-cutting-boards.html#planner'],['Boarded.ca · Aperçu de la gravure','https://boarded.ca/planches-a-decouper.html#planner']]
+guides.push(
+{
+ path:['plywood-or-steel','contreplaque-ou-acier'],title:['Plywood or steel','Contreplaqué ou acier'],subtitle:['How long will you need panels?','Pour quelle durée?'],kind:2,service:1,image:'house',sources:['vacancy'],related:[3,12],
+ intro:['Plywood or steel depends on how long the opening needs protection, how often you need access and what the frame can support. Ask for the full installed and removal cost of each option.','Contreplaqué ou acier, le choix dépend de la durée, des accès nécessaires et du support disponible. Comparez les prix de pose et de retrait pour chaque option.'],
+ sections:[
+ ['A short wait for glass','En attendant le verre','For a single window awaiting replacement, ask whether one fitted plywood cover can stay in place until the glazier arrives. Include a return visit if someone has to open up for measurements.','Pour une fenêtre en attente de remplacement, demandez si un panneau de contreplaqué peut rester en place jusqu’à l’arrivée du vitrier. Prévoyez une autre visite si la prise de mesures exige le retrait du panneau.'],
+ ['A building between tenants','Entre deux locations','For a longer vacancy, ask whether steel panels are available, how they attach and which entry can be reopened for inspections. Include any hire charges and collection date.','Pour une vacance prolongée, vérifiez la disponibilité des panneaux d’acier, leur fixation et l’accès pour les visites. Demandez les frais de location éventuels et la date de récupération.'],
+ ['Compare like for like','Comparer à portée égale','List each opening once. Compare fitting, access visits, replacement after damage and removal over the same number of weeks. Ask who will check the fastening points.','Dressez la liste des ouvertures. Comparez la pose, les visites, le remplacement en cas de dommage et le retrait pour une même période. Précisez qui vérifiera les fixations.']],
+ note:['Vacancy period, number of openings, access dates and preferred panel type.','Durée de vacance, nombre d’ouvertures, dates d’accès et matériau souhaité.']
+},{
+ path:['board-up-or-glass-repair','placardage-ou-vitrage'],title:['Board-up or glass repair','Placardage ou vitrage'],subtitle:['What can be done today?','Que faire aujourd’hui?'],kind:0,service:0,image:'window',sources:['claims'],related:[0,8],
+ intro:['Board-up or glass repair depends on whether a permanent replacement is ready and the frame can take it. Temporary panels cover the gap while you wait.','Placardage ou vitrage, le choix dépend de la disponibilité du verre et de l’état du cadre. Un panneau peut fermer l’ouverture en attendant.'],
+ sections:[
+ ['Ask about the frame','Vérifier le cadre','Tell the technician whether a door still closes, whether the glass is in the door or beside it and whether the frame has shifted. Describe what you can see from a safe position.','Dites au technicien si la porte ferme encore, si le verre est dans la porte ou à côté et si le cadre semble déplacé. Décrivez ce que vous voyez depuis un endroit sûr.'],
+ ['When the glass is ready','Si le verre est disponible','If the correct unit and installer are available immediately, ask whether replacement can be completed in one visit. Confirm who handles the damaged material.','Si le bon vitrage et un installateur sont disponibles, demandez si une seule visite suffit. Vérifiez qui prendra en charge les débris.'],
+ ['When the pane must be ordered','Si le verre est sur commande','Ask for separate prices for a temporary cover, the later repair and removal of the cover. Agree on who will let the glazier in.','Faites chiffrer séparément le panneau, la réparation et le démontage. Précisez qui ouvrira au vitrier.']],
+ note:['Location, window or door, and whether a repair appointment is already set.','Lieu, fenêtre ou porte et rendez-vous de réparation déjà prévu.']
+},{
+ path:['vacant-home-inspections','visites-de-maison-vacante'],title:['Vacant home inspections','Visites de maison vacante'],subtitle:['How often should someone visit?','À quelle fréquence?'],kind:2,service:1,image:'report',sources:['away','vacancy'],related:[3,10],
+ intro:['Vacant home inspections should follow your insurer’s written conditions and the needs of the property. Confirm how your insurer classifies the vacancy before selecting a schedule.','Les visites de maison vacante doivent tenir compte des conditions écrites de votre assureur et des besoins du bâtiment. Vérifiez comment l’assureur définit votre situation avant de fixer les dates.'],
+ sections:[
+ ['Choose an interval','Choisir un intervalle','One visit every four weeks, every other week and weekly mean one, two and four visits respectively per property in a four-week period. Ask for a different interval if your instructions require it.','En quatre semaines, une visite toutes les quatre semaines, toutes les deux semaines ou chaque semaine donne une, deux ou quatre visites par immeuble. Demandez un autre intervalle au besoin.'],
+ ['Define each inspection','Définir la visite','List which doors, covers and exterior areas to check. If interior access is needed, agree on the keyholder and what should be recorded inside.','Énumérez les portes, les panneaux et les zones extérieures à vérifier. Pour une visite intérieure, désignez la personne qui détient les clés et précisez les observations à consigner.'],
+ ['Set an escalation plan','Prévoir les anomalies','Ask for a dated photo log. Give a primary and backup contact and decide who can approve additional work if a panel has moved.','Demandez un rapport photo daté. Désignez deux contacts et précisez qui peut autoriser des travaux si un panneau a bougé.']],
+ note:['Number of addresses, required interval, access authority and reporting needs.','Nombre d’adresses, fréquence requise, autorisations et rapports souhaités.']
+},{
+ path:['storefront-reopening','reouverture-du-commerce'],title:['Storefront reopening','Réouverture du commerce'],subtitle:['What follows a break-in?','Que prévoir après une effraction?'],kind:1,service:0,image:'shop',sources:['claims'],related:[1,9],
+ intro:['Storefront reopening after a break-in starts with a plan for the damaged opening, the entrances people need and the handoff to the repair team. A temporary panel alone cannot confirm that a shop can reopen.','La réouverture du commerce après une effraction exige un plan pour la vitrine, les accès nécessaires et la réparation. La pose d’un panneau ne suffit pas à confirmer la réouverture.'],
+ sections:[
+ ['Coordinate access','Coordonner les accès','Once the scene is released, name the person who can meet the crew. Distinguish the shop entrance from any separate residential doorway or loading area.','Une fois les lieux libérés, désignez la personne qui accueillera l’équipe. Distinguez l’entrée du commerce, celle des logements et le quai de livraison.'],
+ ['Record the handoff','Documenter les travaux','Request photos of each affected opening and ask which doors remain usable. Share those details with the property manager before setting a reopening time.','Demandez des photos de chaque ouverture et vérifiez quelles portes restent utilisables. Informez le gestionnaire avant de fixer une heure de réouverture.'],
+ ['Arrange the return','Organiser le retour','Book the glass measurement, identify who removes the cover and tell staff whom to call if its condition changes. Keep temporary and permanent invoices separate.','Fixez la prise de mesures, précisez qui retirera le panneau et donnez au personnel un contact en cas de changement. Séparez les factures des travaux temporaires et définitifs.']],
+ note:['Store unit, damaged sections, separate entrances and site contact.','Numéro du local, sections endommagées, entrées distinctes et contact sur place.']
+},{
+ path:['construction-hoarding-cost','prix-des-palissades'],title:['Construction hoarding cost','Prix des palissades'],subtitle:['Linear feet or square feet?','Pieds linéaires ou pieds carrés?'],kind:3,service:2,image:'fence',sources:['street'],related:[7,13],
+ intro:['Construction hoarding cost per linear foot is useful only when the height, finish and work included are the same. Compare wall area separately when heights change.','Le prix des palissades au pied linéaire se compare à hauteur, finition et travaux équivalents. Si les hauteurs varient, comparez aussi la surface.'],
+ sections:[
+ ['Measure each run','Mesurer chaque section','A front wall 40 ft long and 8 ft high covers 320 sq ft on one side. A 12 ft return at 6 ft adds 72 sq ft. That makes 52 linear ft and 392 sq ft of gross area.','Une façade de 40 pi sur 8 pi représente 320 pi² sur une face. Un retour de 12 pi sur 6 pi ajoute 72 pi². Le total atteint 52 pieds linéaires et 392 pi² bruts.'],
+ ['Check the unit price','Vérifier le tarif','Divide the wall-only subtotal by 52 to compare linear rates for this exact layout. Divide by 392 to compare single-face area rates. Check whether gates and graphics are separate.','Divisez le sous-total des murs par 52 pour comparer les tarifs linéaires de ce tracé ou par 392 pour comparer les tarifs au pied carré sur une face. Vérifiez les frais des accès et des visuels.'],
+ ['Plan the last day','Planifier le dernier jour','Confirm the removal date, access window and disposal charge. Ask the municipality about public space use before committing to the proposed layout.','Confirmez la date de démontage, les heures d’accès et les frais d’évacuation. Renseignez-vous auprès de la municipalité sur l’occupation du domaine public avant de retenir le tracé.']],
+ note:['Wall runs and heights, access points, printing and removal dates.','Longueurs et hauteurs, accès, impression et dates de démontage.']
+},{
+ path:['rink-liner-size','dimensions-de-toile'],title:['Rink liner size','Dimensions de toile'],subtitle:['How much extra material?','Quelle marge prévoir?'],kind:4,service:3,image:'rink',sources:['rink'],related:[16,8],
+ intro:['Rink liner size depends on the inside length and width, the height needed along each side and the fastening allowance. The ice footprint alone is too small for an order.','Les dimensions de toile dépendent de la surface intérieure, de la hauteur à couvrir de chaque côté et de la marge de fixation. La surface glacée seule ne suffit pas pour commander.'],
+ sections:[
+ ['Start inside the boards','Mesurer entre les bandes','Measure the longest inside length and width. For a rectangle 40 ft by 20 ft, the distance around the boards is 120 ft. That number helps plan boards, not liner area.','Mesurez la longueur et la largeur intérieures maximales. Un rectangle de 40 pi sur 20 pi a un périmètre de 120 pi. Cette mesure sert à prévoir les bandes.'],
+ ['Allow for each edge','Prévoir chaque bord','If the agreed allowance were 2 ft on each edge, the example would need 44 ft by 24 ft before rounding to an available size. That allowance is an example. Verify it for your own boards and slope.','Avec une marge convenue de 2 pi sur chaque bord, il faudrait 44 pi sur 24 pi avant de choisir un format disponible. Cette marge sert d’exemple. Faites-la vérifier selon les bandes et la pente.'],
+ ['Confirm compatibility','Confirmer la compatibilité','Send board height, corner type and the difference in ground level across the yard. Ask which clips and delivery charges are included.','Indiquez la hauteur des bandes, le type de coins et le dénivelé. Demandez quelles attaches et quels frais de transport sont inclus.']],
+ note:['Inside dimensions, board height, grade change and delivery postal code.','Dimensions intérieures, hauteur des bandes, dénivelé et code postal de livraison.']
+},{
+ path:['corporate-cutting-boards','planches-cadeaux'],title:['Corporate cutting boards','Planches cadeaux'],subtitle:['How to plan a group order','Préparer une commande de groupe'],kind:4,service:4,image:'wood',sources:['gift'],related:[15,9],
+ intro:['Corporate cutting boards are easiest to order when you decide the quantity, engraving and delivery date before approving the artwork. Start with one proof for the whole batch.','Les planches cadeaux se commandent plus facilement une fois la quantité, la gravure et la livraison définies. Commencez par une épreuve pour la série.'],
+ sections:[
+ ['Choose a common design','Choisir un motif commun','For 24 gifts, compare one shared logo with a logo and an individual name on each board. Specify maple or walnut and ask for the finished dimensions.','Pour 24 cadeaux, comparez un logo commun avec une version qui ajoute un nom sur chaque planche. Précisez le bois, érable ou noyer, et demandez les dimensions finales.'],
+ ['Check the proof','Vérifier l’épreuve','Confirm the orientation of the handle, logo size, accents and line breaks. Use artwork you have permission to reproduce. A reference photo is enough to start a request.','Vérifiez le sens de la poignée, les dimensions du logo, les accents et les retours à la ligne. Utilisez un motif autorisé. Une photo suffit pour commencer la demande.'],
+ ['Work back from delivery','Partir de la date de livraison','Ask for the proof deadline, engraving time and shipping window. Compare packaging and delivery separately, especially if gifts go to several offices.','Demandez la date limite d’approbation, le délai de gravure et le calendrier d’expédition. Comparez séparément l’emballage et le transport, surtout pour plusieurs bureaux.']],
+ note:['Quantity, design variations, preferred wood, destination and event date.','Quantité, variantes, essence de bois, destination et date de l’événement.']
+})
+
+
 const guidePath=(slug,l)=>guides.find(g=>g.path[0]===slug).path[l]+'.html'
 const guideAt=i=>i===-3?guideIndex:guides[-i-4]
 const guideQuestions=[
@@ -187,7 +251,7 @@ const guideQuestions=[
  'Agree on the next inspection and removal date before the crew leaves. If a repair is delayed, confirm who will check the cover, how authorized people will enter and which exits must stay clear. For an extended vacancy, ask your municipality about local requirements and your insurer about the terms of your policy.',
  'Avant le départ de l’équipe, convenez des dates de la prochaine visite et du retrait des panneaux. Si les réparations tardent, précisez qui vérifiera la protection, comment les personnes autorisées entreront et quelles issues resteront libres. En cas de vacance prolongée, renseignez-vous auprès de votre municipalité et de votre assureur.']
 ]
-const guideCategories=[['All guides','Tous les guides'],['Damage & repairs','Bris et réparations'],['Shops & worksites','Commerces et chantiers'],['Vacant homes & garages','Maisons et garages'],['Costs & records','Prix et documents']]
+const guideCategories=[['All guides','Tous les guides'],['Damage & repairs','Bris et réparations'],['Shops & worksites','Commerces et chantiers'],['Vacant homes & garages','Maisons et garages'],['Costs & records','Prix et documents'],['Rinks & gifts','Patinoires et cadeaux']]
 let guideFilter=0
 // Keep a static image if scripts are unavailable. The shared motion bundle
 // supplies each animated drawing once, including on pages with related guides.
@@ -205,9 +269,12 @@ function guideLinks(ids,l,level=3){
  }).join('')
 }
 function relatedGuides(i,l){
- const ids=i===-1?[0,3,8]:i===0?[8,9,4]:i===1?[3,6,2]:[7,1,3]
- return `<section class="wrap guideStrip"><div class="sectionhead"><h2>${guideIndex.title[l]}</h2><a class="textlink" href="${pathFor(-3,l)}">${l?'Tous les guides':'All guides'} ${icon('ArrowRight',18)}</a></div><div class="guidePicks">${guideLinks(ids,l)}</div></section>`
+ const ids=i===-1?[0,3,8]:i===0?[8,11,13]:i===1?[3,10,12]:i===2?[7,14,13]:i===3?[15]:[16]
+ return `<section class="wrap guideStrip"><div class="sectionhead"><h2>${i>=3?(l?'Guide d’achat':'Buying guide'):guideIndex.title[l]}</h2><a class="textlink" href="${pathFor(-3,l)}">${l?'Tous les guides':'All guides'} ${icon('ArrowRight',18)}</a></div><div class="guidePicks">${guideLinks(ids,l)}</div></section>`
 }
+const guideDates=i=>-i-4<10
+ ? {datePublished:'2026-12-27',dateModified:'2026-12-28'}
+ : {datePublished:'2026-12-29',dateModified:'2026-12-29'}
 function guidePage(i,l){
  const t=(en,fr)=>l?fr:en,g=guideAt(i)
  if(i===-3)return `<section class="libraryHero"><div class="wrap">
@@ -218,7 +285,7 @@ function guidePage(i,l){
  <div class="guideStreet">${motionArt.street}
  ${[[1,'Storefront','Vitrine'],[3,'Vacant house','Maison vacante'],[7,'Job site','Chantier']].map(([id,en,fr])=>`<a class="spot" href="${pathFor(-4-id,l)}">${t(en,fr)} ${icon('ArrowUpRight',15)}</a>`).join('')}</div></div></section>
  <section class="wrap guideShelf" id="articles">
- <h2>${t('What needs protection?','Que faut-il protéger?')}</h2>
+ <h2>${t('What do you need help with?','Que cherchez-vous?')}</h2>
  <div class="guideTabs" role="group" aria-label="${t('Filter by situation','Filtrer par situation')}">${guideCategories.map((c,k)=>`<button data-filter-guide="${k}" aria-pressed="${k===0}">${c[l]}</button>`).join('')}<span role="status"></span></div>
  <div class="guideList">${guideLinks(guides.map((_,k)=>k),l)}</div>
  </section>
@@ -226,14 +293,19 @@ function guidePage(i,l){
  <div>${guideQuestions.map(([en,fr,p,q],k)=>`<details id="basics-${k}"${k===0?' open':''}><summary>${t(en,fr)}${icon('Plus')}</summary><p>${t(p,q)}</p></details>`).join('')}</div></section>
  <section class="guideHelp"><div class="wrap"><div><h2>${t('An opening to secure?','Une ouverture à protéger?')}</h2><p>${t('Tell us what happened and which city you’re in.','Indiquez ce qui s’est passé et dans quelle ville.')}</p></div><button class="btn orange" data-quote>${t('Get a quote','Obtenir un devis')} ${icon('ArrowUpRight')}</button></div></section>`
  const back=pathFor(-3,l)
+ const {datePublished,dateModified}=guideDates(i)
+ const dateLabel=new Intl.DateTimeFormat(l?'fr-CA':'en-CA',{dateStyle:'long',timeZone:'UTC'}).format(new Date(dateModified))
  return `<article class="guideArticle">
  <div class="guideMast"><div class="wrap">
  <div><a class="textlink" href="${back}">${icon('ArrowRight',19)} ${guideIndex.title[l]}</a>
- <h1>${g.title[l]}</h1><p>${g.intro[l]}</p></div>
+ <h1>${g.title[l]}</h1><p>${g.intro[l]}</p>
+ <div class="byline">Boarded.ca · ${datePublished===dateModified?t('Published','Publication'):t('Updated','Mise à jour')} <time datetime="${dateModified}">${dateLabel}</time></div></div>
  ${guideImage(g.image)}</div></div>
  <div class="wrap guideBody">
  <div>${g.sections.map(([en,fr,p,q])=>`<section><h2>${t(en,fr)}</h2><p>${t(p,q)}</p></section>`).join('')}
- <div class="guideSources"><strong>${t('Further reading','Pour en savoir plus')}</strong>${g.sources.map(key=>{const [label,url]=guideSources[key][l];return `<a href="${url}" rel="noopener noreferrer" target="_blank">${label} ${icon('ArrowUpRight',17)}</a>`}).join('')}</div></div>
+ ${[8,12,14,15,16].includes(-i-4)?`<a class="btn orange guideCalc" href="${pathFor(g.service,l)}#planner">${t('Open the planner','Ouvrir le planificateur')} ${icon('ArrowRight')}</a>`:''}
+ ${i===-12?`<div class="workedCost"><h3>${t('How to compare a two-opening quote','Comparer un devis pour deux ouvertures')}</h3><p>${t('If two identical openings are billed at the same rate, double that rate and add the callout once. Ask whether labour, materials, travel and after-hours work are already included. Add removal only if it is quoted separately. Compare both subtotals before tax.','Pour deux ouvertures identiques au même tarif, doublez le tarif et ajoutez les frais de déplacement une seule fois. Vérifiez si la main-d’œuvre, les matériaux et le travail hors des heures normales sont compris. Ajoutez le retrait seulement s’il est facturé à part. Comparez les deux sous-totaux avant taxes.')}</p></div>`:''}
+ <div class="guideSources"><strong>${t('Further reading','Pour en savoir plus')}</strong>${g.sources.map(key=>{const [label,url]=guideSources[key][l];if(key==='rink'||key==='gift')return `<a href="${pathFor(g.service,l)}#planner">${label} ${icon('ArrowRight',17)}</a>`;return `<a href="${url}" rel="noopener noreferrer" target="_blank">${label} ${icon('ArrowUpRight',17)}</a>`}).join('')}</div></div>
  <aside class="guideAside"><div class="guideNote"><strong>${t('What to tell us','Détails à nous transmettre')}</strong>
  <p>${g.note[l]}</p><a class="textlink" data-item="${g.service}" href="${pathFor(g.service,l)}">${catalog[g.service].name[l]} ${icon('ArrowRight',18)}</a>
  <button class="btn orange" data-quote>${t('Get a quote','Obtenir un devis')} ${icon('ArrowUpRight')}</button></div>
@@ -242,10 +314,26 @@ function guidePage(i,l){
  <section class="wrap guideShelf guideMore"><div class="sectionhead"><h2>${t('Related guides','Sur le même sujet')}</h2><a class="textlink" href="${back}">${t('All guides','Tous les guides')} ${icon('ArrowRight',18)}</a></div><div class="guideList">${guideLinks(g.related,l)}</div></section>`
 }
 
-function schemaFor(i,l,{title,description},url,root){
+function schemaFor(i,l,{title,description},url,root,city=null){
  const isPartOf={'@type':'WebSite',name:'Boarded.ca',url:root,publisher:{'@type':'Organization',name:'Boarded.ca',url:root,telephone:businessPhone.number}}
  const schema={'@context':'https://schema.org','@type':i<-3?'Article':i<=-2?'CollectionPage':'WebPage',name:title,description,inLanguage:l?'fr-CA':'en-CA',url,isPartOf}
- if(i<-3)Object.assign(schema,{headline:guideAt(i).title[l],image:root+'assets/guides/'+guideAt(i).image+'.svg',author:{'@type':'Organization',name:'Boarded.ca',url:root},citation:guideAt(i).sources.map(k=>guideSources[k][l][1])})
+ const provider=isPartOf.publisher
+ provider['@id']=root+'#organization'
+ provider.logo=root+'assets/shield.svg'
+ if(i>=0){
+  const name=catalog[i].name[l]
+  schema.mainEntity=i<3?{'@type':'Service',name,serviceType:name,provider:{'@id':provider['@id']},areaServed:city?{'@type':'Place',name:locationLabel(city,l)}:{'@type':'Country',name:'Canada'},url,description}:
+   {'@type':'Product',name,description,url,image:root+'assets/'+catalog[i].image+'.webp',brand:{'@type':'Brand',name:'Boarded.ca'}}
+ }
+ if(i<-3)Object.assign(schema,{...guideDates(i),publisher:{'@id':provider['@id']},headline:guideAt(i).title[l],image:root+'assets/guides/'+guideAt(i).image+'.svg',author:{'@type':'Organization',name:'Boarded.ca',url:root},citation:guideAt(i).sources.map(k=>guideSources[k][l][1])})
  if(i===-3)schema.hasPart=guides.map(g=>({'@type':'Article',headline:g.title[l],url:root+g.path[l]+'.html'}))
+ if(i!==-1){
+  const trail=[[l?'Accueil':'Home',root+pathFor(-1,l).replace('index.html','')]]
+  if(city)trail.push([catalog[i].name[l],root+pathFor(i,l)])
+  else if(i>=0)trail.push([i<3?'Services':l?'Produits':'Products',trail[0][1]+(i<3?'#services':'#products')])
+  else if(i<-3)trail.push([guideIndex.title[l],root+pathFor(-3,l)])
+  trail.push([title.split(' | ')[0],url])
+  schema.breadcrumb={'@type':'BreadcrumbList',itemListElement:trail.map(([name,item],k)=>({'@type':'ListItem',position:k+1,name,item}))}
+ }
  return schema
 }

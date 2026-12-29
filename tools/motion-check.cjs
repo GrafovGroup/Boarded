@@ -3,7 +3,7 @@ const assert=require('node:assert/strict')
 const wk=process.argv.includes('webkit'),remote=process.argv.includes('remote')
 const base=remote?'https://boarded.ca/':'http://127.0.0.1:49762/'
 const scenes={window:'cover-opening',door:'close-door',shop:'unroll',storm:'showers',fire:'flame-rise',house:'attic-light'}
-const extraGuides={garage:'roll-down',fence:'plate-in',estimate:'key-press',report:'iris'}
+const extraGuides={garage:'roll-down',fence:'plate-in',estimate:'key-press',report:'iris',wood:'engrave',rink:'rink-pass'}
 const routes=[
  ['index','fr'],['broken-window','fenetre-cassee'],
  ['board-up-guides','guides-de-placardage'],
@@ -57,14 +57,14 @@ const routes=[
     }
     if(i===2){
      for(const [key,animation] of Object.entries({...scenes,...extraGuides})){
-      const link=p.locator('.readGuide').filter({has:p.locator('[data-scene="'+key+'"]')})
+      const link=p.locator('.readGuide').filter({has:p.locator('[data-scene="'+key+'"]')}).first()
       if(width===390)await link.focus()
       else await link.hover()
       await p.waitForFunction(name=>window.played.includes(name),animation)
      }
      for(const [key,animation] of Object.entries(extraGuides)){
       const scene='svg[data-scene="'+key+'"]'
-      await p.locator('.readGuide').filter({has:p.locator(scene)}).click()
+      await p.locator('.readGuide').filter({has:p.locator(scene)}).first().click()
       const header=p.locator('.guideMast '+scene+'.inView')
       await header.waitFor({state:'visible'})
       assert(await header.evaluate((svg,name)=>svg.getAnimations({subtree:true}).some(a=>a.animationName===name),animation),key)

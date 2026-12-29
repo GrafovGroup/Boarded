@@ -58,13 +58,13 @@ const urgent=()=>current===0&&drafts[0].urgent
 const contactMethod=()=>urgent()?'phone':drafts[current].contact
 const formTitle=()=>urgent()?t('Emergency help','Aide urgente'):t('Get a quote','Obtenir un devis')
 const previewNote=()=>liveIntake?t('Review your details before sending.','Vérifiez vos renseignements avant l’envoi.'):t('Private preview. No crew will be sent or order placed.','Aperçu privé. Aucun déplacement ni achat ne sera confirmé.')
-const cityOptions=langIndex=>places.map(p=>`<option value="${esc(locationLabel(p,langIndex))}"></option>`).join('')
+const cityOptions=langIndex=>directoryPlaces.map(p=>`<option value="${esc(locationLabel(p,langIndex))}"></option>`).join('')
 function photoPicker(){
  return `<div class="upload">
  <label for="files">${icon('Camera',23)}<span>${current===4?t('Add photos or logo','Ajouter des photos ou un logo'):t('Add photos','Ajouter des photos')}</span>
- <input type="file" id="files" multiple accept="image/jpeg,image/png,image/webp" aria-describedby="fileGuide fileError"></label>
+ <input type="file" id="files" multiple accept="image/jpeg,image/png,image/webp" aria-describedby="fileGuide photoPrivacy fileError"></label>
  <small id="fileGuide">${formCopy[current].photos[lang]} ${t('Up to 4 JPG, PNG or WebP images, 10 MB each.','Maximum de 4 images JPG, PNG ou WebP de 10 Mo chacune.')}</small>
- <div id="fileError" role="alert"></div><div id="thumbs"></div><span class="srOnly" role="status" id="fileCount"></span></div>`
+ <small id="photoPrivacy">${t('Avoid faces, IDs and access codes. Photos go to our team via Formspree on the public site.','Évitez les visages, les pièces d’identité et les codes d’accès. Sur le site public, Formspree transmet les photos à notre équipe.')}</small><div id="fileError" role="alert"></div><div id="thumbs"></div><span class="srOnly" role="status" id="fileCount"></span></div>`
 }
 function thumbnails(editable){
  return drafts[current].files.map((f,i)=>`<div><img src="${f.url}" alt="${esc(f.name)}">${editable?`<button data-remove="${i}" type="button" aria-label="${t('Remove','Retirer')} ${esc(f.name)}">${icon('X',16)}</button>`:''}</div>`).join('')
@@ -75,7 +75,7 @@ function updatePhotos(){
  $('#thumbs').innerHTML=thumbnails(true)
  $('#fileCount').textContent=t('Attachments','Pièces jointes')+' '+d.files.length+' / 4'
  const pending=d.files.some(f=>f.pending)
- for(const b of $$('#request [type=submit], [data-view=form]',dialog))b.disabled=pending
+ for(const b of $$('#request [type=submit], [data-rush-review], [data-view=form]',dialog))b.disabled=pending
 }
 function addFiles(files){
  const d=drafts[current],issues=new Set()
@@ -135,6 +135,7 @@ function fields(){
  <div class="project">
  <label>${t('Service or product','Service ou produit')}<select id="service">${catalog.map((item,i)=>`<option value="${i}" ${current===i?'selected':''}>${item.name[lang]}</option>`).join('')}</select></label>
  ${field('city',location+' *','text','required list="leadCities" maxlength="90" autocomplete="address-level2" placeholder="'+t('City, province or postal code','Ville, province ou code postal')+'"')}
+ <button type="button" class="btn orange rushReview" hidden data-rush-review>${t('Review callback request','Vérifier la demande de rappel')} ${icon('ArrowRight',17)}</button>
  <datalist id="leadCities">${cityOptions(lang)}</datalist>
  ${current<3&&place?field('nearby',siteReference[lang],'text','maxlength="100" autocomplete="off"'):''}
  ${current===0?timing:''}
@@ -175,6 +176,7 @@ function rows(){
  [copy.kind[lang],copy.values[lang][d.kind]],
  [t('Also requested','Demandes complémentaires'),d.preferences.map(k=>requestOptions[current][k][lang]).join(', ')],
  [t('Options','Options'),d.selected.map(i=>c.choices[lang][i]).join(', ')],
+ ...[ 'run2','rise2','run3','rise3' ].map(key=>[fieldName[key][lang],d[key]]),
  [c.count[lang],d.qty],[fieldName.width[lang],d.width],[fieldName.height[lang],d.height],
  [fieldName.frequency[lang],cadence[lang][d.frequency]],[fieldName.wood[lang],species[lang][d.wood]],
  [fieldName.engraving[lang],d.engraving],[t('Estimate','Estimation'),estimate(current,lang,d)],
@@ -226,10 +228,12 @@ async function submitLead(){
   }
   if(!/^[0-9A-F]{8}$/.test(result.reference))throw new Error()
   receipt=result.reference
+  recordAction('accepted',current)
   formDraft.files.forEach(f=>URL.revokeObjectURL(f.url))
   Object.assign(formDraft,empty())
   if(dialog.open&&drafts[current]===formDraft)show('done')
  }catch(err){
+  recordAction('error',current)
   if(dialog.open&&$('#sendError')){
    send.innerHTML=submitLabel()
    $('#sendError').textContent=['422','413'].includes(err.message)?
@@ -248,7 +252,23 @@ async function submitLead(){
  }
 }
 const submitLabel=()=>(liveIntake?t('Send request','Envoyer la demande'):t('Submit test request','Envoyer la demande test'))+icon('ArrowRight')
+// Keep the callback number near the city for urgent requests, including keyboard navigation.
+function positionCallback(){
+ const tel=$('[name=phone]',dialog).closest('label')
+ const email=$('[name=email]',dialog).closest('label')
+ const name=$('[name=person]',dialog).closest('label')
+ const quick=$('.rushReview',dialog)
+ if(urgent()){
+  $('#leadCities').after(tel,name,quick)
+ }else{
+  $('.contactChoice',dialog).before(name)
+  email.before(tel)
+ }
+ quick.hidden=!urgent()
+}
 function show(view,keep=false){
+ if(!dialog.open&&['photos','form'].includes(view))recordAction('start',current)
+ if(view==='review'&&!keep)recordAction('review',current)
  mode=view
  dialog.dataset.view=view
  const d=drafts[current],c=catalog[current],scroll=dialog.scrollTop
@@ -283,6 +303,7 @@ function show(view,keep=false){
  <div class="dialogbody">
  <div class="leadHead"><img src="assets/${c.image}.webp" alt=""><h2 id="dialogTitle" tabindex="-1">${title}</h2>
  ${view==='form'||view==='photos'?`<span>${previewNote()}</span>`:''}</div>${body}</div>`
+ if(view==='form')positionCallback()
  if(!dialog.open)dialog.showModal()
  updatePhotos()
  $('#dialogTitle').focus({preventScroll:true})
@@ -307,6 +328,7 @@ dialog.addEventListener('input',e=>{
   $('.wanted').hidden=$('[name=date]').disabled=urgent()
   $('.contactChoice').hidden=urgent()
   $('.callbackNote').hidden=!urgent()
+  if(key==='urgency')positionCallback()
   for(const k of ['email','phone']){
    const selected=k===contactMethod()
    $('[name='+k+']').required=selected
@@ -332,8 +354,16 @@ dialog.addEventListener('change',e=>{
 dialog.addEventListener('submit',e=>{
  e.preventDefault()
  if(drafts[current].files.some(f=>f.pending))return
+ if(current===2){
+  for(const [a,b] of [['run2','rise2'],['run3','rise3']]){
+   const d=drafts[current]
+   for(const key of [a,b])$('[name='+key+']',dialog).required=!!(d[a]||d[b])
+  }
+  for(const key of ['qty','height'])$('[name='+key+']',dialog).required=!!(drafts[current].run2||drafts[current].run3)
+ }
  const invalid=$$('#request input').find(x=>!x.disabled&&(!x.validity.valid||(x.required&&!x.value.trim())||(x.name==='phone'&&x.value&&!/^1?[0-9]{10}$/.test(x.value.replace(/[+() .-]/g,'')))))
  if(invalid){
+  if(invalid.closest('details'))invalid.closest('details').open=true
   invalid.setAttribute('aria-invalid','true')
   const msg=invalid.type==='tel'?t('Enter a 10-digit callback number.','Entrez un numéro de téléphone de 10 chiffres.'):
   invalid.type==='email'?t('Enter a valid email address.','Entrez une adresse courriel valide.'):

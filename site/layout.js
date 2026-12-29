@@ -48,7 +48,7 @@ function layout(lang,i=-1,city=null){
  <button class="drop" aria-expanded="false" aria-controls="menu-${id}">${text}${icon('ChevronDown',15)}</button>
  <div class="submenu" id="menu-${id}" hidden>
  ${catalog.slice(start,end).map((c,k)=>`<a href="${pathFor(k+start,lang,city)}" data-item="${k+start}"${k+start===i?' aria-current="page"':''}>${icon(c.icon)}${c.name[lang]}</a>`).join('')}
- <a href="${home}#${id}">${t('View all','Tout voir')}${icon('ArrowDown',16)}</a></div></div>`
+ <a href="${home}#projects">${t('Project examples','Exemples de projets')}${icon('ArrowRight',16)}</a><a href="${home}#${id}">${t('View all','Tout voir')}${icon('ArrowDown',16)}</a></div></div>`
  const cards=(start,end)=>catalog.slice(start,end).map((c,i)=>`<article class="card">
  <div class="picture"><img src="assets/${c.image}.webp" loading="lazy" alt="${c.alt[lang]}"></div>
  <div class="cardcopy"><h3><a href="${pathFor(start+i,lang)}" data-item="${start+i}">${c.name[lang]}<span class="go">${icon('ArrowUpRight',23)}</span></a></h3>
@@ -82,7 +82,7 @@ function layout(lang,i=-1,city=null){
  <a class="textlink" href="#products">${t('View products','Voir les produits')} ${icon('ArrowDown',18)}</a></div>
  <div class="grid">${cards(0,3)}</div>${directoryLink('',lang)}</section>
  `}
- ${page?priceInfo(i,lang):''}
+ ${page?packageChooser(i,lang)+priceInfo(i,lang):gallery(lang)}
  <section class="process" id="process"><div class="wrap">
  <div class="sectionhead"><h2>${t('How it works',page?'Comment ça marche':'Les étapes du placardage')}</h2>
  <button class="replaySteps" type="button" hidden aria-label="${t('Replay step animations','Rejouer les animations des étapes')}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 1.8 7M3 4v7h7"/></svg><span>${t('Replay','Rejouer')}</span></button></div>
@@ -90,13 +90,13 @@ function layout(lang,i=-1,city=null){
  <button class="btn orange" data-quote>${quote}${icon('ArrowRight')}</button></div></section>
  ${page?'':`<section class="wrap collection" id="products"><div class="sectionhead"><h2>${t('Our products','Nos produits')}</h2></div>
  <p class="providerText">${t("Order rink kits and custom cutting boards directly from Boarded.ca. We confirm delivery timing and costs for your Canadian postal code.","Commandez vos ensembles de patinoire et vos planches à découper directement chez Boarded.ca. Nous confirmons les délais et les frais de livraison selon votre code postal au Canada.")}</p><div class="grid products">${cards(3,5)}</div></section>`}
- ${i<3?relatedGuides(i,lang):''}
+ ${relatedGuides(i,lang)}
  <section class="wrap faq" id="faq"><h2>${t('Common questions','Questions fréquentes')}</h2>
  <div>${(page?page.questions:faq).map(([q,a],i)=>`<details id="q${i}"><summary>${q[lang]}${icon('Plus')}</summary><p>${a[lang]}</p></details>`).join('')}</div></section>
  ${page?`<section class="also wrap"><h2>${i<3?t('Other services','Autres services'):t('Other products','Autres produits')}</h2><div>${catalog.map((c,k)=>k!==i&&(i<3)===(k<3)?`<a href="${pathFor(k,lang,city)}"><img src="assets/${c.image}.webp" alt="" loading="lazy">${c.name[lang]}${icon('ArrowUpRight',22)}</a>`:'').join('')}</div></section>`:''}
  `}
- </main>${mobileActions(i,lang)}<footer><div class="wrap">${logo}${phoneLink(lang)}<a href="${home}#services">Services</a><a href="${pathFor(-2,lang)}">${t('Cities','Villes')}</a><a href="${home}#products">${t('Products','Produits')}</a>
- <a href="${pathFor(-3,lang)}">Guides</a><a href="${pathFor(i,1-lang,city)}" data-lang>${t('Français','English')}</a><a href="#top">${t('Back to top','Haut de page')}${icon('ArrowUpRight',18)}</a></div></footer>`
+ ${i===-1?company(lang):''}</main>${mobileActions(i,lang)}<footer><div class="wrap">${logo}${phoneLink(lang)}<a href="${home}#services">Services</a><a href="${pathFor(-2,lang)}">${t('Cities','Villes')}</a><a href="${home}#products">${t('Products','Produits')}</a>
+ <a href="${pathFor(-3,lang)}">Guides</a><a href="${home}#projects">${t('Projects','Projets')}</a><a href="${home}#about">${t('About','À propos')}</a><a href="${home}#contact">${t('Contact','Nous joindre')}</a><a href="${home}#privacy">${t('Privacy','Confidentialité')}</a><a href="${pathFor(i,1-lang,city)}" data-lang>${t('Français','English')}</a><a href="#top">${t('Back to top','Haut de page')}${icon('ArrowUpRight',18)}</a></div></footer>`
 }
 
 function detailPage(i,l,quote,city){
@@ -105,17 +105,17 @@ function detailPage(i,l,quote,city){
  return `<section class="detailHero" id="overview">
  <div class="detailPhotoCrop"><img class="wide" src="assets/${pageMeta(i,l).image}.webp" alt="${c.alt[l]}" fetchpriority="high"></div>
  <div class="wrap">
- ${city?'':`<div class="crumbs"><a href="${pathFor(-1,l)}">${t('Home','Accueil')}</a><span>/</span><a href="${pathFor(-1,l)}#${i<3?'services':'products'}">${i<3?'Services':t('Products','Produits')}</a></div>`}
+ ${city?`<div class="crumbs"><a href="${pathFor(-1,l)}">${t('Home','Accueil')}</a><span>/</span><a href="${pathFor(i,l)}">${c.name[l]}</a></div>`:`<div class="crumbs"><a href="${pathFor(-1,l)}">${t('Home','Accueil')}</a><span>/</span><a href="${pathFor(-1,l)}#${i<3?'services':'products'}">${i<3?'Services':t('Products','Produits')}</a></div>`}
  <h1>${line} <em>${accent}</em>${city?` <a class="localCrumb" data-directory="${i}" href="${pathFor(-2,l)}">${icon('MapPin',19)}${cityQualifier(city,l)}, ${city.code} ${icon('ChevronDown',16)}</a>`:''}</h1>
  <p>${city?cityLead(i,l,city):p.intro[l]}</p>
  <div class="ctas">${i===0?`<button class="btn orange" data-urgent>${t('Urgent callback','Rappel urgent')}${icon('ArrowUpRight',20)}</button><button class="btn ghost" data-photo>${icon('Camera')}${t('Upload photos','Ajouter des photos')}</button>`:`<button class="btn orange" data-quote>${quote}${icon('ArrowUpRight')}</button><a class="btn ghost" href="#planner">${p.action[l]}${icon('ArrowDown')}</a>`}</div>
  </div></section>
- ${city?localPlan(i,l,city):i<3?`<div class="wrap locate">${directoryLink(i,l)}<span>${areaMessage[l]}</span></div>`:''}
+ ${city?localPlan(i,l,city)+localContext(i,l,city):i<3?`<div class="wrap locate">${directoryLink(i,l)}<span>${areaMessage[l]}</span></div>`:''}
  ${i===0?situationPicker(l):''}
  <section class="wrap planner" id="planner">
  <div class="planCopy"><h2>${p.plan[l]}</h2><p>${p.guide[l]}</p>
  <div id="controls">${planControls(i,l)}</div>
- <div class="planActions"><button data-quote class="btn black">${quote}${icon('ArrowRight')}</button><button class="btn planPhotos" data-photo>${icon('Camera')}${i===4?t('Add a photo or logo','Photo ou logo'):t('Add photos','Ajouter des photos')}</button></div>
+ ${budgetTool(i,l)}<div class="planActions"><button data-quote class="btn black">${quote}${icon('ArrowRight')}</button><button class="btn planPhotos" data-photo>${icon('Camera')}${i===4?t('Add a photo or logo','Photo ou logo'):t('Add photos','Ajouter des photos')}</button></div>
  </div>
  <div class="drawing"><div id="diagram">${diagram(i,l)}</div><div id="result" aria-live="polite">${calculation(i,l)}</div></div>
  </section>`

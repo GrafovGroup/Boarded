@@ -173,3 +173,11 @@
  @keyframes step-write{from{transform:translateX(-21px)}}
  @keyframes step-ink{from{transform:scaleX(0)}}
 }
+@media screen and (prefers-reduced-motion:no-preference){
+ .inView .puck{animation:rink-pass 1.24s ease-in-out both}
+ .inView .stamp{animation:engrave 1.25s ease-out backwards}
+ .galleryBody article:not([hidden]){animation:project-in .3s ease-out}
+}
+@keyframes rink-pass{from{transform:translate(-104px,-18px)}55%{transform:translate(-64px,6px)}}
+@keyframes engrave{from{stroke-dasharray:0 250;opacity:0}to{stroke-dasharray:250 0;opacity:1}}
+@keyframes project-in{from{opacity:.4;transform:translateY(5px)}}

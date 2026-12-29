@@ -26,22 +26,51 @@ function cityLead(i,l,city){
   ' separates work areas from public walkways. Choose plain or printed panels. We’ll check site access and dates before quoting.'
  ][i]
 }
+// Inquiry locations only. These have no dedicated service page, map or dispatch promise.
+const inquiryPlaces=Object.entries({
+ AB:['Strathcona County','Sherwood Park','Rocky View County','Wood Buffalo'],
+ BC:['Port Coquitlam','Langford'],
+ NS:['Cape Breton','Dartmouth'],
+ ON:['Norfolk County','Whitchurch-Stouffville','Haldimand County','Georgina',
+  'Bradford West Gwillimbury','New Tecumseth','Innisfil','Scarborough','Etobicoke','North York'],
+ QC:['Mirabel','Blainville','Mascouche','Châteauguay','Rimouski','Shawinigan','Dollard-des-Ormeaux']
+}).flatMap(([code,names])=>names.map(name=>({
+ code,name:[name,name],key:'inquiry-'+code+'-'+normalizePlace(name),inquiry:true
+})))
+const directoryPlaces=[...places,...inquiryPlaces]
+function cityTerms(c){
+ const names=[...c.name,...(c.inquiry?[]:[c.key]),...({
+  'north-vancouver':['City of North Vancouver','District of North Vancouver'],
+  langley:['City of Langley','Township of Langley','Langley Township'],
+  'greater-sudbury':['Sudbury'],
+  'inquiry-NS-capebreton':['Cap-Breton','Cape Breton Regional Municipality'],
+  'inquiry-AB-woodbuffalo':['Regional Municipality of Wood Buffalo'],
+  'inquiry-ON-norfolkcounty':['Comté de Norfolk'],
+  'inquiry-ON-haldimandcounty':['Comté de Haldimand']
+ }[c.key]||[])]
+ return names.map(normalizePlace)
+}
+function matchesCity(c,q,exact=false){
+ return cityTerms(c).some(n=>(exact?n===q:n.includes(q))||n+c.code.toLowerCase()===q)
+}
 function cityDirectory(l){
  const t=(a,b)=>l?b:a,locale=t('en-CA','fr-CA')
  const codes=Object.keys(regions).sort((a,b)=>regions[a][l].localeCompare(regions[b][l],locale))
  return `<section class="cityIntro"><div class="wrap"><div class="eyebrow">${leaf}Canada</div><h1>${directoryTitle[l]}</h1>
- <p>${t('Cities and services are grouped by province and territory. Select a city to see your options.','Villes et services sont regroupés par province et territoire. Choisissez une ville pour voir les services offerts.')} ${areaMessage[l]}</p></div></section>
+ <p>${t('Cities and services across Canada. Choose a service beside your city.','Villes et services au Canada. Choisissez un service à côté de votre ville.')} ${areaMessage[l]}</p></div></section>
  <section class="wrap finder" id="locations">
  <div class="filters">
  <label>${t('City','Ville')}<div>${icon('MapPin')}<input type="search" id="findCity" autocomplete="off" maxlength="80" placeholder="${t('Search by city name','Rechercher une ville')}"></div></label>
  <label>${t('Province or territory','Province ou territoire')}<select id="findRegion"><option value="">${t('All of Canada','Tout le Canada')}</option>${codes.map(code=>`<option value="${code}">${regions[code][l]}</option>`).join('')}</select></label>
  <label>Service<select id="findService"><option value="">${t('All services','Tous les services')}</option>${catalog.slice(0,3).map((c,k)=>`<option value="${k}">${c.name[l]}</option>`).join('')}</select></label>
  </div>
- <div class="tally"><strong id="matches" aria-live="polite">${places.length} ${t('locations','villes')}</strong><button data-reset>${t('Clear filters','Réinitialiser')}</button></div>
- <div id="unlisted" hidden><h2>${t('No city found','Aucune ville trouvée')}</h2><p>${t('Try a different spelling or enter your city or postal code in a quote request.','Essayez une autre orthographe ou indiquez votre ville ou votre code postal dans une demande de devis.')}</p><button class="btn orange" data-quote>${t('Get a quote','Obtenir un devis')}${icon('ArrowRight')}</button></div>
+ <div class="tally"><strong id="matches" aria-live="polite">${directoryPlaces.length} ${t('locations','villes')}</strong><button data-reset>${t('Clear filters','Réinitialiser')}</button></div>
+ <div id="unlisted" hidden><h2>${t('Check your address','Vérifiez votre adresse')}</h2><p>${t('You can still request a quote. Confirm your city or postal code in the form.','Vous pouvez quand même demander un devis. Vérifiez votre ville ou votre code postal dans le formulaire.')}</p><button class="btn orange" data-quote>${t('Get a quote','Obtenir un devis')}${icon('ArrowRight')}</button></div>
  ${codes.map(code=>`<section class="region" data-code="${code}"><h2>${regions[code][l]}</h2>
- ${places.filter(c=>c.code===code).sort((a,b)=>a.name[l].localeCompare(b.name[l],locale)).map(c=>`<div class="cityRow" data-key="${c.key}"><h3>${c.name[l]}</h3>
- ${catalog.slice(0,3).map((service,k)=>`<a data-item="${k}" data-place="${c.key}" href="${pathFor(k,l,c)}" aria-label="${service.name[l]} · ${c.name[l]}">${service.name[l]}${icon('ArrowUpRight',17)}</a>`).join('')}</div>`).join('')}</section>`).join('')}
+ ${directoryPlaces.filter(c=>c.code===code).sort((a,b)=>a.name[l].localeCompare(b.name[l],locale)).map(c=>`<div class="cityRow" data-key="${c.key}"><h3>${c.name[l]}${c.inquiry?`<small>${t('Check availability','Vérifier la disponibilité')}</small>`:''}</h3>
+ ${catalog.slice(0,3).map((service,k)=>c.inquiry?
+ `<button type="button" data-inquiry="${c.key}" data-item="${k}" aria-label="${service.name[l]} · ${c.name[l]} · ${t('Check availability','Vérifier la disponibilité')}">${service.name[l]}${icon('ArrowRight',17)}</button>`:
+ `<a data-item="${k}" data-place="${c.key}" href="${pathFor(k,l,c)}" aria-label="${service.name[l]} · ${c.name[l]}">${service.name[l]}${icon('ArrowUpRight',17)}</a>`).join('')}</div>`).join('')}</section>`).join('')}
  <div class="outside"><h3>${t('Can’t find your community?','Votre ville ne figure pas dans la liste?')}</h3>
  <button class="btn black" data-quote>${t('Ask about your address','Vérifier votre adresse')}${icon('ArrowRight')}</button></div></section>`
 }
@@ -78,7 +107,7 @@ const contexts=[
 ]
 function localPlan(i,l,city){
  const t=(a,b)=>l?b:a
- const note=contexts.find(group=>!group[0]||group[0].split(' ').includes(city.key))[i+1][l]
+ const note=accessPrompts[city.key]?.[i]?.[l]||contexts.find(group=>!group[0]||group[0].split(' ').includes(city.key))[i+1][l]
  const title=[t('Find the damaged entrance','Repérer l’entrée endommagée'),t('Plan access for inspections','Accès pour les inspections'),t('Locate the site entrance','Repérer l’accès au chantier')][i]
  return `<section class="wrap access" id="access"><div class="directions">
  <p class="location">${icon('MapPin',18)}${city.name[l]} · ${regions[city.code][l]}</p><h2>${title}</h2>
@@ -88,4 +117,62 @@ function localPlan(i,l,city){
  </div><figure><div class="roadMap"><img width="1000" height="600" src="assets/maps/${city.id}.svg" alt="${t('Street map of part of ','Carte routière d’un secteur de ')+city.name[l]}">
  ${city.roads.map(([name],k)=>`<button class="pin pin${k}" data-road="${k}" aria-pressed="false" aria-label="${name}">${k+1}</button>`).join('')}
  </div><figcaption>${t('Adapted from','Adapté de')} <a href="https://www150.statcan.gc.ca/n1/${t('en','fr')}/catalogue/92-500-X2025001" target="_blank" rel="noopener noreferrer">${t('Statistics Canada, Road Network File, 2025','Statistique Canada, Fichier du réseau routier, 2025')}</a></figcaption></figure></section>`
+}
+
+// Link public-space work to the actual local authority. These prompts do not determine permit eligibility.
+const localPermits={
+ toronto:['https://www.toronto.ca/services-payments/building-construction/infrastructure-city-construction/construction-standards-permits/construction-permits/street-occupation-permit/','If panels or equipment extend onto a sidewalk, mark the occupied width and check Toronto’s street occupation process.','Si des panneaux ou du matériel empiètent sur le trottoir, indiquez la largeur occupée et vérifiez la procédure de la Ville de Toronto.'],
+ montreal:['https://montreal.ca/sujets/occupation-du-domaine-public','Name the borough and indicate any use of the lane, sidewalk or roadway. Check the borough’s process before setting installation dates.','Précisez l’arrondissement et toute utilisation de la ruelle, du trottoir ou de la chaussée. Vérifiez les démarches de l’arrondissement avant de fixer les dates de pose.'],
+ vancouver:['https://vancouver.ca/files/cov/sign-by-law-user-guides-hoarding-signs.pdf','For printed panels, distinguish signs on a construction fence from signs on a covered walkway. Check the City’s hoarding sign guide before printing.','Pour les panneaux imprimés, distinguez les enseignes sur clôture de celles sur passage couvert. Consultez le guide municipal avant l’impression.'],
+ calgary:['https://www.calgary.ca/roads/permits/hoarding.html','Show the lane, boulevard and sidewalk on the plan. Check Calgary’s hoarding permit guidance if the enclosure uses City space.','Indiquez la ruelle, le boulevard et le trottoir sur le plan. Consultez les règles de Calgary si la palissade occupe le domaine public.'],
+ edmonton:['https://www.edmonton.ca/business_economy/construction-permits','Flag work affecting a street or sidewalk and check Edmonton’s on-street construction and maintenance (OSCAM) process.','Signalez les travaux qui touchent la voie publique et consultez la procédure OSCAM de la Ville d’Edmonton.'],
+ ottawa:['https://ottawa.ca/en/planning-development-and-construction/construction-right-way/temporary-construction-related-encroachments','Mark where equipment and panels will be staged. Check Ottawa’s temporary encroachment guidance if materials will occupy City property.','Indiquez où le matériel et les panneaux seront déposés. Consultez les règles d’Ottawa sur les empiétements temporaires si vous utilisez le domaine municipal.']
+}
+const buildingTypes=[['Detached house','Maison individuelle'],['Apartment or duplex','Appartement ou duplex'],['Row or semi-detached house','Maison en rangée ou jumelée']]
+const buildingNotes=[
+ [['Is the broken opening on the house or a detached garage? Identify the side of the building that faces the street.','L’ouverture se trouve-t-elle sur la maison ou le garage détaché? Précisez la façade donnant sur la rue.'],['Give the unit and floor. Explain whether the damage affects a private entrance or a shared lobby.','Indiquez le logement et l’étage. Précisez si les dommages touchent une entrée privée ou le hall commun.'],['Give the unit number and distinguish your entrance from the neighbouring door. Mention shared rear access.','Indiquez le numéro du logement et distinguez votre porte de celle du voisin. Signalez tout accès arrière commun.']],
+ [['List the house, garage and outbuildings separately so the visit covers the right doors.','Énumérez la maison, le garage et les dépendances pour préciser les portes à vérifier.'],['Identify the vacant unit and who can authorize checks of common areas. The building may still be occupied.','Précisez le logement vacant et la personne qui autorise les visites des espaces communs. D’autres logements peuvent être occupés.'],['Mark shared paths and gates. Specify who can grant access to an enclosed yard.','Précisez les passages et les barrières partagés. Indiquez qui peut donner accès à la cour fermée.']],
+ [['Show where materials can be unloaded and whether a driveway must remain usable.','Indiquez le point de déchargement et précisez si l’entrée de garage doit rester accessible.'],['Mark the main entrance, delivery area and resident access on the sketch. Include building work hours.','Indiquez l’entrée principale, la zone de livraison et le passage des résidents sur le croquis. Ajoutez les heures de travaux permises.'],['List the separate wall runs between driveways. Show shared paths and access to neighbouring homes.','Détaillez les sections entre les entrées de garage. Indiquez les allées communes et les accès aux maisons voisines.']]
+]
+function localContext(i,l,c){
+ const t=(a,b)=>l?b:a
+ const area=({'fort-mcmurray':'Wood Buffalo',sydney:'Cape Breton',langley:t('Langley city and township','Ville et canton de Langley'),'north-vancouver':t('North Vancouver city and district','Ville et district de North Vancouver')})[c.key]||c.name[l]
+ const permit=i===2?localPermits[c.key]:null
+ const resource=permit||(c.key==='montreal'&&i===1?['https://montreal.ca/articles/entretien-des-batiments-vos-obligations-comme-proprietaire-58471','Check the city’s maintenance guidance and identify the borough and the person responsible for the vacant building.','Consultez les consignes municipales sur l’entretien et précisez l’arrondissement et la personne responsable du bâtiment vacant.']:null)
+ const order=[0,1,2].sort((a,b)=>c.housing[b]-c.housing[a])
+ return `<section class="wrap localScope" id="local">
+ <div><h2>${t('Planning for','Préparer le projet')}${l?' '+cityQualifier(c,l):' '+c.name[l]}</h2>
+ <p>${t('What should I include for my building?','Quels détails fournir pour mon bâtiment?')}</p>
+ ${resource?`<p class="permit">${resource[l+1]} <a target="_blank" rel="noopener noreferrer" href="${c.key==='ottawa'&&l?'https://ottawa.ca/fr/urbanisme-amenagement-et-construction/construction-sur-lemprise/empietements-temporaires-relies-la-construction':resource[0]}">${t('City guidance','Consignes municipales')} ↗</a></p>`:''}${localLinks(i,l,c)}</div>
+ <div>${order.map((k,j)=>`<details id="building-${k}" ${j?'':'open'}><summary>${buildingTypes[k][l]} ${icon('Plus',17)}</summary><p>${buildingNotes[i][k][l]}</p></details>`).join('')}
+ <small>${area} · ${t('Share of households by dwelling type','Ménages par type de logement')} · ${t('detached','individuel')} ${c.housing[0]}% · ${t('apartment or duplex','appartement ou duplex')} ${c.housing[1]}% · ${t('row or semi-detached','en rangée ou jumelé')} ${c.housing[2]}%. ${t('Rounded, selected types.','Catégories choisies, chiffres arrondis.')} <a target="_blank" rel="noopener noreferrer" href="https://www150.statcan.gc.ca/t1/tbl1/${t('en','fr')}/tv.action?pid=9810024001">${t('Statistics Canada, 2021 Census','Statistique Canada, Recensement de 2021')} ↗</a></small></div></section>`
+}
+
+// Editorial groupings for navigation, not dispatch zones.
+const localGroups=[
+ 'toronto mississauga vaughan markham','mississauga brampton caledon milton',
+ 'vaughan richmond-hill markham aurora','aurora newmarket richmond-hill',
+ 'pickering ajax whitby oshawa clarington','burlington hamilton oakville milton halton-hills',
+ 'st-catharines niagara-falls welland grimsby fort-erie','kitchener waterloo cambridge guelph',
+ 'london st-thomas woodstock stratford','windsor leamington chatham-kent',
+ 'barrie orillia collingwood','peterborough kawartha-lakes','belleville quinte-west kingston',
+ 'ottawa gatineau','montreal laval longueuil brossard','laval terrebonne saint-jerome repentigny',
+ 'longueuil saint-jean-sur-richelieu saint-hyacinthe granby','quebec levis',
+ 'vancouver north-vancouver burnaby richmond','burnaby coquitlam new-westminster maple-ridge',
+ 'surrey langley delta richmond','abbotsford mission chilliwack','victoria saanich',
+ 'kelowna vernon','edmonton st-albert leduc','calgary airdrie','moncton dieppe','regina moose-jaw'
+].map(s=>s.split(' '))
+function localLinks(i,l,c){
+ const nearby=new Set(localGroups.filter(g=>g.includes(c.key)).flat())
+ nearby.delete(c.key)
+ const links=Array.from(nearby).slice(0,4).map(key=>places.find(p=>p.key===key))
+ return links.length?`<div class="nearCities"><strong>${l?'Autres villes à proximité':'Other nearby cities'}</strong>${links.map(place=>`<a href="${pathFor(i,l,place)}">${place.name[l]} ${icon('ArrowUpRight',15)}</a>`).join('')}</div>`:''
+}
+const accessPrompts={
+ toronto:[['For a storefront on Queen Street, tell us if the unit number is on a side street and whether tenants enter beside the display.','Pour une vitrine sur la rue Queen, précisez si le numéro du local donne sur une rue latérale et si des locataires entrent à côté de la vitrine.'],['For a vacant shop below apartments on Bloor Street, list the shared stairwell separately from the commercial entrance.','Pour un local vacant sous des logements de la rue Bloor, distinguez l’escalier commun de l’entrée commerciale.']],
+ montreal:[['For a duplex with exterior stairs, give the civic number and landing for the affected door. On a corner, include both street names.','Pour un duplex avec escalier extérieur, indiquez le numéro civique et le palier de la porte touchée. À un coin de rue, précisez les deux rues.'],['For a plex, identify which dwelling is vacant and who can open the common vestibule or rear lane gate.','Pour un plex, identifiez le logement vacant et la personne qui peut ouvrir le vestibule commun ou la barrière de la ruelle.']],
+ ottawa:[['For a ByWard Market shop with a courtyard entrance, give the storefront address and the name of the access lane.','Pour un commerce du marché By avec entrée sur cour, donnez l’adresse de la vitrine et le nom de la voie d’accès.'],['For an outlying Ottawa property, include the community and whether the detached buildings need checks on the same visit.','Pour un bâtiment en périphérie d’Ottawa, indiquez la localité et les dépendances à vérifier pendant la visite.']],
+ calgary:[['Include the street quadrant and say whether the broken opening faces the avenue or the rear lane.','Précisez le quadrant et indiquez si l’ouverture donne sur l’avenue ou sur la ruelle.'],['If a garage faces a back lane, list that entrance separately and supply the quadrant for the main address.','Si le garage donne sur une ruelle, inscrivez cette entrée séparément et précisez le quadrant de l’adresse principale.']],
+ edmonton:[['On a numbered street, spell out Street or Avenue and include the quadrant and bay number.','Pour une voie numérotée, précisez s’il s’agit d’une rue ou d’une avenue, le quadrant et le numéro de la baie.'],['For a multi-bay unit, list the numbered avenue and each loading door to inspect, including access through a shared yard.','Pour un local à plusieurs quais, indiquez l’avenue numérotée, les portes à inspecter et les accès par la cour commune.']],
+ vancouver:[['Give the east or west street prefix and say whether access is through a strata lobby, a shop or the lane.','Précisez le préfixe Est ou Ouest et l’accès par le hall de la copropriété, le commerce ou la ruelle.'],['If there is a laneway house, clarify whether the visit covers that dwelling, the main house or both.','En présence d’une maison de ruelle, précisez si la visite vise cette habitation, la maison principale ou les deux.']]
 }

@@ -70,6 +70,18 @@ const motifs={
  garage:group(62,26,garage),
  fence:group(102,24,frame,.77)+group(58,94,fence,.9)
 }
+const productArt={
+ rink:many(4,67,49,53,i=>group(0,i%2?5:-10,line('M0 50L18 2L36 50Z',ash,2)+box(15,50,6,22,rust)))+
+  '<rect x="48" y="85" width="234" height="103" rx="24" stroke-width="3" fill="#f3efe6"/>'+
+  '<rect x="48" y="102" width="234" height="72" rx="20" stroke-width="3" fill="#c5e3ee"/>'+
+  '<g stroke-width="3" fill="none" stroke="#447c99"><path d="M110 103v70m110-70v70"/><ellipse cx="165" cy="137" rx="19" ry="14"/></g>'+
+  '<path stroke="#e45338" stroke-width="3" d="M165 103v70"/><g stroke-width="4" stroke="#d44219" fill="none"><path d="M76 148V119H57L53 148Z M254 148V119H273L277 148Z"/></g>'+
+  '<g class="puck"><path d="M185 143h29m-18-6h15" stroke-width="2"/><ellipse cx="225" cy="142" rx="8" ry="4" fill="#18232a"/></g>',
+ wood:'<g transform="rotate(-12 170 110)"><rect x="74" y="35" width="150" height="137" rx="15" fill="#96502c" stroke-width="3"/><rect x="74" y="31" width="150" height="137" rx="15" fill="url(#wood)" stroke-width="3"/><circle cx="94" cy="50" r="6" fill="#fbd4ad" stroke-width="3"/></g>'+
+  '<g transform="rotate(9 190 110)"><rect x="115" y="67" width="156" height="119" rx="14" fill="#673921" stroke-width="3"/><rect x="115" y="61" width="156" height="119" rx="14" fill="#b46639" stroke-width="3"/><g stroke="#874525" stroke-width="2" fill="none"><path d="M127 74q34 9 66 1t65 2M126 166q60-9 128-1M126 157q21-7 51 0T258 152"/></g><circle cx="137" cy="83" r="5" fill="#f8d2a5" stroke-width="2"/><g class="stamp" fill="none" stroke="#ffe0a1" stroke-width="3"><path d="M159 139l21-31 14 17 17-30 20 44zM196 119l11 20M175 139l14-20"/><circle cx="182" cy="96" r="6"/></g></g>'
+}
+Object.assign(motifs,productArt)
+
 const draw=(width,height,art)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}">${defs}<g stroke="${ink}" stroke-linejoin="round">${art}</g></svg>`
 fs.mkdirSync('site/assets/guides',{recursive:true})
 fs.writeFileSync('site/assets/guides/street.svg',draw(920,460,street))
@@ -98,7 +110,7 @@ const movingHouse=house.replace(houseCover,shutter('housePanel',179,148,66,99))
 const rollingDoor=box(10,62,130,107,slate,3)
  +'<clipPath id="bay"><rect x="8" y="60" width="134" height="111"/></clipPath>'
  +`<g clip-path="url(#bay)">${part('rollDown',garageDoor)}</g>`
-const moving={
+const moving={...productArt,
  window:group(100,27,glazedOpening+board,1.18),
  door:group(115,20,box(0,0,62,122,cream,3)+box(5,6,52,116,ink)+part('doorLeaf',doorLeaf),1.45)
   +group(184,105,part('impact',impact)),

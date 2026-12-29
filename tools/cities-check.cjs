@@ -4,7 +4,7 @@ const base=isFile?'file://'+process.cwd()+'/site/':'http://127.0.0.1:49762/'
 const {places,pathFor,regions}=new Function(['content','pages','places','cities'].map(f=>fs.readFileSync('site/'+f+'.js','utf8')).join('\n')+';return {places,pathFor,regions}')()
 const targets=['toronto','montreal','vancouver','calgary','saint-jean-sur-richelieu','iqaluit']
 const all=fs.readdirSync('site').filter(n=>n.endsWith('.html'))
-assert.equal(places.length,120);assert.equal(all.length,756)
+assert.equal(places.length,120);assert.equal(all.length,770)
 assert.equal(new Set(places.map(c=>c.code)).size,13)
 const titles=new Set(), descriptions=new Set(),html=new Map(all.map(f=>[f,fs.readFileSync('site/'+f,'utf8')]))
 for(const [file,h] of html){
@@ -20,7 +20,7 @@ for(const [file,h] of html){
   if(anchor)assert(html.get(name||file).includes('id="'+anchor+'"'),file+' '+url)
  }
 }
-assert.equal(titles.size,756);assert.equal(descriptions.size,756)
+assert.equal(titles.size,770);assert.equal(descriptions.size,770)
 for(const c of places)for(const l of [0,1])for(let i=0;i<3;i++){
  const f=pathFor(i,l,c),h=html.get(f)
  assert(html.get(pathFor(-2,l)).includes('href="'+f+'"'))
@@ -29,7 +29,7 @@ for(const c of places)for(const l of [0,1])for(let i=0;i<3;i++){
  assert(h.includes('hreflang="'+(l?'en':'fr')+'-CA" href="'+pathFor(i,1-l,c)+'"'))
  for(let k=0;k<3;k++)assert(h.includes('href="'+pathFor(k,l,c)+'"'))
 }
-console.log('756 pages, 13 regions, links, titles, descriptions, local alternatives and maps passed.')
+console.log('770 pages, 13 regions, links, titles, descriptions, local alternatives and maps passed.')
 ;(async()=>{
 const browser=await (engine==='webkit'?webkit:chromium).launch(engine==='webkit'?{}:{channel:'chrome'})
 try{

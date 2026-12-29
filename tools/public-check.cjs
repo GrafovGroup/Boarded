@@ -6,7 +6,7 @@ const wk=process.argv.includes('webkit'),remote=process.argv.includes('remote')
 const origin='https://boarded.ca'
 const href=f=>origin+'/'+(f==='index.html'?'':f)
 const entries=fs.readdirSync('dist').filter(f=>f.endsWith('.html')&&f!=='404.html')
-assert.equal(entries.length,756)
+assert.equal(entries.length,770)
 const urls=new Set(entries.map(href))
 const sitemap=fs.readFileSync('dist/sitemap.xml','utf8')
 for(const f of entries){
@@ -40,6 +40,8 @@ for(const f of entries){
    posts.push(req)
    return route.fulfill({status:posts.length===1?429:200,headers:{'Access-Control-Allow-Origin':origin},json:{ok:true,next:'/thanks'}})
   }
+  if(!remote&&url.origin===origin&&path==='/assets/event.svg')return route.fulfill({path:'dist/assets/event.svg'})
+  if(remote&&path==='/assets/event.svg')return route.fulfill({status:204})
   if(url.origin!==origin||req.method()!=='GET'){errors.push(url.origin);return route.abort()}
   if(remote)return route.continue()
   return route.fulfill({path:path==='/'?'dist/index.html':'dist'+path})
